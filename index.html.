@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS — Assistant professionnel</title>
+<style>
+:root{--bg:#0b0d12;--panel:#121620;--line:#252b38;--gold:#c9a76a;--white:#f4f3ef;--muted:#9299a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0e1118;border-right:1px solid var(--line);padding:25px 17px;flex-shrink:0}
+.logo{font-size:27px;font-weight:800;letter-spacing:5px;color:var(--gold);margin:12px 10px 5px}
+.sublogo{font-size:10px;color:var(--muted);letter-spacing:2px;margin:0 10px 45px}
+.navtitle{font-size:10px;color:var(--muted);letter-spacing:2px;margin:25px 10px 12px}
+.nav button{width:100%;border:0;background:transparent;color:#b8bdc8;padding:13px 12px;text-align:left;border-radius:9px;margin:3px 0;cursor:pointer}
+.nav button.active,.nav button:hover{background:#202633;color:var(--gold)}
+.account{border-top:1px solid var(--line);margin-top:50px;padding:20px 10px;color:var(--muted);font-size:12px}
+.main{flex:1;min-width:0;padding:30px 5%;max-width:1500px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px}
+.top small{color:var(--muted);letter-spacing:2px}
+.status{color:#8dc9a0;font-size:12px}
+h1{font-size:32px;margin:38px 0 8px}
+.gold{color:var(--gold)}
+.subtitle{color:var(--muted);line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}
+.card .symbol{font-size:23px;color:var(--gold)}
+.card h3{font-size:15px;margin:15px 0 8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;margin-top:20px}
+.section h2{font-size:18px;margin:0 0 8px}
+.chat{height:300px;overflow:auto;padding:12px 0}
+.message{padding:13px 15px;border-radius:12px;margin:10px 0;max-width:85%;line-height:1.55;font-size:14px;white-space:pre-wrap}
+.bot{background:#202633;color:#eee}
+.user{background:#59482e;margin-left:auto;color:white}
+.chatform{display:flex;gap:9px;border-top:1px solid var(--line);padding-top:17px}
+input{flex:1;min-width:0;background:#0d1119;border:1px solid var(--line);border-radius:9px;padding:14px;color:white;outline:none}
+.action{background:var(--gold);color:#151515;border:0;border-radius:9px;padding:13px 19px;font-weight:bold;cursor:pointer}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.tool{background:#171d28;border:1px solid var(--line);padding:17px;border-radius:10px;color:white;text-align:left;cursor:pointer}
+.tool:hover{border-color:var(--gold)}
+.tool span{display:block;color:var(--muted);font-size:12px;margin-top:7px}
+.page{display:none}
+.page.active{display:block}
+textarea{width:100%;min-height:110px;background:#0d1119;border:1px solid var(--line);border-radius:9px;padding:14px;color:white;margin:12px 0}
+@media(max-width:700px){.sidebar{width:76px;padding:15px 7px}.logo{font-size:17px;letter-spacing:1px;margin:10px 2px}.sublogo,.navtitle,.nav button span,.account{display:none}.nav button{text-align:center;padding:14px 3px}.main{padding:20px 14px}.cards{grid-template-columns:1fr}.tools{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">ATLAS</div>
+<div class="sublogo">VOTRE ASSISTANT PROFESSIONNEL</div>
+<div class="navtitle">ESPACE DE TRAVAIL</div>
+<div class="nav">
+<button class="active" onclick="showPage('home',this)">⌂ <span>Tableau de bord</span></button>
+<button onclick="showPage('assistant',this)">✧ <span>Assistant IA</span></button>
+<button onclick="showPage('writing',this)">✎ <span>Rédaction</span></button>
+<button onclick="showPage('business',this)">▤ <span>Mon entreprise</span></button>
+</div>
+<div class="account">ESPACE PERSONNEL<br><br>Version de lancement · 2026</div>
+</aside>
+<main class="main">
+<div class="top">
+<small>ATLAS / ESPACE PROFESSIONNEL</small>
+<div class="status">● Système de démonstration</div>
+</div>
+
+<div id="home" class="page active">
+<h1>Bienvenue sur <span class="gold">ATLAS.</span></h1>
+<p class="subtitle">Votre espace de travail intelligent.<br>Gagnez du temps, organisez vos idées et développez votre activité.</p>
+<div class="cards">
+<div class="card"><div class="symbol">✧</div><h3>Assistant professionnel</h3><p>Préparez vos réponses, trouvez des idées et avancez plus vite.</p></div>
+<div class="card"><div class="symbol">✎</div><h3>Rédaction intelligente</h3><p>Créez des messages, des propositions et des textes professionnels.</p></div>
+<div class="card"><div class="symbol">▤</div><h3>Organisation</h3><p>Centralisez les informations utiles à votre entreprise.</p></div>
+</div>
+<div class="section">
+<h2>Votre espace de travail</h2>
+<p class="subtitle">Que souhaitez-vous faire aujourd'hui ?</p>
+<div class="tools">
+<button class="tool" onclick="showPage('assistant')">✧ Parler à l'assistant<span>Poser une question ou demander de l'aide</span></button>
+<button class="tool" onclick="showPage('writing')">✎ Rédiger un message<span>Préparer une réponse professionnelle</span></button>
+<button class="tool" onclick="showPage('business')">▤ Configurer mon entreprise<span>Enregistrer les informations de votre activité</span></button>
+<button class="tool" onclick="showPage('assistant')">➜ Préparer un devis<span>Organiser une proposition commerciale</span></button>
+</div>
+</div>
+</div>
+
+<div id="assistant" class="page">
+<h1>Assistant <span class="gold">ATLAS.</span></h1>
+<p class="subtitle">Un espace pour réfléchir, rédiger et organiser votre travail.</p>
+<div class="section">
+<div id="chat" class="chat">
+<div class="message bot">Bonjour ! Je suis l'assistant de démonstration ATLAS. Que souhaitez-vous préparer aujourd'hui ?</div>
+</div>
+<form class="chatform" onsubmit="sendMessage(event)">
+<input id="question" placeholder="Écrivez votre demande..." autocomplete="off">
+<button class="action">Envoyer</button>
+</form>
+<p class="subtitle">Cette version utilise des réponses de démonstration. L'IA sera connectée ultérieurement.</p>
+</div>
+</div>
+
+<div id="writing" class="page">
+<h1>Rédaction <span class="gold">professionnelle.</span></h1>
+<p class="subtitle">Préparez vos textes dans votre espace ATLAS.</p>
+<div class="section">
+<h2>Votre texte</h2>
+<textarea id="draft" placeholder="Écrivez votre message, votre idée ou votre brouillon..."></textarea>
+<button class="action" onclick="saveDraft()">Enregistrer mon texte</button>
+<p id="saved" class="subtitle"></p>
+</div>
+</div>
+
+<div id="business" class="page">
+<h1>Mon <span class="gold">entreprise.</span></h1>
+<p class="subtitle">Enregistrez les informations de votre activité.</p>
+<div class="section">
+<h2>Informations professionnelles</h2>
+<input id="company" placeholder="Nom de l'entreprise"><br><br>
+<input id="sector" placeholder="Secteur d'activité"><br><br>
+<input id="description" placeholder="Description de votre activité"><br><br>
+<button class="action" onclick="saveCompany()">Enregistrer</button>
+<p id="companySaved" class="subtitle"></p>
+</div>
+</div>
+</main>
+</div>
+<script>
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(button)button.classList.add('active');
+}
+function sendMessage(e){
+e.preventDefault();
+const input=document.getElementById('question');
+const value=input.value.trim();
+if(!value)return;
+const chat=document.getElementById('chat');
+addMessage(value,'user');
+let reply="Merci pour votre demande. Dans la version complète d'ATLAS, l'assistant pourra analyser votre besoin et vous proposer une réponse adaptée. Pour le moment, cette interface est une démonstration.";
+if(/devis/i.test(value))reply="Pour préparer un devis, rassemblez le nom du client, la prestation, les quantités, le prix et les délais. La génération automatique sera ajoutée dans une prochaine version.";
+if(/mail|message|réponse/i.test(value))reply="Pour rédiger un message professionnel, précisez le destinataire, votre objectif et le ton souhaité : cordial, direct ou commercial. La rédaction automatique sera connectée dans la prochaine version.";
+if(/client|prospect/i.test(value))reply="Pour préparer votre prospection, identifiez le type de client, son besoin et la solution que votre entreprise peut lui apporter. Nous ajouterons bientôt un outil dédié.";
+addMessage(reply,'bot');
+input.value='';
+localStorage.setItem('atlasChat',chat.innerHTML);
+}
+function addMessage(text,type){
+const div=document.createElement('div');
+div.className='message '+type;
+div.textContent=text;
+const chat=document.getElementById('chat');
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+function saveDraft(){
+localStorage.setItem('atlasDraft',document.getElementById('draft').value);
+document.getElementById('saved').textContent='Texte enregistré sur cet appareil.';
+}
+function saveCompany(){
+const data={name:document.getElementById('company').value,sector:document.getElementById('sector').value,description:document.getElementById('description').value};
+localStorage.setItem('atlasCompany',JSON.stringify(data));
+document.getElementById('companySaved').textContent='Informations enregistrées sur cet appareil.';
+}
+window.onload=()=>{
+const draft=localStorage.getItem('atlasDraft');
+if(draft)document.getElementById('draft').value=draft;
+const company=JSON.parse(localStorage.getItem('atlasCompany')||'{}');
+document.getElementById('company').value=company.name||'';
+document.getElementById('sector').value=company.sector||'';
+document.getElementById('description').value=company.description||'';
+const history=localStorage.getItem('atlasChat');
+if(history)document.getElementById('chat').innerHTML=history;
+};
+</script>
+</body>
+</html>
