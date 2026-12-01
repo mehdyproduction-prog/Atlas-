@@ -4,270 +4,570 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATLAS - Assistant intelligent</title>
+<title>ATLAS | Intelligence professionnelle</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#09090f;
+  --panel:#11111b;
+  --panel2:#171725;
+  --purple:#8b5cf6;
+  --light:#b69aff;
+  --text:#f5f3ff;
+  --muted:#88869d;
+  --border:#292638;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #090812;
-  color: white;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
-
-.sidebar {
-  position: fixed;
-  width: 240px;
-  height: 100vh;
-  background: #100e1c;
-  padding: 30px 20px;
-  border-right: 1px solid #29243b;
+button,input,textarea{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;
+  background:#0d0d15;
+  border-right:1px solid var(--border);
+  padding:28px 18px;
+  position:fixed;
+  top:0;bottom:0;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
 }
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 5px;
-  color: #a78bfa;
-  margin-bottom: 8px;
+.logo{
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:4px;
+  margin:8px 10px 5px;
 }
-
-.subtitle {
-  color: #88839d;
-  font-size: 12px;
-  margin-bottom: 45px;
+.logo span{color:var(--purple)}
+.tagline{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin:0 10px 38px;
 }
-
-.menu a {
-  display: block;
-  padding: 15px;
-  margin-bottom: 10px;
-  color: #aaa5bd;
-  text-decoration: none;
-  border-radius: 10px;
+.section-label{
+  color:#66647a;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:18px 10px 12px;
 }
-
-.menu a:hover,
-.menu a.active {
-  background: #28213f;
-  color: #c4a7ff;
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
 }
-
-main {
-  margin-left: 240px;
-  padding: 40px;
+.nav button{
+  background:transparent;
+  border:0;
+  color:#a5a2b8;
+  text-align:left;
+  padding:13px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:13px;
 }
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 45px;
+.nav button.active,.nav button:hover{
+  background:#211a35;
+  color:white;
 }
-
-.top h1 {
-  font-size: 27px;
+.nav button.active{border-left:3px solid var(--purple)}
+.profile{
+  margin-top:auto;
+  border-top:1px solid var(--border);
+  padding:20px 8px 0;
+  font-size:12px;
 }
-
-.status {
-  color: #a78bfa;
-  font-size: 13px;
+.profile small{color:var(--muted)}
+.main{
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:30px 38px;
 }
-
-.welcome {
-  background: linear-gradient(120deg, #21183c, #11101e);
-  border: 1px solid #47346c;
-  border-radius: 18px;
-  padding: 35px;
-  margin-bottom: 35px;
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:38px;
 }
-
-.welcome h2 {
-  font-size: 28px;
-  margin-bottom: 12px;
+.topbar small{color:var(--muted)}
+.status{
+  border:1px solid #31563e;
+  color:#8ce4a3;
+  background:#102218;
+  padding:9px 13px;
+  border-radius:20px;
+  font-size:11px;
 }
-
-.welcome p {
-  color: #aaa5bd;
-  line-height: 1.6;
+h1{font-size:27px;margin-bottom:9px}
+.subtitle{color:var(--muted);font-size:13px}
+.welcome{
+  background:linear-gradient(115deg,#211538,#12101f 65%,#171126);
+  border:1px solid #49336d;
+  border-radius:17px;
+  padding:30px;
+  margin-bottom:27px;
+  position:relative;
+  overflow:hidden;
 }
-
-.section-title {
-  margin-bottom: 20px;
-  font-size: 20px;
+.welcome:after{
+  content:"A";
+  position:absolute;
+  right:35px;
+  top:-35px;
+  font-size:190px;
+  font-weight:900;
+  color:#ffffff08;
 }
-
-.modules {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.welcome h2{font-size:23px;margin-bottom:12px}
+.welcome p{color:#c1b6d9;font-size:13px;line-height:1.7;max-width:520px}
+.welcome strong{color:var(--light)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:20px 0 30px;
 }
-
-.module {
-  background: #151321;
-  border: 1px solid #29243b;
-  border-radius: 15px;
-  padding: 25px;
-  min-height: 155px;
-  cursor: pointer;
-  transition: .2s;
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:20px;
+  border-radius:13px;
 }
-
-.module:hover {
-  border-color: #9b75e8;
-  transform: translateY(-4px);
+.card small{color:var(--muted);font-size:11px}
+.number{font-size:27px;font-weight:bold;margin:13px 0 5px}
+.purple{color:var(--light)}
+.layout{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
 }
-
-.module .icon {
-  font-size: 27px;
-  margin-bottom: 18px;
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  margin-bottom:18px;
 }
-
-.module h3 {
-  margin-bottom: 9px;
+.panel h3{font-size:15px;margin-bottom:18px}
+.item{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
 }
-
-.module p {
-  color: #928da5;
-  font-size: 13px;
-  line-height: 1.5;
+.item:last-child{border:0}
+.item span{color:var(--muted)}
+.tag{
+  color:var(--light);
+  background:#281d40;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:10px;
 }
-
-.bottom {
-  margin-top: 40px;
-  color: #716b83;
-  font-size: 12px;
+.action{
+  background:var(--purple);
+  color:white;
+  border:0;
+  padding:11px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:12px;
 }
-
-@media(max-width:850px) {
-  .sidebar {
-    position: relative;
-    width: 100%;
-    height: auto;
+.action:hover{background:#7443dc}
+.secondary{
+  background:#242033;
+  color:white;
+  border:1px solid var(--border);
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+input,textarea{
+  width:100%;
+  background:#0c0c14;
+  border:1px solid var(--border);
+  color:white;
+  padding:13px;
+  border-radius:8px;
+  margin:8px 0 13px;
+  outline:none;
+}
+input:focus,textarea:focus{border-color:var(--purple)}
+textarea{min-height:100px;resize:vertical}
+.page{display:none}
+.page.active{display:block}
+.client-row{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+}
+.empty{color:var(--muted);font-size:12px;padding:15px 0}
+.message{
+  background:#201932;
+  padding:15px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.7;
+  margin:12px 0;
+  white-space:pre-wrap;
+}
+.footer{
+  text-align:center;
+  color:#555267;
+  font-size:10px;
+  padding:30px;
+}
+@media(max-width:850px){
+  .sidebar{width:190px;padding:20px 12px}
+  .main{margin-left:190px;width:calc(100% - 190px);padding:24px 18px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+  .app{display:block}
+  .sidebar{
+    position:relative;width:100%;height:auto;
+    padding:13px;
   }
-
-  .menu {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .menu a {
-    padding: 10px;
-    font-size: 12px;
-  }
-
-  main {
-    margin-left: 0;
-    padding: 20px;
-  }
-
-  .modules {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width:480px) {
-  .modules {
-    grid-template-columns: 1fr;
-  }
+  .logo{font-size:23px}
+  .tagline{margin-bottom:10px}
+  .section-label,.profile{display:none}
+  .nav{flex-direction:row;overflow-x:auto}
+  .nav button{white-space:nowrap;padding:10px}
+  .main{margin:0;width:100%;padding:20px 14px}
+  .topbar{margin-bottom:24px}
+  .grid{gap:9px}
+  .card{padding:14px}
+  .number{font-size:22px}
+  .welcome{padding:23px}
+  .welcome:after{font-size:120px;right:5px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <aside class="sidebar">
-  <div class="logo">ATLAS</div>
-  <div class="subtitle">INTELLIGENCE BUSINESS</div>
+  <div class="logo">ATL<span>A</span>S</div>
+  <div class="tagline">INTELLIGENCE SYSTEM</div>
 
-  <nav class="menu">
-    <a href="#" class="active">⌂ Accueil</a>
-    <a href="#prospection">◎ Prospection</a>
-    <a href="#commercial">◈ Commercial</a>
-    <a href="#devis">▤ Devis</a>
-    <a href="#gestion">▣ Gestion</a>
-    <a href="#assistant">✧ Assistant IA</a>
+  <div class="section-label">ESPACE ENTREPRISE</div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('dashboard',this)">◈ Tableau de bord</button>
+    <button onclick="showPage('assistant',this)">✧ Assistant IA</button>
+    <button onclick="showPage('clients',this)">♙ Clients & prospects</button>
+    <button onclick="showPage('commercial',this)">↗ Commercial</button>
+    <button onclick="showPage('documents',this)">▤ Devis & factures</button>
+    <button onclick="showPage('tasks',this)">✓ Organisation</button>
   </nav>
+
+  <div class="profile">
+    <div>◉ ATLAS SYSTEM</div>
+    <small>Votre espace professionnel</small>
+  </div>
 </aside>
 
-<main>
+<main class="main">
 
-  <div class="top">
-    <h1>Tableau de bord</h1>
-    <div class="status">● Système ATLAS</div>
+<div class="topbar">
+  <div>
+    <small>ATLAS / ESPACE DE TRAVAIL</small>
   </div>
+  <div class="status">● Interface active</div>
+</div>
 
-  <section class="welcome">
-    <h2>Bienvenue sur ATLAS.</h2>
+<!-- TABLEAU DE BORD -->
+<section class="page active" id="dashboard">
+
+  <div class="welcome">
+    <h2>Bienvenue dans <strong>ATLAS.</strong></h2>
     <p>
-      Votre entreprise mérite plus qu'un simple assistant.
-      ATLAS centralise, automatise et optimise vos activités
-      professionnelles depuis un seul espace intelligent.
+      Votre entreprise entre dans une nouvelle dimension.
+      Centralisez vos activités, organisez votre travail
+      et préparez l'automatisation de vos opérations.
     </p>
-  </section>
-
-  <h2 class="section-title">Votre espace professionnel</h2>
-
-  <section class="modules">
-
-    <div class="module" id="prospection"
-      onclick="openModule('Prospection')">
-      <div class="icon">◎</div>
-      <h3>Prospection</h3>
-      <p>Recherche de prospects et identification de nouvelles opportunités.</p>
-    </div>
-
-    <div class="module" id="commercial"
-      onclick="openModule('Commercial')">
-      <div class="icon">◈</div>
-      <h3>Commercial</h3>
-      <p>Suivi des clients, réponses aux demandes et développement commercial.</p>
-    </div>
-
-    <div class="module" id="devis"
-      onclick="openModule('Devis')">
-      <div class="icon">▤</div>
-      <h3>Devis & Facturation</h3>
-      <p>Préparation des devis et organisation de la facturation.</p>
-    </div>
-
-    <div class="module" id="gestion"
-      onclick="openModule('Gestion')">
-      <div class="icon">▣</div>
-      <h3>Gestion d'entreprise</h3>
-      <p>Suivi administratif, organisation et pilotage de l'activité.</p>
-    </div>
-
-    <div class="module" onclick="openModule('Comptabilité')">
-      <div class="icon">▥</div>
-      <h3>Comptabilité</h3>
-      <p>Suivi des dépenses, recettes et indicateurs financiers.</p>
-    </div>
-
-    <div class="module" id="assistant"
-      onclick="openModule('Assistant IA')">
-      <div class="icon">✧</div>
-      <h3>Assistant IA</h3>
-      <p>Un assistant intelligent pour accompagner votre entreprise.</p>
-    </div>
-
-  </section>
-
-  <div class="bottom">
-    ATLAS © 2026 — Intelligence au service des entreprises.
   </div>
 
+  <h1>Vue d'ensemble</h1>
+  <p class="subtitle">Votre activité professionnelle en un seul endroit.</p>
+
+  <div class="grid">
+    <div class="card">
+      <small>CLIENTS ENREGISTRÉS</small>
+      <div class="number purple" id="clientCount">0</div>
+      <small>Dans votre espace</small>
+    </div>
+    <div class="card">
+      <small>PROSPECTS</small>
+      <div class="number">0</div>
+      <small>À développer</small>
+    </div>
+    <div class="card">
+      <small>DEVIS CRÉÉS</small>
+      <div class="number">0</div>
+      <small>À venir</small>
+    </div>
+    <div class="card">
+      <small>AUTOMATISATIONS</small>
+      <div class="number purple">0</div>
+      <small>À configurer</small>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h3>Votre espace de travail</h3>
+      <div class="item">Assistant intelligent <span>Disponible en démonstration</span></div>
+      <div class="item">Gestion des clients <span>Disponible</span></div>
+      <div class="item">Gestion commerciale <span>En préparation</span></div>
+      <div class="item">Automatisations <span>À connecter</span></div>
+    </div>
+    <div class="panel">
+      <h3>Centre de contrôle</h3>
+      <p class="subtitle">Commencez à utiliser votre espace ATLAS.</p>
+      <br>
+      <button class="action" onclick="showPage('clients')">Ajouter un client +</button>
+      <br><br>
+      <button class="secondary" onclick="showPage('assistant')">Ouvrir l'assistant IA</button>
+    </div>
+  </div>
+</section>
+
+<!-- ASSISTANT -->
+<section class="page" id="assistant">
+  <h1>Assistant ATLAS</h1>
+  <p class="subtitle">Votre assistant professionnel.</p>
+  <br>
+  <div class="panel">
+    <h3>✧ ATLAS INTELLIGENCE</h3>
+    <div class="message">
+Bonjour. Je suis l'interface de démonstration d'ATLAS.
+
+Je peux vous aider à préparer des idées, organiser des demandes et rédiger des textes.
+
+Le moteur d'intelligence artificielle devra être connecté pour obtenir de véritables réponses générées par IA.
+    </div>
+    <label>Votre demande</label>
+    <textarea id="question" placeholder="Exemple : aide-moi à préparer un devis pour un client..."></textarea>
+    <button class="action" onclick="demoAnswer()">Envoyer</button>
+    <div id="answer"></div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="page" id="clients">
+  <h1>Clients & prospects</h1>
+  <p class="subtitle">Centralisez vos contacts professionnels.</p>
+  <br>
+  <div class="panel">
+    <h3>Ajouter un contact</h3>
+    <input id="name" placeholder="Nom du client ou entreprise">
+    <input id="email" type="email" placeholder="Adresse e-mail">
+    <input id="phone" placeholder="Téléphone">
+    <button class="action" onclick="addClient()">Enregistrer le contact +</button>
+  </div>
+  <div class="panel">
+    <h3>Votre répertoire</h3>
+    <div id="clientList"></div>
+  </div>
+</section>
+
+<!-- COMMERCIAL -->
+<section class="page" id="commercial">
+  <h1>Développement commercial</h1>
+  <p class="subtitle">Préparez et structurez votre prospection.</p>
+  <br>
+  <div class="panel">
+    <h3>Préparer une prospection</h3>
+    <input id="company" placeholder="Nom de l'entreprise ciblée">
+    <input id="sector" placeholder="Secteur d'activité">
+    <textarea id="pitch" placeholder="Informations ou objectif de la prospection"></textarea>
+    <button class="action" onclick="prepareProspect()">Préparer</button>
+    <div id="prospectResult"></div>
+  </div>
+  <div class="panel">
+    <h3>Objectif ATLAS</h3>
+    <p class="subtitle">
+      À terme, ATLAS pourra rechercher des prospects,
+      préparer des approches commerciales et suivre
+      les échanges après connexion à des services externes.
+    </p>
+  </div>
+</section>
+
+<!-- DOCUMENTS -->
+<section class="page" id="documents">
+  <h1>Devis & facturation</h1>
+  <p class="subtitle">Préparez vos documents professionnels.</p>
+  <br>
+  <div class="panel">
+    <h3>Créer un brouillon de devis</h3>
+    <input id="quoteClient" placeholder="Nom du client">
+    <input id="quoteService" placeholder="Description de la prestation">
+    <input id="quotePrice" type="number" placeholder="Montant en euros">
+    <button class="action" onclick="createQuote()">Créer le brouillon</button>
+    <div id="quoteResult"></div>
+  </div>
+</section>
+
+<!-- ORGANISATION -->
+<section class="page" id="tasks">
+  <h1>Organisation</h1>
+  <p class="subtitle">Gérez vos priorités et votre travail.</p>
+  <br>
+  <div class="panel">
+    <h3>Nouvelle tâche</h3>
+    <input id="taskInput" placeholder="Exemple : rappeler un client">
+    <button class="action" onclick="addTask()">Ajouter une tâche +</button>
+  </div>
+  <div class="panel">
+    <h3>Liste des tâches</h3>
+    <div id="taskList"></div>
+  </div>
+</section>
+
+<div class="footer">ATLAS © 2026 — INTELLIGENCE FOR BUSINESS</div>
 </main>
+</div>
 
 <script>
-function openModule(name) {
-  alert(name + " : module en cours de développement.");
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else document.querySelectorAll('.nav button').forEach(b=>{
+    if(b.getAttribute('onclick').includes(id)) b.classList.add('active');
+  });
+  window.scrollTo(0,0);
 }
-</script>
 
+let clients=JSON.parse(localStorage.getItem('atlasClients')||'[]');
+let tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]');
+
+function save(){
+  localStorage.setItem('atlasClients',JSON.stringify(clients));
+  localStorage.setItem('atlasTasks',JSON.stringify(tasks));
+}
+
+function renderClients(){
+  document.getElementById('clientCount').textContent=clients.length;
+  const list=document.getElementById('clientList');
+  list.innerHTML='';
+  if(!clients.length){
+    list.innerHTML='<p class="empty">Aucun contact enregistré.</p>';
+    return;
+  }
+  clients.forEach((c,i)=>{
+    const row=document.createElement('div');
+    row.className='client-row';
+    const name=document.createElement('strong');
+    name.textContent=c.name;
+    const email=document.createElement('span');
+    email.textContent=c.email||c.phone||'Sans coordonnées';
+    const del=document.createElement('button');
+    del.className='secondary';
+    del.textContent='Supprimer';
+    del.onclick=()=>{clients.splice(i,1);save();renderClients()};
+    row.append(name,email,del);
+    list.appendChild(row);
+  });
+}
+
+function addClient(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!name){alert('Entrez un nom.');return;}
+  clients.push({name,email,phone});
+  save();renderClients();
+  document.getElementById('name').value='';
+  document.getElementById('email').value='';
+  document.getElementById('phone').value='';
+  alert('Contact enregistré.');
+}
+
+function addTask(){
+  const input=document.getElementById('taskInput');
+  if(!input.value.trim())return;
+  tasks.push(input.value.trim());
+  input.value='';
+  save();renderTasks();
+}
+
+function renderTasks(){
+  const list=document.getElementById('taskList');
+  list.innerHTML='';
+  if(!tasks.length){
+    list.innerHTML='<p class="empty">Aucune tâche pour le moment.</p>';
+    return;
+  }
+  tasks.forEach((t,i)=>{
+    const row=document.createElement('div');
+    row.className='item';
+    const label=document.createElement('span');
+    label.textContent=t;
+    const done=document.createElement('button');
+    done.className='secondary';
+    done.textContent='Terminer';
+    done.onclick=()=>{tasks.splice(i,1);save();renderTasks()};
+    row.append(label,done);
+    list.appendChild(row);
+  });
+}
+
+function demoAnswer(){
+  const q=document.getElementById('question').value.trim();
+  if(!q){alert('Écrivez votre demande.');return;}
+  const result=document.getElementById('answer');
+  result.textContent='';
+  const box=document.createElement('div');
+  box.className='message';
+  box.textContent='Votre demande a bien été saisie dans la démonstration ATLAS. Pour obtenir une véritable réponse intelligente, le moteur IA devra être connecté.';
+  result.appendChild(box);
+}
+
+function prepareProspect(){
+  const company=document.getElementById('company').value.trim();
+  const sector=document.getElementById('sector').value.trim();
+  const pitch=document.getElementById('pitch').value.trim();
+  if(!company){alert('Indiquez une entreprise.');return;}
+  const result=document.getElementById('prospectResult');
+  result.textContent='';
+  const box=document.createElement('div');
+  box.className='message';
+  box.textContent='FICHE DE PROSPECTION\nEntreprise : '+company+'\nSecteur : '+sector+'\nObjectif : '+pitch+'\n\nBrouillon uniquement : la recherche et la qualification automatiques seront ajoutées ultérieurement.';
+  result.appendChild(box);
+}
+
+function createQuote(){
+  const client=document.getElementById('quoteClient').value.trim();
+  const service=document.getElementById('quoteService').value.trim();
+  const price=document.getElementById('quotePrice').value;
+  if(!client||!service||price===''){alert('Complétez les informations.');return;}
+  const result=document.getElementById('quoteResult');
+  result.textContent='';
+  const box=document.createElement('div');
+  box.className='message';
+  box.textContent='BROUILLON DE DEVIS\nClient : '+client+'\nPrestation : '+service+'\nMontant : '+Number(price).toFixed(2)+' €\n\nDocument de démonstration non valable comme facture.';
+  result.appendChild(box);
+}
+
+renderClients();
+renderTasks();
+</script>
 </body>
 </html>
