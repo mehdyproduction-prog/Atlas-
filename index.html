@@ -526,5 +526,149 @@ document.getElementById("workspace-name").addEventListener("change",e=>{
 
 loadClients();
 </script>
+ <script>
+/* ATLAS - Prospection connectée à Supabase */
+window.addEventListener('load', function () {
+  var page = document.getElementById('page-prospection');
+  if (!page) return;
+  var STATUTS = ['nouveau', 'contacté', 'relancé', 'gagné', 'perdu'];
+  var rows = [];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 3500);
+  }
+  function options(selected) {
+    return STATUTS.map(function (s) {
+      return '<option value="' + s + '"' + (s === selected ? ' selected' : '') + '>' + s + '</option>';
+    }).join('');
+  }
+
+  var st = page.querySelector('.module-status');
+  if (st) st.textContent = 'CONNECTÉ';
+
+  page.insertAdjacentHTML('beforeend', `
+    <div class="section-head" style="margin-top:30px">
+      <div><h3 style="margin:0">Mes prospects</h3></div>
+      <button class="primary-btn" id="pros-add">+ Nouveau prospect</button>
+    </div>
+    <div class="toolbar">
+      <input class="field search" id="pros-search" placeholder="Rechercher un prospect...">
+      <select class="field" id="pros-filter" style="width:auto">
+        <option value="">Tous les statuts</option>${options('')}
+      </select>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Entreprise</th><th>Contact</th><th>Email</th><th>Téléphone</th><th>Secteur</th><th>Statut</th><th></th></tr></thead>
+          <tbody id="pros-body"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="pros-empty" style="display:none">Aucun prospect pour le moment.</div>
+    </div>
+  `);
+
+  var modal = document.createElement('div');
+  modal.className = 'modal-backdrop';
+  modal.innerHTML = `
+    <div class="modal">
+      <h2>Nouveau prospect</h2>
+      <p>Ajoutez une entreprise à contacter.</p>
+      <div class="form-grid">
+        <div class="form-group full"><label>Nom de l'entreprise *</label><input class="field" id="pr-entreprise" placeholder="Ex : Optique Martin"></div>
+        <div class="form-group"><label>Nom du contact</label><input class="field" id="pr-contact" placeholder="Prénom et nom"></div>
+        <div class="form-group"><label>Secteur d'activité</label><input class="field" id="pr-secteur" placeholder="Ex : Optique"></div>
+        <div class="form-group"><label>Email</label><input class="field" id="pr-email" placeholder="contact@entreprise.fr"></div>
+        <div class="form-group"><label>Téléphone</label><input class="field" id="pr-tel" placeholder="06..."></div>
+        <div class="form-group full"><label>Notes</label><input class="field" id="pr-notes" placeholder="Infos utiles"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="pros-cancel">Annuler</button>
+        <button class="primary-btn" id="pros-save">Enregistrer le prospect</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  function render() {
+    var q = document.getElementById('pros-search').value.toLowerCase();
+    var f = document.getElementById('pros-filter').value;
+    var list = rows.filter(function (p) {
+      var txt = [p.nom_entreprise, p.nom_contact, p.email, p.secteur_activite].join(' ').toLowerCase();
+      return (!q || txt.indexOf(q) > -1) && (!f || p.statut === f);
+    });
+    document.getElementById('pros-body').innerHTML = list.map(function (p) {
+      return '<tr><td><strong>' + esc(p.nom_entreprise) + '</strong></td><td>' + esc(p.nom_contact) +
+        '</td><td>' + esc(p.email) + '</td><td>' + esc(p.telephone) + '</td><td>' + esc(p.secteur_activite) +
+        '</td><td><select class="field" data-id="' + p.id + '" style="padding:7px 9px">' + options(p.statut) +
+        '</select></td><td><button class="secondary-btn" data-del="' + p.id + '">Supprimer</button></td></tr>';
+    }).join('');
+    document.getElementById('pros-empty').style.display = list.length ? 'none' : 'block';
+  }
+
+  async function load() {
+    try {
+      var r = await db.from('prospects').select('*').order('created_at', { ascending: false });
+      if (r.error) { toast('Erreur : ' + r.error.message); return; }
+      rows = r.data || [];
+      render();
+    } catch (e) { toast('Erreur : ' + e.message); }
+  }
+
+  async function save() {
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    if (!v('pr-entreprise')) { toast("Le nom de l'entreprise est obligatoire"); return; }
+    try {
+      var r = await db.from('prospects').insert([{
+        nom_entreprise: v('pr-entreprise'),
+        nom_contact: v('pr-contact'),
+        secteur_activite: v('pr-secteur'),
+        email: v('pr-email'),
+        telephone: v('pr-tel'),
+        notes: v('pr-notes'),
+        statut: 'nouveau'
+      }]);
+      if (r.error) { toast('Erreur : ' + r.error.message); return; }
+      ['pr-entreprise', 'pr-contact', 'pr-secteur', 'pr-email', 'pr-tel', 'pr-notes'].forEach(function (id) {
+        document.getElementById(id).value = '';
+      });
+      modal.classList.remove('show');
+      toast('Prospect enregistré');
+      load();
+    } catch (e) { toast('Erreur : ' + e.message); }
+  }
+
+  document.getElementById('pros-add').addEventListener('click', function () { modal.classList.add('show'); });
+  document.getElementById('pros-cancel').addEventListener('click', function () { modal.classList.remove('show'); });
+  document.getElementById('pros-save').addEventListener('click', save);
+  document.getElementById('pros-search').addEventListener('input', render);
+  document.getElementById('pros-filter').addEventListener('change', render);
+
+  document.getElementById('pros-body').addEventListener('change', async function (e) {
+    var id = e.target.getAttribute('data-id');
+    if (!id) return;
+    var r = await db.from('prospects').update({ statut: e.target.value }).eq('id', id);
+    if (r.error) toast('Erreur : ' + r.error.message); else toast('Statut mis à jour');
+  });
+  document.getElementById('pros-body').addEventListener('click', async function (e) {
+    var id = e.target.getAttribute('data-del');
+    if (!id || !window.confirm('Supprimer ce prospect ?')) return;
+    var r = await db.from('prospects').delete().eq('id', id);
+    if (r.error) toast('Erreur : ' + r.error.message); else { toast('Prospect supprimé'); load(); }
+  });
+
+  var nav = document.querySelector('[data-page="prospection"]');
+  if (nav) nav.addEventListener('click', load);
+  load();
+});
+</script>
 </body>
 </html>
