@@ -4,570 +4,519 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATLAS | Intelligence professionnelle</title>
-
+<title>ATLAS OS — Intelligence for Business</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#09090f;
-  --panel:#11111b;
-  --panel2:#171725;
-  --purple:#8b5cf6;
-  --light:#b69aff;
-  --text:#f5f3ff;
-  --muted:#88869d;
-  --border:#292638;
+:root{
+ --bg:#080810;--panel:#10101c;--panel2:#151523;--line:rgba(255,255,255,.075);
+ --text:#f4f2ff;--muted:#89879e;--accent:#9b72ff;--accent2:#6840e8;
+ --glow:rgba(139,92,246,.25);--green:#57e6b1;--red:#ff7189;
+ --sidebar:260px;--radius:20px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-button,input,textarea{font:inherit}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 0%,rgba(106,63,220,.13),transparent 40%),radial-gradient(ellipse at 5% 90%,rgba(72,40,150,.09),transparent 35%);z-index:-1}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;
-  background:#0d0d15;
-  border-right:1px solid var(--border);
-  padding:28px 18px;
-  position:fixed;
-  top:0;bottom:0;
-  display:flex;
-  flex-direction:column;
-  z-index:5;
-}
-.logo{
-  font-size:29px;
-  font-weight:900;
-  letter-spacing:4px;
-  margin:8px 10px 5px;
-}
-.logo span{color:var(--purple)}
-.tagline{
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
-  margin:0 10px 38px;
-}
-.section-label{
-  color:#66647a;
-  font-size:10px;
-  letter-spacing:2px;
-  margin:18px 10px 12px;
-}
-.nav{
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-}
-.nav button{
-  background:transparent;
-  border:0;
-  color:#a5a2b8;
-  text-align:left;
-  padding:13px;
-  border-radius:9px;
-  cursor:pointer;
-  font-size:13px;
-}
-.nav button.active,.nav button:hover{
-  background:#211a35;
-  color:white;
-}
-.nav button.active{border-left:3px solid var(--purple)}
-.profile{
-  margin-top:auto;
-  border-top:1px solid var(--border);
-  padding:20px 8px 0;
-  font-size:12px;
-}
-.profile small{color:var(--muted)}
-.main{
-  margin-left:245px;
-  width:calc(100% - 245px);
-  padding:30px 38px;
-}
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:38px;
-}
-.topbar small{color:var(--muted)}
-.status{
-  border:1px solid #31563e;
-  color:#8ce4a3;
-  background:#102218;
-  padding:9px 13px;
-  border-radius:20px;
-  font-size:11px;
-}
-h1{font-size:27px;margin-bottom:9px}
-.subtitle{color:var(--muted);font-size:13px}
-.welcome{
-  background:linear-gradient(115deg,#211538,#12101f 65%,#171126);
-  border:1px solid #49336d;
-  border-radius:17px;
-  padding:30px;
-  margin-bottom:27px;
-  position:relative;
-  overflow:hidden;
-}
-.welcome:after{
-  content:"A";
-  position:absolute;
-  right:35px;
-  top:-35px;
-  font-size:190px;
-  font-weight:900;
-  color:#ffffff08;
-}
-.welcome h2{font-size:23px;margin-bottom:12px}
-.welcome p{color:#c1b6d9;font-size:13px;line-height:1.7;max-width:520px}
-.welcome strong{color:var(--light)}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin:20px 0 30px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:20px;
-  border-radius:13px;
-}
-.card small{color:var(--muted);font-size:11px}
-.number{font-size:27px;font-weight:bold;margin:13px 0 5px}
-.purple{color:var(--light)}
-.layout{
-  display:grid;
-  grid-template-columns:1.5fr 1fr;
-  gap:18px;
-}
-.panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:22px;
-  margin-bottom:18px;
-}
-.panel h3{font-size:15px;margin-bottom:18px}
-.item{
-  padding:14px 0;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:12px;
-}
-.item:last-child{border:0}
-.item span{color:var(--muted)}
-.tag{
-  color:var(--light);
-  background:#281d40;
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:10px;
-}
-.action{
-  background:var(--purple);
-  color:white;
-  border:0;
-  padding:11px 16px;
-  border-radius:8px;
-  cursor:pointer;
-  font-size:12px;
-}
-.action:hover{background:#7443dc}
-.secondary{
-  background:#242033;
-  color:white;
-  border:1px solid var(--border);
-  padding:10px 14px;
-  border-radius:8px;
-  cursor:pointer;
-}
-input,textarea{
-  width:100%;
-  background:#0c0c14;
-  border:1px solid var(--border);
-  color:white;
-  padding:13px;
-  border-radius:8px;
-  margin:8px 0 13px;
-  outline:none;
-}
-input:focus,textarea:focus{border-color:var(--purple)}
-textarea{min-height:100px;resize:vertical}
-.page{display:none}
+.sidebar{width:var(--sidebar);position:fixed;inset:0 auto 0 0;background:rgba(10,10,19,.91);backdrop-filter:blur(24px);border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 8px 34px}
+.brand-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b99aff,#6635e8);display:grid;place-items:center;box-shadow:0 0 28px var(--glow);font-family:'Space Grotesk';font-weight:800;font-size:21px;color:white}
+.brand-name{font-family:'Space Grotesk';font-size:21px;font-weight:700;letter-spacing:3px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2.5px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:1.8px;color:#66647c;font-weight:700;padding:12px 12px 9px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:#9290a6;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}
+.nav button:hover{background:rgba(255,255,255,.045);color:white}
+.nav button.active{background:linear-gradient(100deg,rgba(145,102,255,.2),rgba(145,102,255,.045));border-color:rgba(165,130,255,.19);color:#d9caff;box-shadow:inset 3px 0 #a27bff}
+.nav-icon{font-size:17px;width:21px;text-align:center}
+.nav-badge{margin-left:auto;background:#7048d9;color:white;font-size:9px;padding:3px 7px;border-radius:20px}
+.sidebar-bottom{margin-top:auto}
+.system-card{padding:15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(140deg,rgba(143,102,255,.12),rgba(255,255,255,.02))}
+.system-top{display:flex;align-items:center;gap:8px;font-size:11px;color:#c9b9ff}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.system-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.main{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));padding:27px 38px 55px;max-width:1800px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb strong{color:#e7e1ff;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{height:39px;width:39px;border:1px solid var(--line);background:var(--panel);color:#c8c3dc;border-radius:12px;font-size:16px}
+.profile{display:flex;align-items:center;gap:10px;border-left:1px solid var(--line);padding-left:17px}
+.avatar{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,#a77cff,#4522a0);display:grid;place-items:center;font-size:13px;font-weight:800}
+.profile small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.page{display:none;animation:appear .35s ease}
 .page.active{display:block}
-.client-row{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  align-items:center;
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
-  font-size:12px;
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{font-size:10px;color:#b79aff;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:'Space Grotesk';font-size:clamp(28px,3vw,39px);letter-spacing:-1.7px;margin:9px 0 8px}
+.subtitle{color:var(--muted);font-size:13px}
+.hero{position:relative;overflow:hidden;padding:28px 30px;border:1px solid rgba(164,127,255,.2);border-radius:23px;background:linear-gradient(110deg,rgba(65,39,120,.5),rgba(22,19,39,.85) 55%,rgba(15,14,25,.9));margin-bottom:22px;min-height:176px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:7%;top:-190px;background:radial-gradient(circle,rgba(169,130,255,.34),transparent 68%);filter:blur(8px)}
+.hero-content{position:relative;z-index:2;max-width:600px}
+.hero h2{font-family:'Space Grotesk';font-size:25px;letter-spacing:-.7px;margin:10px 0}
+.hero p{font-size:12px;color:#b4aecb;line-height:1.7;max-width:490px;margin-bottom:18px}
+.primary-btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,#a982ff,#7044e8);color:white;font-size:12px;font-weight:700;box-shadow:0 7px 25px rgba(118,75,230,.25);transition:.2s}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(118,75,230,.4)}
+.secondary-btn{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#ded9ed;border-radius:11px;padding:10px 14px;font-size:12px}
+.hero-orb{position:absolute;right:13%;top:24px;width:125px;height:125px;border-radius:50%;border:1px solid rgba(189,159,255,.3);box-shadow:0 0 50px rgba(139,92,246,.25),inset 0 0 40px rgba(139,92,246,.13)}
+.hero-orb:before,.hero-orb:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid rgba(189,159,255,.25)}
+.hero-orb:after{inset:28px;background:radial-gradient(circle,#bda2ff 0%,#7046d8 22%,rgba(100,58,200,.15) 70%,transparent 72%);box-shadow:0 0 35px #8e61ff}
+.grid{display:grid;gap:15px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.panel{background:linear-gradient(145deg,rgba(22,22,36,.94),rgba(14,14,24,.94));border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}
+.kpi-top{display:flex;justify-content:space-between;align-items:center}
+.kpi-label{font-size:11px;color:var(--muted)}
+.kpi-icon{height:32px;width:32px;border-radius:10px;background:rgba(151,111,255,.13);display:grid;place-items:center;color:#c3a9ff}
+.kpi-value{font-family:'Space Grotesk';font-size:29px;font-weight:700;letter-spacing:-1px;margin:14px 0 5px}
+.kpi-foot{font-size:10px;color:var(--muted)}
+.up{color:var(--green)}
+.middle{grid-template-columns:1.55fr 1fr;margin-bottom:17px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel-heading h3{font-size:14px;margin:0;font-weight:600}
+.panel-heading span{font-size:10px;color:var(--muted)}
+.chart-wrap{height:190px;position:relative}
+.chart-wrap svg{width:100%;height:100%;overflow:visible}
+.chart-labels{display:flex;justify-content:space-between;color:#747187;font-size:9px;margin-top:8px}
+.chart-grid{stroke:rgba(255,255,255,.07);stroke-dasharray:4 5}
+.chart-line{fill:none;stroke:#a786ff;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(167,134,255,.7))}
+.chart-area{fill:url(#areaFill)}
+.ai-card{background:linear-gradient(145deg,rgba(83,51,153,.22),rgba(18,17,30,.96));border-color:rgba(157,119,255,.2)}
+.ai-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.ai-symbol{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#a77cff,#5d32c9);display:grid;place-items:center;box-shadow:0 0 22px var(--glow);font-size:19px}
+.ai-head h3{font-size:14px;margin:0}
+.ai-head small{font-size:10px;color:#a89cce}
+.ai-message{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);padding:14px;border-radius:13px;font-size:11px;line-height:1.7;color:#c4bfd4}
+.ai-message strong{color:#e5d8ff}
+.ai-suggestion{display:flex;gap:9px;margin-top:13px;align-items:center;color:#bfa9ff;font-size:10px}
+.bottom-grid{grid-template-columns:1.2fr .8fr}
+.activity{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.activity:last-child{border:0}
+.activity-icon{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.05);display:grid;place-items:center}
+.activity-info{flex:1;min-width:0}
+.activity-info strong{display:block;font-size:11px;font-weight:600}
+.activity-info small{color:var(--muted);font-size:10px}
+.activity-time{color:#77748d;font-size:9px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:13px;padding:14px;text-align:left;color:#e5e0f2;transition:.2s}
+.quick:hover{border-color:rgba(168,130,255,.4);background:rgba(145,102,255,.08)}
+.quick span{display:block;font-size:19px;margin-bottom:9px}
+.quick strong{font-size:11px}
+.quick small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:23px;gap:15px}
+.section-head h1{font-size:32px}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.search{flex:1;min-width:190px}
+.field{background:#11111d;border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:white;outline:none;width:100%;font-size:12px}
+.field:focus{border-color:#9471eb;box-shadow:0 0 0 3px rgba(145,102,255,.1)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;color:#77748e;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:13px 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c9c5d6}
+td strong{color:#f0ecfa}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(87,230,177,.1);color:#70e8bb;font-size:9px}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.module-card{padding:23px;transition:.2s}
+.module-card:hover{transform:translateY(-3px);border-color:rgba(160,124,255,.3)}
+.module-card .big-icon{font-size:25px;margin-bottom:19px}
+.module-card h3{font-size:14px;margin-bottom:7px}
+.module-card p{font-size:11px;color:var(--muted);line-height:1.6;min-height:35px}
+.module-status{font-size:9px;color:#bda4ff}
+.ai-workspace{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.chat-panel{min-height:490px;display:flex;flex-direction:column}
+.chat-feed{flex:1;display:flex;flex-direction:column;gap:13px;padding:10px 0}
+.chat-bubble{max-width:80%;padding:13px 15px;border-radius:15px;font-size:12px;line-height:1.65}
+.chat-bubble.ai{background:rgba(255,255,255,.05);border:1px solid var(--line);align-self:flex-start;color:#d4cee4}
+.chat-bubble.user{background:linear-gradient(120deg,#7248d5,#8c62ed);align-self:flex-end;color:white}
+.chat-input{display:flex;gap:9px;padding-top:15px;border-top:1px solid var(--line)}
+.chat-input input{flex:1}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line);gap:15px}
+.settings-row strong{font-size:12px}
+.settings-row small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.color-picks{display:flex;gap:9px}
+.swatch{width:27px;height:27px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.swatch.selected{outline:2px solid white;outline-offset:3px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:50;padding:15px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(480px,100%);background:#141321;border:1px solid rgba(170,140,255,.22);border-radius:20px;padding:24px;box-shadow:0 25px 100px #000}
+.modal h2{font-family:'Space Grotesk';font-size:21px;margin-bottom:5px}
+.modal p{color:var(--muted);font-size:11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:19px 0}
+.form-group label{display:block;font-size:10px;color:#a6a1b9;margin-bottom:7px}
+.form-group.full{grid-column:1/-1}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px}
+.toast{position:fixed;right:25px;bottom:25px;background:#1d1930;border:1px solid rgba(170,140,255,.3);padding:13px 17px;border-radius:12px;color:white;font-size:12px;z-index:80;display:none}
+.toast.show{display:block;animation:appear .2s}
+.mobile-menu{display:none}
+@media(max-width:1100px){.main{padding:24px}.kpis{grid-template-columns:repeat(2,1fr)}.middle{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,1fr)}.hero-orb{right:7%}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:.25s;width:275px;box-shadow:20px 0 60px #000}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin:0;width:100%;padding:18px 15px 40px}
+ .mobile-menu{display:block}
+ .topbar{margin-bottom:24px}
+ .profile>div:last-child{display:none}
+ .hero{padding:22px 20px;min-height:190px}
+ .hero-orb{width:85px;height:85px;right:20px;top:24px;opacity:.65}
+ .hero h2{font-size:21px;max-width:75%}
+ .hero p{max-width:90%}
+ .kpis{gap:9px}
+ .panel{padding:15px;border-radius:16px}
+ .kpi-value{font-size:24px}
+ .bottom-grid,.ai-workspace{grid-template-columns:1fr}
+ .module-grid{grid-template-columns:1fr 1fr}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .section-head h1{font-size:27px}
+ .form-grid{grid-template-columns:1fr}
+ .form-group.full{grid-column:auto}
 }
-.empty{color:var(--muted);font-size:12px;padding:15px 0}
-.message{
-  background:#201932;
-  padding:15px;
-  border-radius:10px;
-  font-size:13px;
-  line-height:1.7;
-  margin:12px 0;
-  white-space:pre-wrap;
-}
-.footer{
-  text-align:center;
-  color:#555267;
-  font-size:10px;
-  padding:30px;
-}
-@media(max-width:850px){
-  .sidebar{width:190px;padding:20px 12px}
-  .main{margin-left:190px;width:calc(100% - 190px);padding:24px 18px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .layout{grid-template-columns:1fr}
-}
-@media(max-width:580px){
-  .app{display:block}
-  .sidebar{
-    position:relative;width:100%;height:auto;
-    padding:13px;
-  }
-  .logo{font-size:23px}
-  .tagline{margin-bottom:10px}
-  .section-label,.profile{display:none}
-  .nav{flex-direction:row;overflow-x:auto}
-  .nav button{white-space:nowrap;padding:10px}
-  .main{margin:0;width:100%;padding:20px 14px}
-  .topbar{margin-bottom:24px}
-  .grid{gap:9px}
-  .card{padding:14px}
-  .number{font-size:22px}
-  .welcome{padding:23px}
-  .welcome:after{font-size:120px;right:5px}
-}
+@media(max-width:390px){.module-grid{grid-template-columns:1fr}.kpi-label{font-size:10px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
-<aside class="sidebar">
-  <div class="logo">ATL<span>A</span>S</div>
-  <div class="tagline">INTELLIGENCE SYSTEM</div>
-
-  <div class="section-label">ESPACE ENTREPRISE</div>
-  <nav class="nav">
-    <button class="active" onclick="showPage('dashboard',this)">◈ Tableau de bord</button>
-    <button onclick="showPage('assistant',this)">✧ Assistant IA</button>
-    <button onclick="showPage('clients',this)">♙ Clients & prospects</button>
-    <button onclick="showPage('commercial',this)">↗ Commercial</button>
-    <button onclick="showPage('documents',this)">▤ Devis & factures</button>
-    <button onclick="showPage('tasks',this)">✓ Organisation</button>
-  </nav>
-
-  <div class="profile">
-    <div>◉ ATLAS SYSTEM</div>
-    <small>Votre espace professionnel</small>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-icon">A</div>
+  <div><div class="brand-name">ATLAS</div><div class="brand-sub">INTELLIGENCE SYSTEM</div></div>
+ </div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="nav-icon">◈</span>Vue générale</button>
+  <button data-page="lia"><span class="nav-icon">✳</span>LIA Intelligence <span class="nav-badge">AI</span></button>
+  <button data-page="clients"><span class="nav-icon">◉</span>Clients</button>
+  <button data-page="prospection"><span class="nav-icon">⌁</span>Prospection</button>
+  <button data-page="devis"><span class="nav-icon">▤</span>Devis & factures</button>
+  <button data-page="messages"><span class="nav-icon">✉</span>Messages</button>
+  <button data-page="agenda"><span class="nav-icon">▦</span>Agenda</button>
+  <div class="nav-label">INTELLIGENCE</div>
+  <button data-page="analytics"><span class="nav-icon">⌁</span>Analytics</button>
+  <button data-page="automations"><span class="nav-icon">⟳</span>Automatisations</button>
+ </nav>
+ <div class="sidebar-bottom">
+  <div class="nav">
+   <button data-page="settings"><span class="nav-icon">⚙</span>Personnalisation</button>
   </div>
+  <div class="system-card">
+   <div class="system-top"><span class="dot"></span> SYSTEM ONLINE</div>
+   <p>Votre espace ATLAS est prêt. L'intelligence centrale attend vos instructions.</p>
+  </div>
+ </div>
 </aside>
 
 <main class="main">
-
-<div class="topbar">
-  <div>
-    <small>ATLAS / ESPACE DE TRAVAIL</small>
+ <header class="topbar">
+  <div class="row" style="display:flex;align-items:center;gap:12px">
+   <button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button>
+   <div class="breadcrumb">ATLAS / <strong id="crumb">Vue générale</strong></div>
   </div>
-  <div class="status">● Interface active</div>
-</div>
-
-<!-- TABLEAU DE BORD -->
-<section class="page active" id="dashboard">
-
-  <div class="welcome">
-    <h2>Bienvenue dans <strong>ATLAS.</strong></h2>
-    <p>
-      Votre entreprise entre dans une nouvelle dimension.
-      Centralisez vos activités, organisez votre travail
-      et préparez l'automatisation de vos opérations.
-    </p>
+  <div class="top-actions">
+   <button class="icon-btn" onclick="showToast('Centre de notifications bientôt disponible')">♧</button>
+   <div class="profile"><div class="avatar">A</div><div><strong style="font-size:11px">Mon entreprise</strong><small>Workspace Owner</small></div></div>
   </div>
+ </header>
 
-  <h1>Vue d'ensemble</h1>
-  <p class="subtitle">Votre activité professionnelle en un seul endroit.</p>
-
-  <div class="grid">
-    <div class="card">
-      <small>CLIENTS ENREGISTRÉS</small>
-      <div class="number purple" id="clientCount">0</div>
-      <small>Dans votre espace</small>
+ <section class="page active" id="page-dashboard">
+  <div class="hero">
+   <div class="hero-content">
+    <div class="eyebrow">✳ ATLAS INTELLIGENCE / SYSTEM 01</div>
+    <h2>Votre entreprise.<br>Une nouvelle dimension.</h2>
+    <p>Centralisez vos opérations, comprenez vos données et pilotez votre activité depuis une seule intelligence.</p>
+    <button class="primary-btn" onclick="navigate('lia')">Entrer dans LIA ↗</button>
+   </div>
+   <div class="hero-orb"></div>
+  </div>
+  <div class="grid kpis">
+   <div class="panel"><div class="kpi-top"><span class="kpi-label">Clients enregistrés</span><span class="kpi-icon">◉</span></div><div class="kpi-value" id="stat-clients">0</div><div class="kpi-foot">Base de données clients</div></div>
+   <div class="panel"><div class="kpi-top"><span class="kpi-label">Devis en cours</span><span class="kpi-icon">▤</span></div><div class="kpi-value">—</div><div class="kpi-foot">Module à connecter</div></div>
+   <div class="panel"><div class="kpi-top"><span class="kpi-label">Rendez-vous</span><span class="kpi-icon">▦</span></div><div class="kpi-value">—</div><div class="kpi-foot">Agenda à connecter</div></div>
+   <div class="panel"><div class="kpi-top"><span class="kpi-label">Intelligence LIA</span><span class="kpi-icon">✳</span></div><div class="kpi-value" style="font-size:22px;color:var(--green)">READY</div><div class="kpi-foot">Interface prête · moteur à connecter</div></div>
+  </div>
+  <div class="grid middle">
+   <div class="panel">
+    <div class="panel-heading"><h3>Activité de l'entreprise</h3><span>APERÇU VISUEL · DONNÉES À CONNECTER</span></div>
+    <div class="chart-wrap">
+     <svg viewBox="0 0 600 190" preserveAspectRatio="none">
+      <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9b72ff" stop-opacity=".28"/><stop offset="100%" stop-color="#9b72ff" stop-opacity="0"/></linearGradient></defs>
+      <path class="chart-grid" d="M0 25H600 M0 70H600 M0 115H600 M0 160H600"/>
+      <path class="chart-area" d="M0 145 C45 130 55 145 95 112 S155 125 195 91 S260 111 300 72 S370 96 405 60 S480 82 515 42 S565 58 600 20 V180 H0Z"/>
+      <path class="chart-line" d="M0 145 C45 130 55 145 95 112 S155 125 195 91 S260 111 300 72 S370 96 405 60 S480 82 515 42 S565 58 600 20"/>
+     </svg>
     </div>
-    <div class="card">
-      <small>PROSPECTS</small>
-      <div class="number">0</div>
-      <small>À développer</small>
+    <div class="chart-labels"><span>JAN</span><span>FÉV</span><span>MAR</span><span>AVR</span><span>MAI</span><span>JUIN</span><span>JUIL</span></div>
+   </div>
+   <div class="panel ai-card">
+    <div class="ai-head"><div class="ai-symbol">✳</div><div><h3>LIA Intelligence</h3><small>VOTRE ASSISTANTE CENTRALE</small></div></div>
+    <div class="ai-message">Bonjour. Je suis <strong>LIA</strong>, votre intelligence d'entreprise. Je suis prête à vous aider à organiser vos clients, préparer vos devis et analyser votre activité.<br><br>Connectons mes moteurs pour passer à l'action.</div>
+    <div class="ai-suggestion">✦ Votre espace intelligent est initialisé.</div>
+    <button class="secondary-btn" style="width:100%;margin-top:16px" onclick="navigate('lia')">Ouvrir LIA →</button>
+   </div>
+  </div>
+  <div class="grid bottom-grid">
+   <div class="panel">
+    <div class="panel-heading"><h3>Activité récente</h3><span>EN DIRECT</span></div>
+    <div id="recent-activity"><div class="activity"><div class="activity-icon">✳</div><div class="activity-info"><strong>Bienvenue dans ATLAS OS</strong><small>Votre espace de travail est initialisé</small></div><span class="activity-time">Maintenant</span></div></div>
+   </div>
+   <div class="panel">
+    <div class="panel-heading"><h3>Actions rapides</h3><span>COMMANDES</span></div>
+    <div class="quick-grid">
+     <button class="quick" onclick="openClientModal()"><span>＋</span><strong>Nouveau client</strong><small>Enregistrer un contact</small></button>
+     <button class="quick" onclick="navigate('lia')"><span>✳</span><strong>Demander à LIA</strong><small>Assistant intelligent</small></button>
+     <button class="quick" onclick="navigate('devis')"><span>▤</span><strong>Créer un devis</strong><small>Gestion commerciale</small></button>
+     <button class="quick" onclick="navigate('agenda')"><span>▦</span><strong>Rendez-vous</strong><small>Gérer son planning</small></button>
     </div>
-    <div class="card">
-      <small>DEVIS CRÉÉS</small>
-      <div class="number">0</div>
-      <small>À venir</small>
-    </div>
-    <div class="card">
-      <small>AUTOMATISATIONS</small>
-      <div class="number purple">0</div>
-      <small>À configurer</small>
-    </div>
+   </div>
   </div>
+ </section>
 
-  <div class="layout">
-    <div class="panel">
-      <h3>Votre espace de travail</h3>
-      <div class="item">Assistant intelligent <span>Disponible en démonstration</span></div>
-      <div class="item">Gestion des clients <span>Disponible</span></div>
-      <div class="item">Gestion commerciale <span>En préparation</span></div>
-      <div class="item">Automatisations <span>À connecter</span></div>
-    </div>
-    <div class="panel">
-      <h3>Centre de contrôle</h3>
-      <p class="subtitle">Commencez à utiliser votre espace ATLAS.</p>
-      <br>
-      <button class="action" onclick="showPage('clients')">Ajouter un client +</button>
-      <br><br>
-      <button class="secondary" onclick="showPage('assistant')">Ouvrir l'assistant IA</button>
-    </div>
-  </div>
-</section>
-
-<!-- ASSISTANT -->
-<section class="page" id="assistant">
-  <h1>Assistant ATLAS</h1>
-  <p class="subtitle">Votre assistant professionnel.</p>
-  <br>
+ <section class="page" id="page-clients">
+  <div class="section-head"><div><div class="eyebrow">RELATIONSHIP MANAGEMENT</div><h1>Vos clients.</h1><p class="subtitle">Votre réseau professionnel, centralisé et organisé.</p></div><button class="primary-btn" onclick="openClientModal()">＋ Ajouter un client</button></div>
   <div class="panel">
-    <h3>✧ ATLAS INTELLIGENCE</h3>
-    <div class="message">
-Bonjour. Je suis l'interface de démonstration d'ATLAS.
+   <div class="toolbar"><input class="field search" id="client-search" placeholder="⌕  Rechercher une entreprise, un contact..." oninput="renderClients()"><button class="secondary-btn" onclick="loadClients()">↻ Actualiser</button></div>
+   <div class="table-wrap"><table><thead><tr><th>Entreprise</th><th>Contact</th><th>Email</th><th>Téléphone</th><th>Secteur</th><th>Action</th></tr></thead><tbody id="client-rows"><tr><td colspan="6" class="empty">Chargement des clients...</td></tr></tbody></table></div>
+   <div id="client-count" class="kpi-foot" style="margin-top:14px">0 client</div>
+  </div>
+ </section>
 
-Je peux vous aider à préparer des idées, organiser des demandes et rédiger des textes.
+ <section class="page" id="page-lia">
+  <div class="section-head"><div><div class="eyebrow">ARTIFICIAL INTELLIGENCE</div><h1>LIA Intelligence.</h1><p class="subtitle">Une interface unique pour piloter votre intelligence d'entreprise.</p></div><span class="pill">INTERFACE ACTIVE</span></div>
+  <div class="ai-workspace">
+   <div class="panel chat-panel">
+    <div class="ai-head"><div class="ai-symbol">✳</div><div><h3>LIA — Intelligence centrale</h3><small>MODE ASSISTANT · MOTEUR IA À CONNECTER</small></div></div>
+    <div class="chat-feed" id="chat-feed"><div class="chat-bubble ai">Bonjour. Je suis LIA. Je pourrai bientôt analyser votre activité, rédiger vos messages, préparer vos devis et vous aider à prendre des décisions. <br><br>Que souhaitez-vous accomplir aujourd'hui ?</div></div>
+    <div class="chat-input"><input class="field" id="chat-input" placeholder="Écrivez votre demande à LIA..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary-btn" onclick="sendChat()">Envoyer ↗</button></div>
+   </div>
+   <div class="panel">
+    <div class="panel-heading"><h3>Capacités prévues</h3></div>
+    <div class="activity"><div class="activity-icon">✉</div><div class="activity-info"><strong>Communication</strong><small>Rédaction et réponses aux messages</small></div></div>
+    <div class="activity"><div class="activity-icon">▤</div><div class="activity-info"><strong>Gestion commerciale</strong><small>Préparation des devis</small></div></div>
+    <div class="activity"><div class="activity-icon">⌁</div><div class="activity-info"><strong>Analyse</strong><small>Compréhension des données</small></div></div>
+    <div class="activity"><div class="activity-icon">⟳</div><div class="activity-info"><strong>Automatisation</strong><small>Workflows professionnels</small></div></div>
+    <p class="kpi-foot" style="line-height:1.6;margin-top:17px">Ces fonctions nécessitent encore la connexion des moteurs IA et des services externes.</p>
+   </div>
+  </div>
+ </section>
 
-Le moteur d'intelligence artificielle devra être connecté pour obtenir de véritables réponses générées par IA.
-    </div>
-    <label>Votre demande</label>
-    <textarea id="question" placeholder="Exemple : aide-moi à préparer un devis pour un client..."></textarea>
-    <button class="action" onclick="demoAnswer()">Envoyer</button>
-    <div id="answer"></div>
+ <section class="page" id="page-prospection">
+  <div class="section-head"><div><div class="eyebrow">BUSINESS DEVELOPMENT</div><h1>Prospection.</h1><p class="subtitle">Développez votre portefeuille et suivez vos opportunités.</p></div></div>
+  <div class="grid module-grid">
+   <div class="panel module-card"><div class="big-icon">⌁</div><h3>Recherche de prospects</h3><p>Centraliser les entreprises à contacter et vos opportunités.</p><span class="module-status">À CONNECTER</span></div>
+   <div class="panel module-card"><div class="big-icon">✉</div><h3>Campagnes de contact</h3><p>Préparer des messages professionnels personnalisés.</p><span class="module-status">À CONNECTER</span></div>
+   <div class="panel module-card"><div class="big-icon">◉</div><h3>Suivi commercial</h3><p>Organiser les relances et l'avancement des prospects.</p><span class="module-status">À CONNECTER</span></div>
   </div>
-</section>
+ </section>
 
-<!-- CLIENTS -->
-<section class="page" id="clients">
-  <h1>Clients & prospects</h1>
-  <p class="subtitle">Centralisez vos contacts professionnels.</p>
-  <br>
-  <div class="panel">
-    <h3>Ajouter un contact</h3>
-    <input id="name" placeholder="Nom du client ou entreprise">
-    <input id="email" type="email" placeholder="Adresse e-mail">
-    <input id="phone" placeholder="Téléphone">
-    <button class="action" onclick="addClient()">Enregistrer le contact +</button>
+ <section class="page" id="page-devis">
+  <div class="section-head"><div><div class="eyebrow">SALES & DOCUMENTS</div><h1>Devis & factures.</h1><p class="subtitle">Vos documents commerciaux au même endroit.</p></div><button class="primary-btn" onclick="showToast('Créateur de devis : prochaine étape de développement')">＋ Nouveau devis</button></div>
+  <div class="grid module-grid">
+   <div class="panel module-card"><div class="big-icon">▤</div><h3>Création de devis</h3><p>Créer des propositions commerciales personnalisées.</p><span class="module-status">À CONNECTER</span></div>
+   <div class="panel module-card"><div class="big-icon">▧</div><h3>Facturation</h3><p>Préparer et suivre vos factures.</p><span class="module-status">À CONNECTER</span></div>
+   <div class="panel module-card"><div class="big-icon">✳</div><h3>Devis assistés par LIA</h3><p>Transformer une demande client en proposition structurée.</p><span class="module-status">À CONNECTER</span></div>
   </div>
-  <div class="panel">
-    <h3>Votre répertoire</h3>
-    <div id="clientList"></div>
-  </div>
-</section>
+ </section>
 
-<!-- COMMERCIAL -->
-<section class="page" id="commercial">
-  <h1>Développement commercial</h1>
-  <p class="subtitle">Préparez et structurez votre prospection.</p>
-  <br>
-  <div class="panel">
-    <h3>Préparer une prospection</h3>
-    <input id="company" placeholder="Nom de l'entreprise ciblée">
-    <input id="sector" placeholder="Secteur d'activité">
-    <textarea id="pitch" placeholder="Informations ou objectif de la prospection"></textarea>
-    <button class="action" onclick="prepareProspect()">Préparer</button>
-    <div id="prospectResult"></div>
-  </div>
-  <div class="panel">
-    <h3>Objectif ATLAS</h3>
-    <p class="subtitle">
-      À terme, ATLAS pourra rechercher des prospects,
-      préparer des approches commerciales et suivre
-      les échanges après connexion à des services externes.
-    </p>
-  </div>
-</section>
+ <section class="page" id="page-messages">
+  <div class="section-head"><div><div class="eyebrow">COMMUNICATION HUB</div><h1>Messages.</h1><p class="subtitle">Un centre de communication professionnel unifié.</p></div></div>
+  <div class="panel empty">✉<br><br>Votre centre de messages sera connecté aux services de messagerie lors de la prochaine étape.</div>
+ </section>
 
-<!-- DOCUMENTS -->
-<section class="page" id="documents">
-  <h1>Devis & facturation</h1>
-  <p class="subtitle">Préparez vos documents professionnels.</p>
-  <br>
-  <div class="panel">
-    <h3>Créer un brouillon de devis</h3>
-    <input id="quoteClient" placeholder="Nom du client">
-    <input id="quoteService" placeholder="Description de la prestation">
-    <input id="quotePrice" type="number" placeholder="Montant en euros">
-    <button class="action" onclick="createQuote()">Créer le brouillon</button>
-    <div id="quoteResult"></div>
-  </div>
-</section>
+ <section class="page" id="page-agenda">
+  <div class="section-head"><div><div class="eyebrow">TIME & OPERATIONS</div><h1>Agenda.</h1><p class="subtitle">Vos rendez-vous et votre organisation.</p></div><button class="primary-btn" onclick="showToast('Agenda : connexion à développer')">＋ Événement</button></div>
+  <div class="panel empty">▦<br><br>Votre agenda intelligent prendra forme avec la connexion du calendrier et des rendez-vous.</div>
+ </section>
 
-<!-- ORGANISATION -->
-<section class="page" id="tasks">
-  <h1>Organisation</h1>
-  <p class="subtitle">Gérez vos priorités et votre travail.</p>
-  <br>
-  <div class="panel">
-    <h3>Nouvelle tâche</h3>
-    <input id="taskInput" placeholder="Exemple : rappeler un client">
-    <button class="action" onclick="addTask()">Ajouter une tâche +</button>
+ <section class="page" id="page-analytics">
+  <div class="section-head"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Analytics.</h1><p class="subtitle">Comprendre les données pour mieux décider.</p></div></div>
+  <div class="grid module-grid">
+   <div class="panel module-card"><div class="big-icon">◈</div><h3>Performance</h3><p>Suivi de l'activité et des indicateurs de votre entreprise.</p><span class="module-status">EN PRÉPARATION</span></div>
+   <div class="panel module-card"><div class="big-icon">⌁</div><h3>Prévisions</h3><p>Analyses et projections à partir de données réelles.</p><span class="module-status">EN PRÉPARATION</span></div>
+   <div class="panel module-card"><div class="big-icon">✳</div><h3>Rapports LIA</h3><p>Des synthèses intelligentes de votre activité.</p><span class="module-status">EN PRÉPARATION</span></div>
   </div>
-  <div class="panel">
-    <h3>Liste des tâches</h3>
-    <div id="taskList"></div>
-  </div>
-</section>
+ </section>
 
-<div class="footer">ATLAS © 2026 — INTELLIGENCE FOR BUSINESS</div>
+ <section class="page" id="page-automations">
+  <div class="section-head"><div><div class="eyebrow">AUTOMATION ENGINE</div><h1>Automatisations.</h1><p class="subtitle">Construisez des processus qui travaillent avec vous.</p></div></div>
+  <div class="panel empty">⟳<br><br>Le moteur d'automatisation sera construit autour de vos vrais besoins métier.</div>
+ </section>
+
+ <section class="page" id="page-settings">
+  <div class="section-head"><div><div class="eyebrow">YOUR ENVIRONMENT</div><h1>Personnalisation.</h1><p class="subtitle">Façonnez un ATLAS qui reflète votre entreprise.</p></div></div>
+  <div class="panel">
+   <h3 style="font-size:14px">Identité visuelle</h3>
+   <div class="settings-row"><div><strong>Couleur principale</strong><small>Personnalisez l'univers visuel de votre espace.</small></div><div class="color-picks"><button class="swatch selected" style="background:#9b72ff" onclick="setTheme('#9b72ff','#6840e8',this)"></button><button class="swatch" style="background:#4f9dff" onclick="setTheme('#4f9dff','#2563c9',this)"></button><button class="swatch" style="background:#39cda4" onclick="setTheme('#39cda4','#168568',this)"></button><button class="swatch" style="background:#e2a35d" onclick="setTheme('#e2a35d','#b56b27',this)"></button><button class="swatch" style="background:#f06b9c" onclick="setTheme('#f06b9c','#bd3d70',this)"></button></div></div>
+   <div class="settings-row"><div><strong>Nom de l'espace</strong><small>Identité de votre environnement de travail.</small></div><input class="field" style="width:180px" value="Mon entreprise" id="workspace-name"></div>
+   <div class="settings-row"><div><strong>Apparence</strong><small>Interface sombre premium.</small></div><span class="pill">DARK MODE</span></div>
+   <div class="settings-row"><div><strong>Base de données</strong><small id="db-status">Vérification de la connexion...</small></div><span class="pill" id="db-pill">SUPABASE</span></div>
+  </div>
+ </section>
 </main>
 </div>
 
+<div class="modal-backdrop" id="client-modal" onclick="if(event.target===this)closeClientModal()">
+ <div class="modal">
+  <h2>Nouveau client</h2><p>Ajoutez un contact à votre espace professionnel.</p>
+  <form id="client-form">
+   <div class="form-grid">
+    <div class="form-group full"><label>Nom de l'entreprise *</label><input class="field" name="nom_entreprise" required placeholder="Ex : Atlas Studio"></div>
+    <div class="form-group"><label>Nom du contact</label><input class="field" name="nom_contact" placeholder="Prénom et nom"></div>
+    <div class="form-group"><label>Secteur d'activité</label><input class="field" name="secteur_activite" placeholder="Ex : Immobilier"></div>
+    <div class="form-group"><label>Email</label><input class="field" name="email" type="email" placeholder="contact@entreprise.fr"></div>
+    <div class="form-group"><label>Téléphone</label><input class="field" name="telephone" placeholder="06..."></div>
+    <div class="form-group full"><label>Adresse</label><input class="field" name="adresse" placeholder="Adresse professionnelle"></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="secondary-btn" onclick="closeClientModal()">Annuler</button><button type="submit" class="primary-btn" id="save-client">Enregistrer le client</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-function showPage(id,button){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  if(button) button.classList.add('active');
-  else document.querySelectorAll('.nav button').forEach(b=>{
-    if(b.getAttribute('onclick').includes(id)) b.classList.add('active');
-  });
-  window.scrollTo(0,0);
+/* =====================================================
+   ATLAS OS — CONFIGURATION SUPABASE
+   Remplace les deux valeurs par celles de TON projet.
+   Utilise uniquement la Publishable Key côté navigateur.
+===================================================== */
+const SUPABASE_URL = "TON_PROJECT_URL";
+const SUPABASE_KEY = "TA_PUBLISHABLE_KEY";
+
+let db = null;
+let clients = [];
+
+if(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_KEY !== "TA_PUBLISHABLE_KEY"){
+ try{
+  db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ }catch(e){console.error(e)}
 }
 
-let clients=JSON.parse(localStorage.getItem('atlasClients')||'[]');
-let tasks=JSON.parse(localStorage.getItem('atlasTasks')||'[]');
+const pageNames={
+ dashboard:"Vue générale",lia:"LIA Intelligence",clients:"Clients",
+ prospection:"Prospection",devis:"Devis & factures",messages:"Messages",
+ agenda:"Agenda",analytics:"Analytics",automations:"Automatisations",settings:"Personnalisation"
+};
 
-function save(){
-  localStorage.setItem('atlasClients',JSON.stringify(clients));
-  localStorage.setItem('atlasTasks',JSON.stringify(tasks));
+function navigate(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("page-"+page)?.classList.add("active");
+ document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById("crumb").textContent=pageNames[page]||page;
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+
+function showToast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),2800);
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+async function loadClients(){
+ if(!db){
+  document.getElementById("db-status").textContent="URL ou clé Supabase à configurer";
+  document.getElementById("db-pill").textContent="NON CONNECTÉ";
+  clients=[];
+  renderClients();
+  return;
+ }
+ document.getElementById("db-status").textContent="Connexion Supabase initialisée";
+ const {data,error}=await db.from("clients").select("*").order("created_at",{ascending:false});
+ if(error){
+  console.error(error);
+  document.getElementById("db-status").textContent="Accès refusé ou erreur : "+error.message;
+  document.getElementById("db-pill").textContent="À CONFIGURER";
+  showToast("Connexion Supabase : "+error.message);
+  return;
+ }
+ clients=data||[];
+ document.getElementById("db-status").textContent="Connexion réussie · "+clients.length+" client(s)";
+ document.getElementById("db-pill").textContent="CONNECTÉ";
+ renderClients();
 }
 
 function renderClients(){
-  document.getElementById('clientCount').textContent=clients.length;
-  const list=document.getElementById('clientList');
-  list.innerHTML='';
-  if(!clients.length){
-    list.innerHTML='<p class="empty">Aucun contact enregistré.</p>';
-    return;
-  }
-  clients.forEach((c,i)=>{
-    const row=document.createElement('div');
-    row.className='client-row';
-    const name=document.createElement('strong');
-    name.textContent=c.name;
-    const email=document.createElement('span');
-    email.textContent=c.email||c.phone||'Sans coordonnées';
-    const del=document.createElement('button');
-    del.className='secondary';
-    del.textContent='Supprimer';
-    del.onclick=()=>{clients.splice(i,1);save();renderClients()};
-    row.append(name,email,del);
-    list.appendChild(row);
-  });
+ const q=(document.getElementById("client-search")?.value||"").toLowerCase();
+ const filtered=clients.filter(c=>[c.nom_entreprise,c.nom_contact,c.email,c.telephone,c.secteur_activite].join(" ").toLowerCase().includes(q));
+ const rows=document.getElementById("client-rows");
+ if(!filtered.length){
+  rows.innerHTML='<tr><td colspan="6" class="empty">Aucun client trouvé. Ajoutez votre premier contact.</td></tr>';
+ }else{
+  rows.innerHTML=filtered.map(c=>`<tr>
+   <td><strong>${escapeHTML(c.nom_entreprise)}</strong></td>
+   <td>${escapeHTML(c.nom_contact||"—")}</td>
+   <td>${escapeHTML(c.email||"—")}</td>
+   <td>${escapeHTML(c.telephone||"—")}</td>
+   <td>${escapeHTML(c.secteur_activite||"—")}</td>
+   <td><button class="secondary-btn" onclick="deleteClient(${Number(c.id)})">Supprimer</button></td>
+  </tr>`).join("");
+ }
+ document.getElementById("client-count").textContent=filtered.length+" client(s) affiché(s)";
+ document.getElementById("stat-clients").textContent=clients.length;
 }
 
-function addClient(){
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  if(!name){alert('Entrez un nom.');return;}
-  clients.push({name,email,phone});
-  save();renderClients();
-  document.getElementById('name').value='';
-  document.getElementById('email').value='';
-  document.getElementById('phone').value='';
-  alert('Contact enregistré.');
+function openClientModal(){document.getElementById("client-modal").classList.add("show")}
+function closeClientModal(){document.getElementById("client-modal").classList.remove("show")}
+document.getElementById("client-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db){showToast("Configurez d'abord Supabase.");return}
+ const btn=document.getElementById("save-client");
+ btn.disabled=true;btn.textContent="Enregistrement...";
+ const form=new FormData(e.target);
+ const record=Object.fromEntries(form.entries());
+ const {error}=await db.from("clients").insert([record]);
+ btn.disabled=false;btn.textContent="Enregistrer le client";
+ if(error){showToast("Erreur : "+error.message);return}
+ e.target.reset();closeClientModal();showToast("Client enregistré avec succès.");
+ await loadClients();
+});
+async function deleteClient(id){
+ if(!db||!confirm("Supprimer ce client ?"))return;
+ const {error}=await db.from("clients").delete().eq("id",id);
+ if(error){showToast("Erreur : "+error.message);return}
+ showToast("Client supprimé.");loadClients();
 }
 
-function addTask(){
-  const input=document.getElementById('taskInput');
-  if(!input.value.trim())return;
-  tasks.push(input.value.trim());
-  input.value='';
-  save();renderTasks();
+function setTheme(a,b,button){
+ document.documentElement.style.setProperty("--accent",a);
+ document.documentElement.style.setProperty("--accent2",b);
+ document.querySelectorAll(".swatch").forEach(s=>s.classList.remove("selected"));
+ button.classList.add("selected");
+ localStorage.setItem("atlas-accent",a);
+ localStorage.setItem("atlas-accent2",b);
+}
+const savedAccent=localStorage.getItem("atlas-accent");
+if(savedAccent){
+ document.documentElement.style.setProperty("--accent",savedAccent);
+ document.documentElement.style.setProperty("--accent2",localStorage.getItem("atlas-accent2")||savedAccent);
 }
 
-function renderTasks(){
-  const list=document.getElementById('taskList');
-  list.innerHTML='';
-  if(!tasks.length){
-    list.innerHTML='<p class="empty">Aucune tâche pour le moment.</p>';
-    return;
-  }
-  tasks.forEach((t,i)=>{
-    const row=document.createElement('div');
-    row.className='item';
-    const label=document.createElement('span');
-    label.textContent=t;
-    const done=document.createElement('button');
-    done.className='secondary';
-    done.textContent='Terminer';
-    done.onclick=()=>{tasks.splice(i,1);save();renderTasks()};
-    row.append(label,done);
-    list.appendChild(row);
-  });
+function sendChat(){
+ const input=document.getElementById("chat-input");
+ const value=input.value.trim();if(!value)return;
+ const feed=document.getElementById("chat-feed");
+ const bubble=document.createElement("div");
+ bubble.className="chat-bubble user";bubble.textContent=value;feed.appendChild(bubble);
+ input.value="";
+ const reply=document.createElement("div");
+ reply.className="chat-bubble ai";
+ reply.textContent="J'ai bien reçu votre demande. Pour que LIA puisse réellement vous répondre, nous devons maintenant connecter un moteur d'intelligence artificielle sécurisé à ATLAS. Cette interface est prête à accueillir ce moteur.";
+ feed.appendChild(reply);
+ feed.scrollTop=feed.scrollHeight;
 }
 
-function demoAnswer(){
-  const q=document.getElementById('question').value.trim();
-  if(!q){alert('Écrivez votre demande.');return;}
-  const result=document.getElementById('answer');
-  result.textContent='';
-  const box=document.createElement('div');
-  box.className='message';
-  box.textContent='Votre demande a bien été saisie dans la démonstration ATLAS. Pour obtenir une véritable réponse intelligente, le moteur IA devra être connecté.';
-  result.appendChild(box);
-}
+document.getElementById("workspace-name").addEventListener("change",e=>{
+ document.querySelector(".profile strong").textContent=e.target.value||"Mon entreprise";
+ showToast("Nom de l'espace actualisé.");
+});
 
-function prepareProspect(){
-  const company=document.getElementById('company').value.trim();
-  const sector=document.getElementById('sector').value.trim();
-  const pitch=document.getElementById('pitch').value.trim();
-  if(!company){alert('Indiquez une entreprise.');return;}
-  const result=document.getElementById('prospectResult');
-  result.textContent='';
-  const box=document.createElement('div');
-  box.className='message';
-  box.textContent='FICHE DE PROSPECTION\nEntreprise : '+company+'\nSecteur : '+sector+'\nObjectif : '+pitch+'\n\nBrouillon uniquement : la recherche et la qualification automatiques seront ajoutées ultérieurement.';
-  result.appendChild(box);
-}
-
-function createQuote(){
-  const client=document.getElementById('quoteClient').value.trim();
-  const service=document.getElementById('quoteService').value.trim();
-  const price=document.getElementById('quotePrice').value;
-  if(!client||!service||price===''){alert('Complétez les informations.');return;}
-  const result=document.getElementById('quoteResult');
-  result.textContent='';
-  const box=document.createElement('div');
-  box.className='message';
-  box.textContent='BROUILLON DE DEVIS\nClient : '+client+'\nPrestation : '+service+'\nMontant : '+Number(price).toFixed(2)+' €\n\nDocument de démonstration non valable comme facture.';
-  result.appendChild(box);
-}
-
-renderClients();
-renderTasks();
+loadClients();
 </script>
 </body>
 </html>
