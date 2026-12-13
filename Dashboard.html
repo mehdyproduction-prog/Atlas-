@@ -276,78 +276,95 @@ td strong{color:#f0ecfa}
   </div>
  </section>
 
- <section class="page" id="page-clients">
-  <div class="section-head"><div><div class="eyebrow">RELATIONSHIP MANAGEMENT</div><h1>Vos clients.</h1><p class="subtitle">Votre réseau professionnel, centralisé et organisé.</p></div><button class="primary-btn" onclick="openClientModal()">＋ Ajouter un client</button></div>
-  <div class="panel">
-   <div class="toolbar"><input class="field search" id="client-search" placeholder="⌕  Rechercher une entreprise, un contact..." oninput="renderClients()"><button class="secondary-btn" onclick="loadClients()">↻ Actualiser</button></div>
-   <div class="table-wrap"><table><thead><tr><th>Entreprise</th><th>Contact</th><th>Email</th><th>Téléphone</th><th>Secteur</th><th>Action</th></tr></thead><tbody id="client-rows"><tr><td colspan="6" class="empty">Chargement des clients...</td></tr></tbody></table></div>
-   <div id="client-count" class="kpi-foot" style="margin-top:14px">0 client</div>
-  </div>
- </section>
-
- <section class="page" id="page-lia">
-  <div class="section-head"><div><div class="eyebrow">ARTIFICIAL INTELLIGENCE</div><h1>LIA Intelligence.</h1><p class="subtitle">Une interface unique pour piloter votre intelligence d'entreprise.</p></div><span class="pill">INTERFACE ACTIVE</span></div>
-  <div class="ai-workspace">
-   <div class="panel chat-panel">
-    <div class="ai-head"><div class="ai-symbol">✳</div><div><h3>LIA — Intelligence centrale</h3><small>MODE ASSISTANT · MOTEUR IA À CONNECTER</small></div></div>
-    <div class="chat-feed" id="chat-feed"><div class="chat-bubble ai">Bonjour. Je suis LIA. Je pourrai bientôt analyser votre activité, rédiger vos messages, préparer vos devis et vous aider à prendre des décisions. <br><br>Que souhaitez-vous accomplir aujourd'hui ?</div></div>
-    <div class="chat-input"><input class="field" id="chat-input" placeholder="Écrivez votre demande à LIA..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary-btn" onclick="sendChat()">Envoyer ↗</button></div>
-   </div>
-   <div class="panel">
-    <div class="panel-heading"><h3>Capacités prévues</h3></div>
-    <div class="activity"><div class="activity-icon">✉</div><div class="activity-info"><strong>Communication</strong><small>Rédaction et réponses aux messages</small></div></div>
-    <div class="activity"><div class="activity-icon">▤</div><div class="activity-info"><strong>Gestion commerciale</strong><small>Préparation des devis</small></div></div>
-    <div class="activity"><div class="activity-icon">⌁</div><div class="activity-info"><strong>Analyse</strong><small>Compréhension des données</small></div></div>
-    <div class="activity"><div class="activity-icon">⟳</div><div class="activity-info"><strong>Automatisation</strong><small>Workflows professionnels</small></div></div>
-    <p class="kpi-foot" style="line-height:1.6;margin-top:17px">Ces fonctions nécessitent encore la connexion des moteurs IA et des services externes.</p>
-   </div>
-  </div>
- </section>
-
- <section class="page" id="page-prospection">
-  <div class="section-head"><div><div class="eyebrow">BUSINESS DEVELOPMENT</div><h1>Prospection.</h1><p class="subtitle">Développez votre portefeuille et suivez vos opportunités.</p></div></div>
-  <div class="grid module-grid">
-   <div class="panel module-card"><div class="big-icon">⌁</div><h3>Recherche de prospects</h3><p>Centraliser les entreprises à contacter et vos opportunités.</p><span class="module-status">À CONNECTER</span></div>
-   <div class="panel module-card"><div class="big-icon">✉</div><h3>Campagnes de contact</h3><p>Préparer des messages professionnels personnalisés.</p><span class="module-status">À CONNECTER</span></div>
-   <div class="panel module-card"><div class="big-icon">◉</div><h3>Suivi commercial</h3><p>Organiser les relances et l'avancement des prospects.</p><span class="module-status">À CONNECTER</span></div>
-  </div>
- </section>
-
- 
 <section class="page" id="page-devis">
 
   <div class="section-head">
     <div>
       <div class="eyebrow">SALES & DOCUMENTS</div>
       <h1>Devis & factures.</h1>
-      <p class="subtitle">Pilotez vos ventes et vos documents commerciaux avec LIA.</p>
+      <p class="subtitle">Créez vos devis et suivez vos ventes avec ATLAS.</p>
     </div>
   </div>
 
   <div class="grid module-grid">
 
-    <div class="panel module-card" onclick="showToast('Ouverture du créateur de devis')">
+    <div class="panel module-card">
       <div class="big-icon">▤</div>
       <h3>Création de devis</h3>
-      <p>Créez des devis professionnels personnalisés pour vos clients.</p>
+      <p>Créez et enregistrez vos devis professionnels.</p>
       <span class="module-status">CRÉATION DE DEVIS</span>
     </div>
 
-    <div class="panel module-card" onclick="showToast('Ouverture de la facturation')">
+    <div class="panel module-card">
       <div class="big-icon">▧</div>
       <h3>Facturation</h3>
-      <p>Transformez vos devis acceptés en factures et suivez les paiements.</p>
+      <p>Suivez vos factures et vos paiements.</p>
       <span class="module-status">GESTION DES FACTURES</span>
     </div>
 
-    <div class="panel module-card" onclick="showToast('Ouverture de LIA Devis')">
+    <div class="panel module-card">
       <div class="big-icon">✳</div>
       <h3>Devis assistés par LIA</h3>
-      <p>Décrivez le besoin de votre client et laissez LIA préparer une proposition.</p>
+      <p>Préparez vos propositions commerciales avec l'intelligence artificielle.</p>
       <span class="module-status">INTELLIGENCE ARTIFICIELLE</span>
     </div>
 
   </div>
+
+  <div class="panel" style="margin-top:24px;padding:24px">
+    <h2>Nouveau devis</h2>
+    <p class="subtitle">Renseignez les informations de votre client et de la prestation.</p>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Nom du client</label>
+        <input class="field" id="devis-client" placeholder="Nom du client">
+      </div>
+
+      <div class="form-group">
+        <label>Date du devis</label>
+        <input class="field" type="date" id="devis-date">
+      </div>
+
+      <div class="form-group">
+        <label>Date de validité</label>
+        <input class="field" type="date" id="devis-validite">
+      </div>
+
+      <div class="form-group">
+        <label>Objet du devis</label>
+        <input class="field" id="devis-objet" placeholder="Ex : Travaux de rénovation">
+      </div>
+
+      <div class="form-group">
+        <label>Description de la prestation</label>
+        <textarea class="field" id="devis-description" placeholder="Décrivez la prestation..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Montant HT (€)</label>
+        <input class="field" type="number" id="devis-ht" placeholder="0.00" min="0" step="0.01">
+      </div>
+
+      <div class="form-group">
+        <label>TVA (%)</label>
+        <input class="field" type="number" id="devis-tva" value="20" min="0" step="0.01">
+      </div>
+
+    </div>
+
+    <button class="primary-btn" onclick="saveDevis()">Enregistrer le devis</button>
+    <p id="devis-message" style="margin-top:12px"></p>
+  </div>
+
+  <div class="panel" style="margin-top:24px;padding:24px">
+    <h2>Mes devis</h2>
+    <div id="devis-list">
+      <p class="empty">Chargement des devis...</p>
+    </div>
+  </div>
+
 </section>
 
  <section class="page" id="page-messages">
