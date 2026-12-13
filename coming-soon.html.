@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS OS — Coming Soon</title>
+<meta name="description" content="ATLAS OS, l'intelligence au service des professionnels. Lancement prochainement.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#08080d;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  width:650px;height:650px;
+  background:#7138db;
+  filter:blur(180px);
+  opacity:.18;
+  top:-300px;left:25%;
+  pointer-events:none;
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  padding:30px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  z-index:2;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:5px;
+}
+
+.logo span{color:#a879ff}
+
+.status{
+  border:1px solid #49346c;
+  background:#171020;
+  color:#c8a9ff;
+  padding:9px 16px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:75px 6% 60px;
+  position:relative;
+  z-index:1;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:55px;
+}
+
+.eyebrow{
+  color:#b58aff;
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+h1{
+  font-size:clamp(43px,6vw,76px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  font-weight:800;
+}
+
+h1 span{
+  background:linear-gradient(100deg,#a879ff,#e0c8ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.description{
+  color:#aaa7b5;
+  line-height:1.9;
+  font-size:16px;
+  max-width:490px;
+  margin-top:27px;
+}
+
+.launch{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:35px;
+  padding:15px 21px;
+  border:1px solid #513879;
+  border-radius:8px;
+  background:#171020;
+  color:#d5baff;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#aa7aff;
+  box-shadow:0 0 15px #aa7aff;
+}
+
+.visual{
+  height:420px;
+  border:1px solid #322344;
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 50% 45%,#6535a8 0%,transparent 42%),
+    radial-gradient(ellipse at 50% 100%,#32165b,transparent 65%),
+    linear-gradient(145deg,#191323,#09090f 75%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 30px 100px #0008;
+}
+
+.visual:before,.visual:after{
+  content:"";
+  position:absolute;
+  border:1px solid #a879ff35;
+  border-radius:50%;
+  width:310px;height:310px;
+}
+
+.visual:after{
+  width:230px;height:230px;
+  border-color:#c49bff55;
+}
+
+.core{
+  width:145px;height:145px;
+  border-radius:35px;
+  transform:rotate(45deg);
+  border:1px solid #c8a5ff;
+  background:linear-gradient(145deg,#a879ff55,#20132f);
+  box-shadow:0 0 70px #9450ff75,inset 0 0 35px #c5a1ff55;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1;
+}
+
+.core span{
+  transform:rotate(-45deg);
+  font-size:52px;
+  font-weight:800;
+  letter-spacing:-5px;
+}
+
+.visual-label{
+  position:absolute;
+  bottom:27px;
+  font-size:11px;
+  letter-spacing:4px;
+  color:#c7a8ff;
+}
+
+.section{
+  margin-top:115px;
+  text-align:center;
+}
+
+.section h2{
+  font-size:32px;
+  letter-spacing:-1px;
+}
+
+.section p{
+  color:#9693a2;
+  margin-top:13px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  margin-top:40px;
+}
+
+.feature{
+  padding:28px 20px;
+  background:#111018;
+  border:1px solid #292333;
+  border-radius:13px;
+  text-align:left;
+}
+
+.feature-icon{
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+.feature h3{
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.feature p{
+  font-size:12px;
+  line-height:1.7;
+  margin:0;
+  text-align:left;
+}
+
+.bottom{
+  margin-top:100px;
+  padding:55px 20px;
+  text-align:center;
+  border:1px solid #322344;
+  border-radius:18px;
+  background:linear-gradient(130deg,#171020,#0c0b12);
+}
+
+.bottom h2{font-size:29px}
+.bottom p{
+  color:#aaa7b5;
+  font-size:14px;
+  line-height:1.8;
+  margin-top:14px;
+}
+
+footer{
+  text-align:center;
+  color:#65616e;
+  font-size:11px;
+  padding:35px 15px;
+  letter-spacing:1px;
+}
+
+@media(max-width:750px){
+  nav{padding:24px 6%}
+  main{padding-top:45px}
+  .hero{grid-template-columns:1fr;gap:40px}
+  .visual{height:320px}
+  .features{grid-template-columns:1fr 1fr}
+  .section{margin-top:85px}
+  h1{letter-spacing:-2px}
+}
+
+@media(max-width:420px){
+  .features{grid-template-columns:1fr}
+  .status{font-size:9px;padding:8px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">ATLAS<span>.</span></div>
+  <div class="status">COMING SOON</div>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">THE FUTURE OF BUSINESS</div>
+
+    <h1>
+      Votre entreprise.<br>
+      Une nouvelle<br>
+      <span>intelligence.</span>
+    </h1>
+
+    <p class="description">
+      ATLAS OS prépare une nouvelle manière de piloter
+      son activité professionnelle. Une plateforme qui
+      rassemble intelligence artificielle, gestion,
+      prospection et automatisation dans un seul espace.
+    </p>
+
+    <div class="launch">
+      <span class="dot"></span>
+      PLATEFORME EN COURS DE DÉVELOPPEMENT
+    </div>
+  </div>
+
+  <div class="visual">
+    <div class="core"><span>A</span></div>
+    <div class="visual-label">ATLAS INTELLIGENCE</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Un nouvel écosystème professionnel.</h2>
+  <p>
+    Toutes les fonctionnalités essentielles de votre activité,
+    pensées pour fonctionner ensemble.
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">✦</div>
+      <h3>LIA Intelligence</h3>
+      <p>Votre future assistante intelligente pour accompagner votre activité.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">◎</div>
+      <h3>Prospection</h3>
+      <p>Organisez vos opportunités commerciales et développez votre clientèle.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">▤</div>
+      <h3>Gestion</h3>
+      <p>Centralisez vos clients, devis et factures dans un espace unique.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⌘</div>
+      <h3>Automatisation</h3>
+      <p>Simplifiez vos tâches et gagnez du temps au quotidien.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="bottom">
+  <h2>Nous préparons quelque chose de grand.</h2>
+  <p>
+    ATLAS est actuellement en phase de développement.<br>
+    Notre ambition : donner aux professionnels les outils
+    pour travailler plus intelligemment.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  ATLAS OS · INTELLIGENCE FOR BUSINESS · © 2026
+</footer>
+
+</body>
+</html>
