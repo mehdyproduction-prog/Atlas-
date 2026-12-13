@@ -638,6 +638,134 @@ document.getElementById("workspace-name").addEventListener("change",e=>{
 });
 
 loadClients();
+
+async function saveDevis() {
+  const message = document.getElementById("devis-message");
+
+  const client = document.getElementById("devis-client").value.trim();
+  const date = document.getElementById("devis-date").value;
+  const validite = document.getElementById("devis-validite").value || null;
+  const objet = document.getElementById("devis-objet").value.trim();
+  const description = document.getElementById("devis-description").value.trim();
+  const ht = Number(document.getElementById("devis-ht").value);
+  const tauxTVA = Number(document.getElementById("devis-tva").value);
+
+  if (!db) {
+    message.textContent = "Connexion Supabase indisponible.";
+    return;
+  }
+
+  if (!client || !date || !objet || !description ||
+      document.getElementById("devis-ht").value === "" ||
+      document.getElementById("devis-tva").value === "" ||
+      !Number.isFinite(ht) || ht < 0 ||
+      !Number.isFinite(tauxTVA) || tauxTVA < 0) {
+    message.textContent = "Merci de remplir correctement tous les champs.";
+    return;
+  }
+
+  const totalTVA = Math.round(ht * tauxTVA) / 100;
+  const totalTTC = Math.round((ht + totalTVA) * 100) / 100;
+
+  const numero = "DEV-" + date.replace(/-/g, "") + "-" +
+    Date.now().toString().slice(-5);
+
+  const devis = {
+    numero: numero,
+    nom_client: client,
+    date_devis: date,
+    date_validite: validite,
+    objet: objet,
+    lignes: [{
+      description: description,
+      quantite: 1,
+      prix_unitaire: ht,
+      taux_tva: tauxTVA
+    }],
+    total_ht: ht,
+    total_tva: totalTVA,
+    total_ttc: totalTTC,
+    statut: "brouillon"
+  };
+
+  message.textContent = "Enregistrement en cours...";
+
+  const { error } = await db.from("devis").insert([devis]);
+
+  if (error) {
+    console.error(error);
+    message.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  message.textContent = "Devis enregistré avec succès !";
+
+  document.getElementById("devis-client").value = "";
+  document.getElementById("devis-validite").value = "";
+  document.getElementById("devis-objet").value = "";
+  document.getElementById("devis-description").value = "";
+  document.getElementById("devis-ht").value = "";
+  document.getElementById("devis-tva").value = "20";
+
+  await loadDevis();
+}
+
+async function loadDevis() {
+  const target = document.getElementById("devis-list");
+
+  if (!db) {
+    target.innerHTML = '<p class="empty">Supabase indisponible.</p>';
+    return;
+  }
+
+  const { data, error } = await db
+    .from("devis")
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    target.innerHTML = '<p class="empty">Erreur : ' +
+      escapeHTML(error.message) + '</p>';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    target.innerHTML = '<p class="empty">Aucun devis enregistré.</p>';
+    return;
+  }
+
+  target.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Client</th>
+            <th>Objet</th>
+            <th>Total TTC</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.map(d => `
+            <tr>
+              <td><strong>${escapeHTML(d.numero)}</strong></td>
+              <td>${escapeHTML(d.nom_client)}</td>
+              <td>${escapeHTML(d.objet)}</td>
+              <td>${Number(d.total_ttc).toFixed(2)} €</td>
+              <td><span class="pill">${escapeHTML(d.statut)}</span></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+loadDevis();
+
+</script>
+
 </script>
  <script>
 /* ATLAS - Prospection connectée à Supabase */
