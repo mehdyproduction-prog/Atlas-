@@ -586,8 +586,7 @@ document.getElementById("workspace-name").addEventListener("change",e=>{document
 
 async function initAtlas(){
  if(!db){setStatus("Connexion Supabase indisponible");return}
- await Promise.all([loadClients(),loadProspects(),loadDevis()]);
- renderInvoices();
+await Promise.all([loadClients(),loadProspects(),loadDevis(),loadMessages()]);
 }
 initAtlas();
 </script>
