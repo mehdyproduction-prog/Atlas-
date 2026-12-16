@@ -714,6 +714,65 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
     grid-template-columns:1fr;
   }
 }
+/* ATLAS — JARVIS EDIT ANIMATION */
+
+#page-dashboard .atlas-widget-grid.atlas-edit-mode > .panel{
+  cursor:grab;
+  border-color:rgba(167,139,250,.55);
+  box-shadow:
+    0 0 18px rgba(139,92,246,.20),
+    inset 0 0 18px rgba(167,139,250,.07);
+  animation:atlasWidgetShake .22s ease-in-out infinite alternate;
+  touch-action:pan-y;
+}
+
+@keyframes atlasWidgetShake{
+  from{
+    transform:rotate(-.6deg) scale(1);
+  }
+  to{
+    transform:rotate(.6deg) scale(1.012);
+  }
+}
+
+#page-dashboard .atlas-widget-grid.atlas-edit-mode > .panel:active{
+  transform:scale(1.035);
+  border-color:#b99aff;
+}
+
+#page-dashboard .atlas-widget-grid.atlas-edit-mode::after{
+  content:"MODE ORGANISATION • ATLAS";
+  grid-column:1/-1;
+  text-align:center;
+  color:#b99aff;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:12px;
+}
+/* ATLAS — FINISH EDITING */
+
+#atlas-finish-edit{
+  display:none;
+  position:fixed;
+  bottom:28px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:9999;
+  padding:13px 27px;
+  border:1px solid rgba(190,160,255,.55);
+  border-radius:30px;
+  color:white;
+  font-weight:700;
+  letter-spacing:1px;
+  background:rgba(95,55,170,.55);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  box-shadow:0 0 30px rgba(139,92,246,.35);
+}
+
+#page-dashboard.atlas-editing #atlas-finish-edit{
+  display:block;
+}
 </style>
 </head>
 <body>
@@ -1849,6 +1908,53 @@ document.getElementById("message-form").addEventListener("submit",async e=>{
  showToast("Message enregistré");
  await loadMessages();
 });
+/* ATLAS OS — JARVIS EDIT MODE */
+
+let atlasEditMode = false;
+let atlasLongPressTimer = null;
+
+function atlasEnterEditMode(){
+  if(atlasEditMode) return;
+
+  atlasEditMode = true;
+
+  const grid = document.getElementById("atlas-widget-grid");
+  if(!grid) return;
+
+  grid.classList.add("atlas-edit-mode");
+
+  if(navigator.vibrate) navigator.vibrate(30);
+}
+
+document.querySelectorAll(
+  "#atlas-widget-grid > .panel"
+).forEach(widget => {
+
+  widget.addEventListener("pointerdown", () => {
+    atlasLongPressTimer = setTimeout(
+      atlasEnterEditMode, 550
+    );
+  });
+
+  ["pointerup","pointerleave","pointercancel"].forEach(event => {
+    widget.addEventListener(event, () => {
+      clearTimeout(atlasLongPressTimer);
+    });
+  });
+
+});
+function atlasExitEditMode(){
+  atlasEditMode = false;
+
+  const grid = document.getElementById("atlas-widget-grid");
+  const dashboard = document.getElementById("page-dashboard");
+
+  if(grid) grid.classList.remove("atlas-edit-mode");
+  if(dashboard) dashboard.classList.remove("atlas-editing");
+}
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
