@@ -367,6 +367,29 @@ document.getElementById("client-form").addEventListener("submit",async e=>{
  btn.disabled=false;if(error){showToast("Erreur : "+error.message);return}
  e.target.reset();closeClientModal();showToast("Client enregistré");await loadClients();
 });
+ function editClient(encodedId){
+  const id=decodeURIComponent(encodedId);
+  const client=clients.find(c=>String(c.id)===id);
+
+  if(!client){
+    showToast("Client introuvable");
+    return;
+  }
+
+  const form=document.getElementById("client-form");
+
+  Object.keys(client).forEach(key=>{
+    const field=form.elements.namedItem(key);
+    if(field) field.value=client[key]??"";
+  });
+
+  document.querySelector("#client-modal h2").textContent="Modifier le client";
+  document.querySelector("#client-modal p").textContent="Modifiez les informations de ce client.";
+  document.getElementById("save-client").textContent="Enregistrer les modifications";
+
+  editingClientId=id;
+  openClientModal();
+}
 async function deleteClient(id){
  if(!db||!confirm("Supprimer ce client ?"))return;
  const {error}=await db.from("clients").delete().eq("id",id);
