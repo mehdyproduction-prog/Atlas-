@@ -640,7 +640,7 @@ document.getElementById("message-form").addEventListener("submit",async e=>{
  btn.disabled=true;
  const record=Object.fromEntries(new FormData(e.target).entries());
  record.statut="nouveau";
- const {error}=await db.from("message").insert([record]);
+ const {error}=await db.from("Message").insert([record]);
  btn.disabled=false;
  if(error){showToast("Erreur : "+error.message);return}
  e.target.reset();
