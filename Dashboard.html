@@ -566,6 +566,13 @@ function deleteInvoice(id){
  if(!confirm("Supprimer cette facture ?"))return;
  const list=getInvoices().filter(i=>i.id!==id);localStorage.setItem("atlas-invoices",JSON.stringify(list));renderInvoices();showToast("Facture supprimée");
 }
+ function openMessageModal(){
+ document.getElementById("message-modal").classList.add("show");
+}
+
+function closeMessageModal(){
+ document.getElementById("message-modal").classList.remove("show");
+}
 
 function sendChat(){
  const input=document.getElementById("chat-input"),feed=document.getElementById("chat-feed");
