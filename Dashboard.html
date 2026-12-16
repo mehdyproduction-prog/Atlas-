@@ -121,6 +121,323 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 .section-head{align-items:flex-start;flex-direction:column}.section-head h1{font-size:27px}
 .form-grid{grid-template-columns:1fr;gap:16px}.form-group.full{grid-column:auto}}
 @media(max-width:390px){.module-grid{grid-template-columns:1fr}.kpi-label{font-size:10px}}
+ /* ===== ATLAS OS — LIA INTELLIGENCE ===== */
+
+.lia-dashboard{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:18px;
+  align-items:start;
+}
+
+.lia-main{min-width:0}
+
+.lia-hero{
+  position:relative;
+  min-height:390px;
+  overflow:hidden;
+  border:1px solid rgba(151,105,255,.22);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(117,65,255,.23),transparent 42%),
+    linear-gradient(135deg,#171323,#0c0b12 70%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:30px 20px;
+  text-align:center;
+}
+
+.lia-orbit{
+  position:absolute;
+  width:280px;
+  height:280px;
+  border:1px solid rgba(164,125,255,.13);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.orbit-one{width:230px;height:230px}
+.orbit-two{width:310px;height:310px}
+
+.lia-robot{
+  position:relative;
+  width:150px;
+  height:165px;
+  margin-bottom:18px;
+  filter:drop-shadow(0 0 25px rgba(139,80,255,.35));
+  z-index:1;
+}
+
+.robot-aura{
+  position:absolute;
+  width:145px;
+  height:145px;
+  top:5px;
+  left:2px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(132,75,255,.32),transparent 70%);
+}
+
+.robot-head{
+  position:absolute;
+  width:112px;
+  height:100px;
+  top:12px;
+  left:19px;
+  border-radius:42% 42% 38% 38%;
+  background:linear-gradient(145deg,#b99aff,#7041d6 55%,#33205f);
+  box-shadow:inset -9px -10px 18px rgba(17,9,38,.5),inset 5px 5px 12px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.4);
+  z-index:2;
+}
+
+.robot-ear{
+  position:absolute;
+  width:15px;
+  height:34px;
+  top:34px;
+  border-radius:9px;
+  background:linear-gradient(180deg,#9a71f5,#43217d);
+}
+.robot-ear.left{left:-10px}
+.robot-ear.right{right:-10px}
+
+.robot-face{
+  position:absolute;
+  inset:19px 12px 15px;
+  border-radius:35%;
+  background:linear-gradient(145deg,#211837,#100d19);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.7);
+}
+
+.robot-eyes{
+  display:flex;
+  justify-content:center;
+  gap:23px;
+  padding-top:19px;
+}
+
+.robot-eyes span{
+  width:13px;
+  height:17px;
+  border-radius:50%;
+  background:#c5a8ff;
+  box-shadow:0 0 12px #a77aff,0 0 22px #8b50ff;
+}
+
+.robot-mouth{
+  width:18px;
+  height:5px;
+  margin:12px auto 0;
+  border-radius:10px;
+  background:#a77aff;
+  box-shadow:0 0 9px #8b50ff;
+}
+
+.robot-neck{
+  position:absolute;
+  width:32px;
+  height:15px;
+  bottom:-10px;
+  left:40px;
+  background:#58349c;
+}
+
+.robot-body{
+  position:absolute;
+  width:82px;
+  height:36px;
+  top:112px;
+  left:34px;
+  border-radius:20px 20px 13px 13px;
+  background:linear-gradient(145deg,#8c64dc,#342052);
+  box-shadow:inset 0 3px 8px rgba(255,255,255,.2),0 8px 18px rgba(0,0,0,.35);
+}
+
+.lia-greeting{position:relative;z-index:2}
+.lia-greeting h2{
+  font-size:25px;
+  margin:9px 0;
+  color:#fff;
+}
+.lia-greeting p{
+  color:#aaa2b9;
+  font-size:13px;
+  margin:0;
+}
+
+.lia-live{
+  position:relative;
+  z-index:2;
+  margin-top:22px;
+  padding:8px 13px;
+  border-radius:30px;
+  border:1px solid rgba(151,105,255,.22);
+  background:rgba(120,75,210,.10);
+  color:#c8b7ed;
+  font-size:11px;
+}
+
+.status-dot,.lia-line-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  margin-right:7px;
+  border-radius:50%;
+  background:#a77aff;
+  box-shadow:0 0 9px #a77aff;
+}
+
+.lia-chat{
+  margin-top:17px;
+  padding:20px;
+  border:1px solid rgba(151,105,255,.16);
+  border-radius:18px;
+  background:linear-gradient(145deg,#17141f,#100e16);
+}
+
+.lia-chat-heading,.lia-card-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.lia-chat-heading h3,.lia-card-title h3{
+  margin:6px 0 0;
+  font-size:15px;
+}
+
+.lia-chat-icon,.lia-mini-icon{
+  color:#b18aff;
+  font-size:23px;
+}
+
+.lia-chat .chat-feed{
+  min-height:110px;
+  max-height:260px;
+  overflow-y:auto;
+  padding:18px 0;
+}
+
+.lia-input-area{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.lia-input-area .field{
+  flex:1;
+  min-width:0;
+}
+
+.lia-mic{
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border-radius:12px;
+  border:1px solid rgba(151,105,255,.3);
+  background:#211832;
+  color:#c6a9ff;
+  cursor:pointer;
+}
+
+.lia-voice-status{
+  color:#b99aff;
+  font-size:11px;
+  margin-top:8px;
+}
+
+.lia-side{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.lia-side-card{
+  padding:19px;
+  border:1px solid rgba(151,105,255,.15);
+  border-radius:17px;
+  background:linear-gradient(145deg,#191521,#100e15);
+}
+
+.lia-card-title{
+  justify-content:flex-start;
+  margin-bottom:20px;
+}
+
+.lia-card-title small{
+  display:block;
+  color:#777080;
+  font-size:9px;
+  letter-spacing:1px;
+  margin-top:4px;
+}
+
+.lia-side-line{
+  display:flex;
+  align-items:flex-start;
+  padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+
+.lia-side-line strong,.lia-side-line small{
+  display:block;
+  font-size:12px;
+}
+
+.lia-side-line small{
+  color:#898293;
+  font-size:10px;
+  margin-top:4px;
+}
+
+.lia-capability{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+  color:#c5bdce;
+  font-size:11px;
+}
+
+.lia-capability span{color:#a77aff}
+
+.lia-side-note{
+  padding:17px;
+  border:1px solid rgba(151,105,255,.18);
+  border-radius:16px;
+  background:rgba(115,70,190,.09);
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.lia-side-note span{color:#b18aff}
+.lia-side-note p{
+  margin:0;
+  color:#aaa1b7;
+  font-size:11px;
+  line-height:1.6;
+}
+
+@media(max-width:900px){
+  .lia-dashboard{grid-template-columns:1fr}
+  .lia-side{display:grid;grid-template-columns:1fr 1fr}
+  .lia-side-note{grid-column:1/-1}
+}
+
+@media(max-width:520px){
+  .lia-hero{min-height:350px;padding:24px 12px}
+  .lia-side{grid-template-columns:1fr}
+  .lia-side-note{grid-column:auto}
+  .lia-greeting h2{font-size:22px}
+  .lia-input-area{flex-wrap:wrap}
+  .lia-input-area .field{width:100%;flex-basis:100%}
+}
 </style>
 </head>
 <body>
