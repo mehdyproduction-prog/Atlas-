@@ -233,10 +233,55 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
  </div>
 </section>
 
-<section class="page" id="page-messages"><div class="section-head"><div><div class="eyebrow">COMMUNICATION HUB</div><h1>Messages.</h1><p class="subtitle">Un centre de communication professionnel unifié.</p></div></div><div class="panel empty">✉<br><br>Votre centre de messages sera connecté aux services de messagerie.</div></section>
-<section class="page" id="page-agenda"><div class="section-head"><div><div class="eyebrow">TIME & OPERATIONS</div><h1>Agenda.</h1><p class="subtitle">Vos rendez-vous et votre organisation.</p></div><button class="primary-btn" onclick="showToast('Connexion agenda à développer')">＋ Événement</button></div><div class="panel empty">▦<br><br>Votre agenda intelligent prendra forme avec la connexion du calendrier.</div></section>
-<section class="page" id="page-analytics"><div class="section-head"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h1>Analytics.</h1><p class="subtitle">Comprendre les données pour mieux décider.</p></div></div><div class="grid module-grid"><div class="panel module-card"><div class="big-icon">◈</div><h3>Performance</h3><p>Suivi de l'activité et des indicateurs de votre entreprise.</p><span class="module-status">EN PRÉPARATION</span></div><div class="panel module-card"><div class="big-icon">⌁</div><h3>Prévisions</h3><p>Analyses et projections à partir de données réelles.</p><span class="module-status">EN PRÉPARATION</span></div><div class="panel module-card"><div class="big-icon">✳</div><h3>Rapports LIA</h3><p>Des synthèses intelligentes de votre activité.</p><span class="module-status">EN PRÉPARATION</span></div></div></section>
-<section class="page" id="page-automations"><div class="section-head"><div><div class="eyebrow">AUTOMATION ENGINE</div><h1>Automatisations.</h1><p class="subtitle">Construisez des processus qui travaillent avec vous.</p></div></div><div class="panel empty">⟳<br><br>Le moteur d'automatisation sera construit autour de vos vrais besoins métier.</div></section>
+<section class="page" id="page-messages">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">COMMUNICATION HUB</div>
+      <h1>Messages.</h1>
+      <p class="subtitle">Centralisez vos échanges professionnels.</p>
+    </div>
+    <button class="primary-btn" onclick="openMessageModal()">＋ Nouveau message</button>
+  </div>
+
+  <div class="grid kpis">
+    <div class="panel">
+      <div class="kpi-label">Total des messages</div>
+      <div class="kpi-value" id="messages-total">0</div>
+    </div>
+    <div class="panel">
+      <div class="kpi-label">Nouveaux messages</div>
+      <div class="kpi-value" id="messages-new">0</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <h3>Boîte de réception</h3>
+      <span id="messages-count">0 message(s)</span>
+    </div>
+    <div class="toolbar">
+      <input class="field search" id="messages-search"
+        placeholder="Rechercher un message..." oninput="renderMessages()">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Sujet</th>
+            <th>Type</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="messages-body">
+          <tr><td colspan="6" class="empty">Chargement...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
 <section class="page" id="page-settings">
  <div class="section-head"><div><div class="eyebrow">YOUR ENVIRONMENT</div><h1>Personnalisation.</h1><p class="subtitle">Façonnez un ATLAS qui reflète votre entreprise.</p></div></div>
