@@ -122,7 +122,6 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 .form-grid{grid-template-columns:1fr;gap:16px}.form-group.full{grid-column:auto}}
 @media(max-width:390px){.module-grid{grid-template-columns:1fr}.kpi-label{font-size:10px}}
 </style>
-</style>
 </head>
 <body>
 <div class="app">
@@ -613,10 +612,11 @@ function closeMessageModal(){
 }
 
 
-async function sendChat(){
+
+async function sendChat(voiceText){
  const input=document.getElementById("chat-input");
  const feed=document.getElementById("chat-feed");
- const value=input.value.trim();
+ const value=(voiceText || input.value).trim();
  if(!value)return;
 
  const user=document.createElement("div");
@@ -627,24 +627,76 @@ async function sendChat(){
 
  const reply=document.createElement("div");
  reply.className="chat-bubble ai";
- reply.textContent="ATLAS réfléchit...";
+ reply.textContent="LIA analyse votre demande...";
  feed.appendChild(reply);
  feed.scrollTop=feed.scrollHeight;
 
  try{
+  if(!db)throw new Error("Connexion Supabase indisponible");
+
   const {data,error}=await db.functions.invoke("lia",{
    body:{message:value}
   });
 
   if(error)throw error;
 
-  reply.textContent=data.reply || "Je n'ai pas reçu de réponse.";
+  const answer=data.reply || "Je n'ai pas reçu de réponse.";
+  reply.textContent=answer;
+
+  if(window.speechSynthesis){
+   window.speechSynthesis.cancel();
+   const speech=new SpeechSynthesisUtterance(answer);
+   speech.lang="fr-FR";
+   speech.rate=1;
+   speech.pitch=1;
+   window.speechSynthesis.speak(speech);
+  }
+
  }catch(e){
   console.error("Erreur ATLAS :",e);
   reply.textContent="Erreur de connexion au moteur ATLAS : "+(e.message||"Erreur inconnue");
  }
 
  feed.scrollTop=feed.scrollHeight;
+}
+
+function startLiaListening(){
+ const SpeechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  alert("La reconnaissance vocale n'est pas disponible dans ce navigateur.");
+  return;
+ }
+
+ const recognition=new SpeechRecognition();
+ recognition.lang="fr-FR";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  const status=document.getElementById("lia-voice-status");
+  if(status)status.textContent="JE VOUS ÉCOUTE...";
+ };
+
+ recognition.onresult=(event)=>{
+  const transcript=event.results[0][0].transcript;
+  const input=document.getElementById("chat-input");
+  input.value=transcript;
+  sendChat(transcript);
+ };
+
+ recognition.onerror=(event)=>{
+  console.error("Erreur micro :",event.error);
+  const status=document.getElementById("lia-voice-status");
+  if(status)status.textContent="MICRO INDISPONIBLE";
+ };
+
+ recognition.onend=()=>{
+  const status=document.getElementById("lia-voice-status");
+  if(status)status.textContent="LIA SYSTEM ONLINE";
+ };
+
+ recognition.start();
 }
 
 function setTheme(a,b,button){
