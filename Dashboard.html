@@ -1960,15 +1960,24 @@ document.getElementById("message-form").addEventListener("submit",async e=>{
  await loadMessages();
 });
 
-/* ATLAS OS — JARVIS EDIT MODE */
+
+/* ATLAS OS — JARVIS FLOATING EDIT MODE */
 
 let atlasEditMode = false;
 let atlasLongPressTimer = null;
 let atlasDraggedWidget = null;
+let atlasDragClone = null;
+let atlasPlaceholder = null;
 let atlasPointerId = null;
 let atlasDragStarted = false;
+let atlasStartX = 0;
+let atlasStartY = 0;
+let atlasOffsetX = 0;
+let atlasOffsetY = 0;
 
 const atlasLayoutKey = "atlas-dashboard-layout";
+
+/* ENTRER EN MODE EDITION */
 
 function atlasEnterEditMode(){
   if(atlasEditMode) return;
@@ -1985,16 +1994,20 @@ function atlasEnterEditMode(){
   if(navigator.vibrate) navigator.vibrate(30);
 }
 
+/* SAUVEGARDER */
+
 function atlasSaveLayout(){
   const grid = document.getElementById("atlas-widget-grid");
   if(!grid) return;
 
-  const order = [...grid.children].map(
-    widget => widget.dataset.atlasId
-  );
+  const order = [...grid.children]
+    .filter(widget => widget.dataset.atlasId)
+    .map(widget => widget.dataset.atlasId);
 
   localStorage.setItem(atlasLayoutKey, JSON.stringify(order));
 }
+
+/* RESTAURER */
 
 function atlasRestoreLayout(){
   const grid = document.getElementById("atlas-widget-grid");
@@ -2017,80 +2030,195 @@ function atlasRestoreLayout(){
   }
 }
 
+/* CREER LE WIDGET FLOTTANT */
+
+function atlasStartFloatingDrag(widget, event){
+
+  if(atlasDragStarted) return;
+
+  const grid = document.getElementById("atlas-widget-grid");
+  if(!grid) return;
+
+  atlasEnterEditMode();
+
+  atlasDraggedWidget = widget;
+  atlasDragStarted = true;
+
+  const rect = widget.getBoundingClientRect();
+
+  atlasOffsetX = event.clientX - rect.left;
+  atlasOffsetY = event.clientY - rect.top;
+
+  atlasPlaceholder = document.createElement("div");
+  atlasPlaceholder.className = "atlas-widget-placeholder";
+  atlasPlaceholder.style.width = rect.width + "px";
+  atlasPlaceholder.style.height = rect.height + "px";
+  atlasPlaceholder.style.gridColumn = getComputedStyle(widget).gridColumn;
+
+  grid.insertBefore(atlasPlaceholder, widget);
+
+  atlasDragClone = widget.cloneNode(true);
+  atlasDragClone.classList.add("atlas-dragging");
+
+  atlasDragClone.style.position = "fixed";
+  atlasDragClone.style.left = rect.left + "px";
+  atlasDragClone.style.top = rect.top + "px";
+  atlasDragClone.style.width = rect.width + "px";
+  atlasDragClone.style.height = rect.height + "px";
+  atlasDragClone.style.margin = "0";
+  atlasDragClone.style.pointerEvents = "none";
+  atlasDragClone.style.zIndex = "99999";
+  atlasDragClone.style.boxSizing = "border-box";
+
+  document.body.appendChild(atlasDragClone);
+
+  widget.style.visibility = "hidden";
+
+  if(navigator.vibrate) navigator.vibrate(20);
+}
+
+/* DEPLACEMENT DU WIDGET */
+
+function atlasMoveFloatingDrag(event){
+
+  if(!atlasDragStarted || !atlasDragClone) return;
+
+  event.preventDefault();
+
+  const x = event.clientX;
+  const y = event.clientY;
+
+  atlasDragClone.style.left = (x - atlasOffsetX) + "px";
+  atlasDragClone.style.top = (y - atlasOffsetY) + "px";
+
+  const target = document.elementFromPoint(x, y)
+    ?.closest("#atlas-widget-grid > .panel");
+
+  if(!target || target === atlasDraggedWidget) return;
+
+  const rect = target.getBoundingClientRect();
+
+  const dx = x - (rect.left + rect.width / 2);
+  const dy = y - (rect.top + rect.height / 2);
+
+  const after = Math.abs(dx) > Math.abs(dy)
+    ? dx > 0
+    : dy > 0;
+
+  const grid = document.getElementById("atlas-widget-grid");
+
+  if(after){
+    grid.insertBefore(atlasPlaceholder, target.nextSibling);
+  } else {
+    grid.insertBefore(atlasPlaceholder, target);
+  }
+}
+
+/* TERMINER LE DEPLACEMENT */
+
+function atlasStopFloatingDrag(){
+
+  clearTimeout(atlasLongPressTimer);
+
+  if(atlasDragStarted){
+
+    if(atlasPlaceholder && atlasDraggedWidget){
+      atlasPlaceholder.replaceWith(atlasDraggedWidget);
+    }
+
+    if(atlasDraggedWidget){
+      atlasDraggedWidget.style.visibility = "";
+    }
+
+    if(atlasDragClone){
+      atlasDragClone.remove();
+    }
+
+    atlasSaveLayout();
+  }
+
+  atlasDraggedWidget = null;
+  atlasDragClone = null;
+  atlasPlaceholder = null;
+  atlasPointerId = null;
+  atlasDragStarted = false;
+}
+
+/* INITIALISER LES WIDGETS */
+
 function atlasInitWidgets(){
+
   const grid = document.getElementById("atlas-widget-grid");
   if(!grid) return;
 
   [...grid.children].forEach((widget, index) => {
+
     widget.dataset.atlasId ||= "widget-" + index;
 
     widget.addEventListener("pointerdown", event => {
+
       if(event.target.closest("button, a, input, textarea, select")) return;
+
+      if(event.button !== undefined && event.button !== 0) return;
 
       atlasPointerId = event.pointerId;
       atlasDragStarted = false;
 
+      atlasStartX = event.clientX;
+      atlasStartY = event.clientY;
+
       atlasLongPressTimer = setTimeout(() => {
-        atlasEnterEditMode();
-
-        atlasDraggedWidget = widget;
-        atlasDragStarted = true;
-
-        widget.classList.add("atlas-dragging");
-
-        try {
-          widget.setPointerCapture(atlasPointerId);
-        } catch(error) {}
+        atlasStartFloatingDrag(widget, {
+          clientX: atlasStartX,
+          clientY: atlasStartY
+        });
       }, 550);
     });
+  });
 
-    widget.addEventListener("pointermove", event => {
-      if(!atlasEditMode || !atlasDragStarted) return;
-      if(event.pointerId !== atlasPointerId) return;
+  document.addEventListener("pointermove", event => {
 
-      const target = document.elementFromPoint(
-        event.clientX,
-        event.clientY
-      )?.closest("#atlas-widget-grid > .panel");
+    if(event.pointerId !== atlasPointerId) return;
 
-      if(!target || target === atlasDraggedWidget) return;
+    if(!atlasDragStarted){
 
-      const rect = target.getBoundingClientRect();
-
-      const after =
-        event.clientY > rect.top + rect.height / 2;
-
-      grid.insertBefore(
-        atlasDraggedWidget,
-        after ? target.nextSibling : target
+      const distance = Math.hypot(
+        event.clientX - atlasStartX,
+        event.clientY - atlasStartY
       );
-    });
 
-    function stopDrag(event){
-      clearTimeout(atlasLongPressTimer);
-
-      if(event.pointerId !== atlasPointerId) return;
-
-      if(atlasDraggedWidget){
-        atlasDraggedWidget.classList.remove("atlas-dragging");
-        atlasDraggedWidget = null;
-        atlasSaveLayout();
+      if(distance > 10){
+        clearTimeout(atlasLongPressTimer);
       }
 
-      atlasPointerId = null;
-      atlasDragStarted = false;
+      return;
     }
 
-    widget.addEventListener("pointerup", stopDrag);
-    widget.addEventListener("pointercancel", stopDrag);
+    atlasMoveFloatingDrag(event);
+  }, {passive:false});
+
+  document.addEventListener("pointerup", event => {
+    if(event.pointerId === atlasPointerId){
+      atlasStopFloatingDrag();
+    }
+  });
+
+  document.addEventListener("pointercancel", event => {
+    if(event.pointerId === atlasPointerId){
+      atlasStopFloatingDrag();
+    }
   });
 
   atlasRestoreLayout();
 }
 
+/* QUITTER LE MODE EDITION */
+
 function atlasExitEditMode(){
+
+  atlasStopFloatingDrag();
+
   atlasEditMode = false;
-  atlasDraggedWidget = null;
 
   document.getElementById("atlas-widget-grid")
     ?.classList.remove("atlas-edit-mode");
@@ -2102,6 +2230,7 @@ function atlasExitEditMode(){
 }
 
 atlasInitWidgets();
+
 </script>
 </body>
 </html>
