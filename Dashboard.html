@@ -6,49 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ATLAS OS — Intelligence for Business</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-/* ===== NOUVELLE INTERFACE ATLAS INTELLIGENCE ===== */
-.atlas-ai-page{display:flex;flex-direction:column;gap:18px}
-.atlas-ai-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.atlas-ai-top h1{margin-bottom:5px}
-.atlas-ai-status{display:flex;align-items:center;gap:8px;color:#b9a5ff;font-size:10px;letter-spacing:1px}
-.atlas-ai-status i{width:7px;height:7px;border-radius:50%;background:#a982ff;box-shadow:0 0 12px #a982ff}
-.atlas-ai-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:16px}
-.atlas-ai-stage{position:relative;min-height:390px;overflow:hidden;border:1px solid rgba(164,127,255,.2);border-radius:24px;background:radial-gradient(ellipse at 50% 43%,rgba(111,67,211,.23),transparent 43%),linear-gradient(145deg,#171426,#0c0c17 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px}
-.atlas-ai-stage:before{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(177,145,255,.12);border-radius:50%;box-shadow:0 0 65px rgba(139,92,246,.12),inset 0 0 55px rgba(139,92,246,.08)}
-.atlas-ai-stage:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(177,145,255,.07);border-radius:50%}
-.atlas-ai-orbit{position:absolute;width:270px;height:270px;border:1px dashed rgba(177,145,255,.18);border-radius:50%;animation:atlasOrbit 28s linear infinite}
-.atlas-ai-orbit:before{content:"";position:absolute;top:25px;left:35px;width:7px;height:7px;background:#c6a9ff;border-radius:50%;box-shadow:0 0 15px #b99aff}
-@keyframes atlasOrbit{to{transform:rotate(360deg)}}
-.atlas-robot{position:relative;z-index:2;width:190px;height:205px;display:grid;place-items:center;filter:drop-shadow(0 15px 28px rgba(100,58,210,.35));animation:atlasFloat 4s ease-in-out infinite}
-@keyframes atlasFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.atlas-robot svg{width:100%;height:100%;overflow:visible}
-.atlas-robot-glow{position:absolute;bottom:0;width:125px;height:22px;border-radius:50%;background:rgba(143,99,255,.3);filter:blur(17px)}
-.atlas-ai-name{position:relative;z-index:3;text-align:center;margin-top:8px}
-.atlas-ai-name strong{display:block;font-family:'Space Grotesk';font-size:19px;letter-spacing:4px}
-.atlas-ai-name span{display:block;margin-top:7px;color:#a89cce;font-size:9px;letter-spacing:2px}
-.atlas-ai-caption{position:relative;z-index:3;color:#9189aa;font-size:11px;text-align:center;margin-top:13px}
-.atlas-ai-side{display:flex;flex-direction:column;gap:12px}
-.atlas-ai-side .panel{padding:16px}
-.atlas-ai-side h3{font-size:12px;margin:0}
-.atlas-side-label{font-size:9px;color:#8f88a7;letter-spacing:1.4px;margin-bottom:13px}
-.atlas-side-line{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:10px;color:#c9c2dc}
-.atlas-side-line:last-child{border:0}
-.atlas-side-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:rgba(151,111,255,.12);color:#c3a9ff}
-.atlas-side-value{margin-left:auto;color:#c4aaff;font-weight:700}
-.atlas-ai-chat{border:1px solid rgba(164,127,255,.18);border-radius:20px;background:linear-gradient(145deg,rgba(22,22,36,.97),rgba(12,12,22,.98));padding:17px}
-.atlas-ai-chat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.atlas-ai-chat-head strong{font-size:12px}
-.atlas-ai-chat-head span{font-size:9px;color:#a995d8}
-.atlas-ai-chat .chat-feed{min-height:65px;max-height:210px}
-.atlas-ai-chat .chat-input{border-top:1px solid var(--line);padding-top:13px}
-.atlas-ai-chat .chat-input input{border-radius:13px;padding:14px}
-.atlas-ai-chat .primary-btn{min-width:105px}
-.atlas-ai-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
-.atlas-ai-shortcuts button{border:1px solid rgba(164,127,255,.17);background:rgba(151,111,255,.07);color:#c9b8f5;border-radius:20px;padding:8px 11px;font-size:10px}
-.atlas-ai-shortcuts button:hover{background:rgba(151,111,255,.17)}
-@media(max-width:900px){.atlas-ai-layout{grid-template-columns:1fr}.atlas-ai-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.atlas-ai-stage{min-height:330px}.atlas-robot{width:155px;height:170px}.atlas-ai-side{grid-template-columns:1fr}.atlas-ai-chat{padding:13px}.atlas-ai-chat .primary-btn{min-width:80px;padding:10px}}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="
 <style>
 :root{--bg:#080810;--panel:#10101c;--panel2:#151523;--line:rgba(255,255,255,.075);--text:#f4f2ff;--muted:#89879e;--accent:#9b72ff;--accent2:#6840e8;--glow:rgba(139,92,246,.25);--green:#57e6b1;--red:#ff7189;--sidebar:260px;--radius:20px}
 *{box-sizing:border-box}
