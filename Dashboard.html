@@ -804,27 +804,123 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
  <div class="top-actions"><button class="icon-btn" onclick="showToast('Centre de notifications bientôt disponible')">♧</button><div class="profile"><div class="avatar">A</div><div><strong id="profile-name" style="font-size:11px">Mon entreprise</strong><small>Workspace Owner</small></div></div></div>
 </header>
 
+
 <section class="page active" id="page-dashboard">
- <div class="hero"><div class="hero-content"><div class="eyebrow">✳ ATLAS INTELLIGENCE / SYSTEM 01</div><h2>Votre entreprise.<br>Une nouvelle dimension.</h2><p>Centralisez vos opérations, comprenez vos données et pilotez votre activité depuis une seule intelligence.</p><button class="primary-btn" onclick="navigate('lia')">Entrer dans LIA ↗</button></div><div class="hero-orb"></div></div>
- <div class="grid kpis">
-  <div class="panel"><div class="kpi-top"><span class="kpi-label">Clients enregistrés</span><span class="kpi-icon">◉</span></div><div class="kpi-value" id="stat-clients">0</div><div class="kpi-foot">Base de données clients</div></div>
-  <div class="panel"><div class="kpi-top"><span class="kpi-label">Prospects</span><span class="kpi-icon">⌁</span></div><div class="kpi-value" id="stat-prospects">0</div><div class="kpi-foot">Pipeline commercial</div></div>
-  <div class="panel"><div class="kpi-top"><span class="kpi-label">Devis enregistrés</span><span class="kpi-icon">▤</span></div><div class="kpi-value" id="stat-devis">0</div><div class="kpi-foot">Documents commerciaux</div></div>
-  <div class="panel"><div class="kpi-top"><span class="kpi-label">Intelligence LIA</span><span class="kpi-icon">✳</span></div><div class="kpi-value" style="font-size:22px;color:var(--green)">READY</div><div class="kpi-foot">Interface prête · moteur à connecter</div></div>
- </div>
- <div class="grid middle">
-  <div class="panel"><div class="panel-heading"><h3>Activité de l'entreprise</h3><span>APERÇU VISUEL</span></div><div class="chart-wrap"><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#9b72ff" stop-opacity=".28"/><stop offset="100%" stop-color="#9b72ff" stop-opacity="0"/></linearGradient></defs><path class="chart-grid" d="M0 25H600 M0 70H600 M0 115H600 M0 160H600"/><path class="chart-area" d="M0 145 C45 130 55 145 95 112 S155 125 195 91 S260 111 300 72 S370 96 405 60 S480 82 515 42 S565 58 600 20 V180 H0Z"/><path class="chart-line" d="M0 145 C45 130 55 145 95 112 S155 125 195 91 S260 111 300 72 S370 96 405 60 S480 82 515 42 S565 58 600 20"/></svg></div><div class="chart-labels"><span>JAN</span><span>FÉV</span><span>MAR</span><span>AVR</span><span>MAI</span><span>JUIN</span><span>JUIL</span></div></div>
-  <div class="panel ai-card"><div class="ai-head"><div class="ai-symbol">✳</div><div><h3>LIA Intelligence</h3><small>VOTRE ASSISTANTE CENTRALE</small></div></div><div class="ai-message">Bonjour. Je suis <strong>LIA</strong>, votre intelligence d'entreprise. Je suis prête à vous aider à organiser vos clients, préparer vos devis et analyser votre activité.</div><div class="ai-suggestion">✦ Votre espace intelligent est initialisé.</div><button class="secondary-btn" style="width:100%;margin-top:16px" onclick="navigate('lia')">Ouvrir LIA →</button></div>
- </div>
- <div class="grid bottom-grid">
-  <div class="panel"><div class="panel-heading"><h3>Activité récente</h3><span>EN DIRECT</span></div><div id="recent-activity"><div class="activity"><div class="activity-icon">✳</div><div class="activity-info"><strong>Bienvenue dans ATLAS OS</strong><small>Votre espace de travail est initialisé</small></div></div></div></div>
-  <div class="panel"><div class="panel-heading"><h3>Actions rapides</h3><span>COMMANDES</span></div><div class="quick-grid">
-   <button class="quick" onclick="openClientModal()"><span>＋</span><strong>Nouveau client</strong><small>Enregistrer un contact</small></button>
-   <button class="quick" onclick="navigate('lia')"><span>✳</span><strong>Demander à LIA</strong><small>Assistant intelligent</small></button>
-   <button class="quick" onclick="navigate('devis')"><span>▤</span><strong>Créer un devis</strong><small>Gestion commerciale</small></button>
-   <button class="quick" onclick="navigate('prospection')"><span>⌁</span><strong>Prospecter</strong><small>Suivre ses opportunités</small></button>
-  </div></div>
- </div>
+
+  <!-- ATLAS OS — DASHBOARD HEADER -->
+  <div class="atlas-dashboard-head">
+    <div class="atlas-dashboard-intro">
+      <div class="eyebrow">ATLAS INTELLIGENCE / SYSTEM 01</div>
+      <h1>Votre entreprise.<br>Une nouvelle dimension.</h1>
+      <p>Votre activité, vos données et votre intelligence réunies dans un seul espace.</p>
+    </div>
+
+    <button class="primary-btn" onclick="navigate('lia')">
+      ✦ Entrer dans LIA
+    </button>
+  </div>
+
+  <!-- DASHBOARD WIDGETS -->
+  <div class="atlas-widget-grid" id="atlas-widget-grid">
+
+    <!-- KPI CLIENTS -->
+    <div class="panel atlas-kpi">
+      <div class="atlas-kpi-top">
+        <span class="atlas-kpi-label">CLIENTS</span>
+        <span class="atlas-kpi-icon">♙</span>
+      </div>
+      <div class="atlas-kpi-value" id="stat-clients">0</div>
+      <div class="atlas-kpi-foot">Clients enregistrés</div>
+    </div>
+
+    <!-- KPI PROSPECTS -->
+    <div class="panel atlas-kpi">
+      <div class="atlas-kpi-top">
+        <span class="atlas-kpi-label">PROSPECTION</span>
+        <span class="atlas-kpi-icon">◎</span>
+      </div>
+      <div class="atlas-kpi-value" id="stat-prospects">0</div>
+      <div class="atlas-kpi-foot">Prospects enregistrés</div>
+    </div>
+
+    <!-- KPI DEVIS -->
+    <div class="panel atlas-kpi">
+      <div class="atlas-kpi-top">
+        <span class="atlas-kpi-label">FACTURATION</span>
+        <span class="atlas-kpi-icon">▤</span>
+      </div>
+      <div class="atlas-kpi-value" id="stat-devis">0</div>
+      <div class="atlas-kpi-foot">Devis enregistrés</div>
+    </div>
+
+    <!-- KPI LIA -->
+    <div class="panel atlas-kpi atlas-kpi-lia">
+      <div class="atlas-kpi-top">
+        <span class="atlas-kpi-label">INTELLIGENCE</span>
+        <span class="atlas-kpi-icon">✳</span>
+      </div>
+      <div class="atlas-kpi-value">LIA</div>
+      <div class="atlas-kpi-foot">Votre assistante intelligente</div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="panel atlas-widget atlas-activity">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">VOTRE ENTREPRISE</div>
+          <h3>Centre d'activité</h3>
+        </div>
+        <span class="atlas-widget-status">ATLAS OS</span>
+      </div>
+
+      <div class="atlas-activity-content">
+        <div class="atlas-activity-symbol">◈</div>
+        <h3>Tout commence ici.</h3>
+        <p>Retrouvez vos informations et pilotez votre activité depuis votre espace ATLAS.</p>
+      </div>
+    </div>
+
+    <!-- LIA -->
+    <div class="panel ai-card atlas-widget atlas-lia-widget">
+      <div class="eyebrow">ATLAS INTELLIGENCE</div>
+      <h3>Votre intelligence personnelle.</h3>
+      <p>Discutez avec LIA, analysez votre activité et obtenez de l'aide pour gérer votre entreprise.</p>
+      <button class="primary-btn" onclick="navigate('lia')">
+        Ouvrir LIA →
+      </button>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="panel atlas-widget">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">SUIVI EN TEMPS RÉEL</div>
+          <h3>Activité récente</h3>
+        </div>
+      </div>
+      <div id="recent-activity">
+        <p>Aucune activité récente à afficher.</p>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="panel atlas-widget">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">RACCOURCIS</div>
+          <h3>Actions rapides</h3>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick" onclick="openClientModal()">＋ Nouveau client</button>
+        <button class="quick" onclick="navigate('prospection')">◎ Prospecter</button>
+        <button class="quick" onclick="navigate('devis')">▤ Créer un devis</button>
+        <button class="quick" onclick="navigate('lia')">✳ Parler à LIA</button>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <section class="page" id="page-lia">
