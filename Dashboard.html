@@ -1161,7 +1161,149 @@ function renderMessages(){
   <td>—</td>
  </tr>`).join("");
 }
+/* AGENDA : gestion des rendez-vous */
+let agenda=[];
+let editingAgendaId=null;
 
+function loadAgenda(){
+ try{
+  agenda=JSON.parse(localStorage.getItem("atlas-agenda")||"[]");
+  if(!Array.isArray(agenda))agenda=[];
+ }catch(e){agenda=[]}
+}
+
+function saveAgenda(){
+ try{
+  localStorage.setItem("atlas-agenda",JSON.stringify(agenda));
+  return true;
+ }catch(e){
+  showToast("Impossible d'enregistrer le rendez-vous");
+  return false;
+ }
+}
+
+function todayAgenda(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function renderAgenda(){
+ const target=document.getElementById("agenda-list");
+ if(!target)return;
+
+ const dateFilter=document.getElementById("agenda-filter-date")?.value||"";
+ const statusFilter=document.getElementById("agenda-filter-status")?.value||"";
+
+ const today=todayAgenda();
+
+ const todayCount=agenda.filter(a=>a.date===today&&a.statut!=="annulé").length;
+ const upcoming=agenda.filter(a=>a.date>today&&a.statut!=="annulé"&&a.statut!=="terminé").length;
+ const done=agenda.filter(a=>a.statut==="terminé").length;
+
+ document.getElementById("agenda-today").textContent=todayCount;
+ document.getElementById("agenda-upcoming").textContent=upcoming;
+ document.getElementById("agenda-done").textContent=done;
+ document.getElementById("agenda-total").textContent=agenda.length;
+
+ let filtered=agenda.filter(a=>
+  (!dateFilter||a.date===dateFilter)&&
+  (!statusFilter||a.statut===statusFilter)
+ );
+
+ filtered.sort((a,b)=>(a.date+a.heure).localeCompare(b.date+b.heure));
+
+ document.getElementById("agenda-count").textContent=filtered.length+" rendez-vous";
+
+ if(!filtered.length){
+  target.innerHTML='<div class="empty">Aucun rendez-vous trouvé.</div>';
+  return;
+ }
+
+ target.innerHTML=filtered.map(a=>`
+  <div class="panel" style="margin-bottom:12px;padding:18px">
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+     <strong>${escapeHTML(a.titre)}</strong>
+     <p style="margin:8px 0;color:var(--muted)">
+      ${new Date(a.date+"T00:00:00").toLocaleDateString("fr-FR")} à ${escapeHTML(a.heure)}
+     </p>
+     <p>${escapeHTML(a.client||"Aucun client associé")}</p>
+     <p style="color:var(--muted)">${escapeHTML(a.description||"")}</p>
+     <span class="pill">${escapeHTML(a.statut)}</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+     <button class="secondary-btn" onclick="editAgenda('${a.id}')">Modifier</button>
+     <button class="secondary-btn" onclick="deleteAgenda('${a.id}')">Supprimer</button>
+    </div>
+   </div>
+  </div>
+ `).join("");
+}
+
+const agendaForm=document.getElementById("agenda-form");
+
+if(agendaForm){
+ agendaForm.addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const data=Object.fromEntries(new FormData(agendaForm).entries());
+
+  if(editingAgendaId){
+   const index=agenda.findIndex(a=>a.id===editingAgendaId);
+   if(index!==-1)agenda[index]={...agenda[index],...data};
+  }else{
+   agenda.unshift({
+    id:String(Date.now()),
+    ...data
+   });
+  }
+
+  if(!saveAgenda())return;
+
+  editingAgendaId=null;
+  agendaForm.reset();
+
+  const btn=agendaForm.querySelector('button[type="submit"]');
+  if(btn)btn.textContent="Enregistrer le rendez-vous";
+
+  renderAgenda();
+  showToast("Rendez-vous enregistré");
+ });
+}
+
+function editAgenda(id){
+ const a=agenda.find(x=>x.id===id);
+ if(!a)return;
+
+ editingAgendaId=id;
+
+ Object.keys(a).forEach(key=>{
+  const field=agendaForm.elements.namedItem(key);
+  if(field)field.value=a[key]||"";
+ });
+
+ const btn=agendaForm.querySelector('button[type="submit"]');
+ if(btn)btn.textContent="Enregistrer les modifications";
+
+ agendaForm.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function deleteAgenda(id){
+ if(!confirm("Supprimer ce rendez-vous ?"))return;
+
+ agenda=agenda.filter(a=>a.id!==id);
+ saveAgenda();
+ renderAgenda();
+ showToast("Rendez-vous supprimé");
+}
+
+document.getElementById("agenda-filter-date")?.addEventListener("change",renderAgenda);
+document.getElementById("agenda-filter-status")?.addEventListener("change",renderAgenda);
+
+loadAgenda();
+renderAgenda();
+
+/* FIN DU MOTEUR AGENDA */
 /* FACTURES : stockage local sur cet appareil en attendant une table Supabase dédiée */
 function getInvoices(){try{return JSON.parse(localStorage.getItem("atlas-invoices")||"[]")}catch(e){return []}}
 function renderInvoices(){
