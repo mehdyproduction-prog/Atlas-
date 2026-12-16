@@ -754,6 +754,112 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
     </div>
   </div>
 </section>
+ 
+<section class="page" id="page-agenda">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">ATLAS SCHEDULE</div>
+      <h1>Agenda.</h1>
+      <p class="subtitle">Organisez vos rendez-vous et pilotez votre planning.</p>
+    </div>
+    <span class="pill">PLANNING</span>
+  </div>
+
+  <div class="grid kpis">
+    <div class="panel">
+      <div class="kpi-label">Rendez-vous aujourd'hui</div>
+      <div class="kpi-value" id="agenda-today">0</div>
+    </div>
+    <div class="panel">
+      <div class="kpi-label">Rendez-vous à venir</div>
+      <div class="kpi-value" id="agenda-upcoming">0</div>
+    </div>
+    <div class="panel">
+      <div class="kpi-label">Rendez-vous terminés</div>
+      <div class="kpi-value" id="agenda-done">0</div>
+    </div>
+    <div class="panel">
+      <div class="kpi-label">Total des rendez-vous</div>
+      <div class="kpi-value" id="agenda-total">0</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:20px">
+    <div class="panel-heading">
+      <h3>＋ Nouveau rendez-vous</h3>
+      <span>CRÉATION</span>
+    </div>
+
+    <form id="agenda-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Titre du rendez-vous *</label>
+          <input class="field" name="titre" required
+            placeholder="Ex : Rendez-vous client">
+        </div>
+
+        <div class="form-group">
+          <label>Client</label>
+          <input class="field" name="client"
+            placeholder="Nom du client">
+        </div>
+
+        <div class="form-group">
+          <label>Date *</label>
+          <input class="field" type="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+          <label>Heure *</label>
+          <input class="field" type="time" name="heure" required>
+        </div>
+
+        <div class="form-group">
+          <label>Statut</label>
+          <select class="field" name="statut">
+            <option value="confirmé">Confirmé</option>
+            <option value="à confirmer">À confirmer</option>
+            <option value="terminé">Terminé</option>
+            <option value="annulé">Annulé</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea class="field" name="description"
+            placeholder="Informations complémentaires..."></textarea>
+        </div>
+      </div>
+
+      <button class="primary-btn" type="submit">
+        Enregistrer le rendez-vous
+      </button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="panel-heading">
+      <h3>Mon planning</h3>
+      <span id="agenda-count">0 rendez-vous</span>
+    </div>
+
+    <div class="toolbar">
+      <input class="field search" type="date"
+        id="agenda-filter-date">
+      <select class="field" id="agenda-filter-status" style="width:auto">
+        <option value="">Tous les statuts</option>
+        <option value="confirmé">Confirmé</option>
+        <option value="à confirmer">À confirmer</option>
+        <option value="terminé">Terminé</option>
+        <option value="annulé">Annulé</option>
+      </select>
+    </div>
+
+    <div id="agenda-list">
+      <div class="empty">Aucun rendez-vous pour le moment.</div>
+    </div>
+  </div>
+</section>
 
 <section class="page" id="page-settings">
  <div class="section-head"><div><div class="eyebrow">YOUR ENVIRONMENT</div><h1>Personnalisation.</h1><p class="subtitle">Façonnez un ATLAS qui reflète votre entreprise.</p></div></div>
