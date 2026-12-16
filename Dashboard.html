@@ -326,12 +326,38 @@ async function loadClients(){
  clients=data||[];renderClients();document.getElementById("stat-clients").textContent=clients.length;setStatus("Connexion active · "+clients.length+" client(s)");
 }
 function renderClients(){
- const body=document.getElementById("client-rows");if(!body)return;
- const q=(document.getElementById("client-search")?.value||"").toLowerCase();
- const list=clients.filter(c=>[c.nom_entreprise,c.nom_contact,c.email,c.telephone,c.secteur_activite].join(" ").toLowerCase().includes(q));
- body.innerHTML=list.length?list.map(c=>`<tr><td><strong>${escapeHTML(c.nom_entreprise)}</strong></td><td>${escapeHTML(c.nom_contact||"—")}</td><td>${escapeHTML(c.email||"—")}</td><td>${escapeHTML(c.telephone||"—")}</td><td>${escapeHTML(c.secteur_activite||"—")}</td><td><button class="secondary-btn" onclick="deleteClient('${escapeHTML(c.id)}')">Supprimer</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>';
- document.getElementById("client-count").textContent=list.length+" client(s) affiché(s)";
- document.getElementById("stat-clients").textContent=clients.length;
+  const body=document.getElementById("client-rows");
+  if(!body)return;
+
+  const q=(document.getElementById("client-search")?.value||"").toLowerCase();
+
+  const list=clients.filter(c=>
+    [c.nom_entreprise,c.nom_contact,c.email,c.telephone,c.secteur_activite]
+    .join(" ").toLowerCase().includes(q)
+  );
+
+  body.innerHTML=list.length?list.map(c=>`
+    <tr>
+      <td><strong>${escapeHTML(c.nom_entreprise)}</strong></td>
+      <td>${escapeHTML(c.nom_contact||"—")}</td>
+      <td>${escapeHTML(c.email||"—")}</td>
+      <td>${escapeHTML(c.telephone||"—")}</td>
+      <td>${escapeHTML(c.secteur_activite||"—")}</td>
+      <td>
+        <button class="secondary-btn"
+          onclick="editClient('${encodeURIComponent(String(c.id))}')">
+          Modifier
+        </button>
+        <button class="secondary-btn"
+          onclick="deleteClient('${encodeURIComponent(String(c.id))}')">
+          Supprimer
+        </button>
+      </td>
+    </tr>
+  `).join(""):'<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>';
+
+  document.getElementById("client-count").textContent=list.length+" client(s) affiché(s)";
+  document.getElementById("stat-clients").textContent=clients.length;
 }
 document.getElementById("client-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!db){showToast("Supabase indisponible");return}
