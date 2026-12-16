@@ -332,7 +332,44 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
  </div><div class="modal-actions"><button type="button" class="secondary-btn" onclick="closeInvoiceModal()">Annuler</button><button type="submit" class="primary-btn">Enregistrer la facture</button></div></form>
 </div></div>
 <div class="toast" id="toast"></div>
-
+ <!-- MODALE MESSAGE -->
+<div class="modal-backdrop" id="message-modal" onclick="if(event.target===this)closeMessageModal()">
+ <div class="modal">
+  <h2>Nouveau message</h2>
+  <p>Enregistrez un échange professionnel.</p>
+  <form id="message-form">
+   <div class="form-grid">
+    <div class="form-group">
+     <label>Nom du contact *</label>
+     <input class="field" name="nom_contact" required placeholder="Prénom et nom">
+    </div>
+    <div class="form-group">
+     <label>Email</label>
+     <input class="field" name="email" type="email" placeholder="contact@entreprise.fr">
+    </div>
+    <div class="form-group">
+     <label>Sujet *</label>
+     <input class="field" name="sujet" required placeholder="Objet du message">
+    </div>
+    <div class="form-group">
+     <label>Type</label>
+     <select class="field" name="type">
+      <option value="entrant">Entrant</option>
+      <option value="sortant">Sortant</option>
+     </select>
+    </div>
+    <div class="form-group full">
+     <label>Contenu</label>
+     <textarea class="field" name="contenu" placeholder="Contenu du message..."></textarea>
+    </div>
+   </div>
+   <div class="modal-actions">
+    <button type="button" class="secondary-btn" onclick="closeMessageModal()">Annuler</button>
+    <button type="submit" class="primary-btn" id="save-message">Enregistrer le message</button>
+   </div>
+  </form>
+ </div>
+</div>
 <script>
 /* CONFIGURATION SUPABASE */
 const SUPABASE_URL="https://lfwhtzkvpmbvrwztscvi.supabase.co";
@@ -596,6 +633,21 @@ async function initAtlas(){
 await Promise.all([loadClients(),loadProspects(),loadDevis(),loadMessages()]);
 }
 initAtlas();
+document.getElementById("message-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!db){showToast("Supabase indisponible");return}
+ const btn=document.getElementById("save-message");
+ btn.disabled=true;
+ const record=Object.fromEntries(new FormData(e.target).entries());
+ record.statut="nouveau";
+ const {error}=await db.from("message").insert([record]);
+ btn.disabled=false;
+ if(error){showToast("Erreur : "+error.message);return}
+ e.target.reset();
+ closeMessageModal();
+ showToast("Message enregistré");
+ await loadMessages();
+});
 </script>
 </body>
 </html>
