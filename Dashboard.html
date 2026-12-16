@@ -176,14 +176,131 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 </section>
 
 <section class="page" id="page-lia">
- <div class="section-head"><div><div class="eyebrow">ATLAS ARTIFICIAL INTELLIGENCE</div><h1>LIA Intelligence.</h1><p class="subtitle">Votre assistante intelligente pour piloter votre entreprise.</p></div></div>
- <div class="ai-workspace">
-  <div class="panel chat-panel"><div class="ai-head"><div class="ai-symbol">✳</div><div><h3>LIA</h3><small>ASSISTANTE ATLAS</small></div></div>
-   <div class="chat-feed" id="chat-feed"><div class="chat-bubble ai">Bonjour. Je suis LIA, votre assistante ATLAS. Je peux vous aider à organiser votre activité. Mon moteur d'intelligence artificielle doit encore être connecté pour générer de vraies réponses.</div></div>
-   <div class="chat-input"><input class="field" id="chat-input" placeholder="Écrivez votre demande..." onkeydown="if(event.key==='Enter')sendChat()"><button class="primary-btn" onclick="sendChat()">Envoyer</button></div>
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">ATLAS ARTIFICIAL INTELLIGENCE</div>
+      <h1>LIA Intelligence.</h1>
+      <p class="subtitle">Votre intelligence centrale. Toujours à vos côtés.</p>
+    </div>
+    <div class="status-pill"><span class="status-dot"></span> SYSTÈME ATLAS</div>
   </div>
-  <div class="panel"><h3>Votre intelligence centrale</h3><p class="subtitle">Les outils de votre espace ATLAS.</p><div class="ai-message">✦ Gestion des clients<br>✦ Prospection commerciale<br>✦ Création de devis<br>✦ Suivi des factures<br>✦ Organisation de l'activité</div><p class="subtitle" style="margin-top:15px">Connexion au moteur IA sécurisé à finaliser.</p></div>
- </div>
+
+  <div class="lia-dashboard">
+
+    <div class="lia-main">
+
+      <div class="lia-hero">
+
+        <div class="lia-orbit orbit-one"></div>
+        <div class="lia-orbit orbit-two"></div>
+
+        <div class="lia-robot">
+          <div class="robot-aura"></div>
+          <div class="robot-head">
+            <div class="robot-ear left"></div>
+            <div class="robot-ear right"></div>
+            <div class="robot-face">
+              <div class="robot-eyes">
+                <span></span>
+                <span></span>
+              </div>
+              <div class="robot-mouth"></div>
+            </div>
+            <div class="robot-neck"></div>
+          </div>
+          <div class="robot-body"></div>
+        </div>
+
+        <div class="lia-greeting">
+          <span class="eyebrow">VOTRE ASSISTANTE ATLAS</span>
+          <h2>Bonjour, je suis LIA.</h2>
+          <p>Votre activité avance. Je suis là pour vous aider à la piloter.</p>
+        </div>
+
+        <div class="lia-live">
+          <span class="status-dot"></span>
+          Intelligence connectée à ATLAS
+        </div>
+
+      </div>
+
+      <div class="lia-chat panel">
+        <div class="lia-chat-heading">
+          <div>
+            <span class="eyebrow">ESPACE DE CONVERSATION</span>
+            <h3>Parlons de votre activité.</h3>
+          </div>
+          <span class="lia-chat-icon">✳</span>
+        </div>
+
+        <div class="chat-feed" id="chat-feed">
+          <div class="chat-bubble ai">
+            Bonjour. Je suis LIA, votre assistante ATLAS. Que puis-je faire pour vous aujourd’hui ?
+          </div>
+        </div>
+
+        <div class="lia-input-area">
+          <input
+            class="field"
+            id="chat-input"
+            placeholder="Écrivez votre demande à LIA..."
+            onkeydown="if(event.key==='Enter')sendChat()"
+          >
+          <button class="lia-mic" onclick="startLiaListening()" title="Parler à LIA">🎙</button>
+          <button class="primary-btn" onclick="sendChat()">Envoyer ↗</button>
+        </div>
+        <div id="lia-voice-status" class="lia-voice-status"></div>
+      </div>
+
+    </div>
+
+    <aside class="lia-side">
+
+      <div class="panel lia-side-card">
+        <div class="lia-card-title">
+          <span class="lia-mini-icon">✦</span>
+          <div>
+            <h3>Activité récente</h3>
+            <small>VOTRE ESPACE</small>
+          </div>
+        </div>
+        <div class="lia-side-line">
+          <span class="lia-line-dot"></span>
+          <div><strong>Clients</strong><small>Gestion de votre clientèle</small></div>
+        </div>
+        <div class="lia-side-line">
+          <span class="lia-line-dot"></span>
+          <div><strong>Prospection</strong><small>Développez votre activité</small></div>
+        </div>
+        <div class="lia-side-line">
+          <span class="lia-line-dot"></span>
+          <div><strong>Documents</strong><small>Devis et facturation</small></div>
+        </div>
+      </div>
+
+      <div class="panel lia-side-card">
+        <div class="lia-card-title">
+          <span class="lia-mini-icon">◈</span>
+          <div>
+            <h3>Capacités LIA</h3>
+            <small>INTELLIGENCE ATLAS</small>
+          </div>
+        </div>
+        <div class="lia-capability">Gestion des clients <span>↗</span></div>
+        <div class="lia-capability">Prospection commerciale <span>↗</span></div>
+        <div class="lia-capability">Devis et factures <span>↗</span></div>
+        <div class="lia-capability">Organisation <span>↗</span></div>
+      </div>
+
+      <div class="lia-side-note">
+        <span>✦</span>
+        <p>Une seule intelligence pour centraliser et simplifier votre entreprise.</p>
+      </div>
+
+    </aside>
+
+  </div>
 </section>
 
 <section class="page" id="page-clients">
