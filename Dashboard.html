@@ -611,14 +611,41 @@ function closeMessageModal(){
  document.getElementById("message-modal").classList.remove("show");
 }
 
-function sendChat(){
- const input=document.getElementById("chat-input"),feed=document.getElementById("chat-feed");
- const value=input.value.trim();if(!value)return;
- const user=document.createElement("div");user.className="chat-bubble user";user.textContent=value;feed.appendChild(user);input.value="";
- const reply=document.createElement("div");reply.className="chat-bubble ai";
- reply.textContent="J'ai bien reçu votre demande. Le moteur d'intelligence artificielle de LIA doit encore être relié au serveur sécurisé ATLAS pour pouvoir vous répondre réellement.";
- feed.appendChild(reply);feed.scrollTop=feed.scrollHeight;
+
+async function sendChat(){
+ const input=document.getElementById("chat-input");
+ const feed=document.getElementById("chat-feed");
+ const value=input.value.trim();
+ if(!value)return;
+
+ const user=document.createElement("div");
+ user.className="chat-bubble user";
+ user.textContent=value;
+ feed.appendChild(user);
+ input.value="";
+
+ const reply=document.createElement("div");
+ reply.className="chat-bubble ai";
+ reply.textContent="ATLAS réfléchit...";
+ feed.appendChild(reply);
+ feed.scrollTop=feed.scrollHeight;
+
+ try{
+  const {data,error}=await db.functions.invoke("lia",{
+   body:{message:value}
+  });
+
+  if(error)throw error;
+
+  reply.textContent=data.reply || "Je n'ai pas reçu de réponse.";
+ }catch(e){
+  console.error("Erreur ATLAS :",e);
+  reply.textContent="Erreur de connexion au moteur ATLAS : "+(e.message||"Erreur inconnue");
+ }
+
+ feed.scrollTop=feed.scrollHeight;
 }
+
 function setTheme(a,b,button){
  document.documentElement.style.setProperty("--accent",a);document.documentElement.style.setProperty("--accent2",b);
  document.querySelectorAll(".swatch").forEach(s=>s.classList.remove("selected"));button.classList.add("selected");
