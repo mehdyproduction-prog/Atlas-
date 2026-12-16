@@ -476,6 +476,87 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   .lia-input-area{flex-wrap:wrap}
   .lia-input-area .field{width:100%;flex-basis:100%}
 }
+/* ATLAS CALENDAR */
+.calendar-toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:20px 0;
+}
+.calendar-navigation{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.calendar-navigation h2{
+ font-size:19px;
+ margin:0;
+ text-transform:capitalize;
+}
+.calendar-grid{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:6px;
+}
+.calendar-weekday{
+ text-align:center;
+ padding:12px 2px;
+ color:var(--muted);
+ font-size:12px;
+ font-weight:700;
+}
+.calendar-day{
+ min-height:85px;
+ padding:8px 5px;
+ border:1px solid rgba(255,255,255,.07);
+ border-radius:10px;
+ background:rgba(255,255,255,.02);
+ cursor:pointer;
+ color:inherit;
+ text-align:left;
+}
+.calendar-day:hover{
+ border-color:#8955ff;
+ background:rgba(137,85,255,.10);
+}
+.calendar-day.empty-day{
+ visibility:hidden;
+}
+.calendar-day.today{
+ border-color:#8955ff;
+ background:rgba(137,85,255,.10);
+}
+.calendar-day.selected{
+ border:2px solid #8955ff;
+ background:rgba(137,85,255,.16);
+}
+.calendar-day-number{
+ font-size:13px;
+ font-weight:700;
+}
+.calendar-event-dot{
+ display:block;
+ margin-top:7px;
+ font-size:10px;
+ color:#b99aff;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.calendar-selection{
+ margin-top:25px;
+ border-top:1px solid rgba(255,255,255,.08);
+ padding-top:18px;
+}
+@media(max-width:500px){
+ .calendar-grid{gap:3px}
+ .calendar-day{min-height:65px;padding:5px 3px}
+ .calendar-weekday{font-size:10px;padding:8px 0}
+ .calendar-event-dot{font-size:8px}
+ .calendar-navigation h2{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1303,9 +1384,108 @@ document.getElementById("agenda-filter-date")?.addEventListener("change",renderA
 document.getElementById("agenda-filter-status")?.addEventListener("change",renderAgenda);
 
 loadAgenda();
-renderAgenda();
 
 /* FIN DU MOTEUR AGENDA */
+/* ATLAS : CALENDRIER MENSUEL */
+
+let agendaMonth=new Date().getMonth();
+let agendaYear=new Date().getFullYear();
+let agendaSelectedDate=todayAgenda();
+
+function changeAgendaMonth(direction){
+ agendaMonth+=direction;
+ if(agendaMonth>11){agendaMonth=0;agendaYear++}
+ if(agendaMonth<0){agendaMonth=11;agendaYear--}
+ renderAgenda();
+}
+
+function goAgendaToday(){
+ const d=new Date();
+ agendaMonth=d.getMonth();
+ agendaYear=d.getFullYear();
+ agendaSelectedDate=todayAgenda();
+ renderAgenda();
+}
+
+function selectAgendaDay(date){
+ agendaSelectedDate=date;
+ renderAgenda();
+}
+
+function renderAgenda(){
+ const calendar=document.getElementById("agenda-calendar");
+ const list=document.getElementById("agenda-list");
+ if(!calendar||!list)return;
+
+ const monthDate=new Date(agendaYear,agendaMonth,1);
+ document.getElementById("agenda-month-label").textContent=
+ monthDate.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+
+ const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+ calendar.innerHTML=weekdays.map(d=>`<div class="calendar-weekday">${d}</div>`).join("");
+
+ const firstDay=(monthDate.getDay()+6)%7;
+ const daysInMonth=new Date(agendaYear,agendaMonth+1,0).getDate();
+ const today=todayAgenda();
+
+ for(let i=0;i<firstDay;i++){
+  calendar.innerHTML+='<div class="calendar-day empty-day"></div>';
+ }
+
+ for(let day=1;day<=daysInMonth;day++){
+  const date=agendaYear+"-"+String(agendaMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  const events=agenda.filter(a=>a.date===date&&a.statut!=="annulé");
+  const classes=["calendar-day"];
+  if(date===today)classes.push("today");
+  if(date===agendaSelectedDate)classes.push("selected");
+
+  calendar.innerHTML+=`
+   <button type="button" class="${classes.join(" ")}" onclick="selectAgendaDay('${date}')">
+    <span class="calendar-day-number">${day}</span>
+    ${events.slice(0,2).map(a=>`<span class="calendar-event-dot">${escapeHTML(a.heure)} ${escapeHTML(a.titre)}</span>`).join("")}
+    ${events.length>2?`<span class="calendar-event-dot">+${events.length-2} autres</span>`:""}
+   </button>`;
+ }
+
+ const selected=new Date(agendaSelectedDate+"T00:00:00");
+ document.getElementById("agenda-selected-label").textContent=
+ selected.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+
+ const events=agenda.filter(a=>a.date===agendaSelectedDate)
+ .sort((a,b)=>a.heure.localeCompare(b.heure));
+
+ document.getElementById("agenda-selected-count").textContent=
+ events.length+" rendez-vous";
+
+ if(!events.length){
+  list.innerHTML='<div class="empty">Aucun rendez-vous prévu ce jour.</div>';
+ }else{
+  list.innerHTML=events.map(a=>`
+   <div class="panel" style="margin-bottom:10px;padding:15px">
+    <strong>${escapeHTML(a.heure)} — ${escapeHTML(a.titre)}</strong>
+    <p>${escapeHTML(a.client||"Aucun client associé")}</p>
+    <p>${escapeHTML(a.description||"")}</p>
+    <span class="pill">${escapeHTML(a.statut)}</span>
+    <div style="display:flex;gap:8px;margin-top:12px">
+     <button class="secondary-btn" onclick="editAgenda('${a.id}')">Modifier</button>
+     <button class="secondary-btn" onclick="deleteAgenda('${a.id}')">Supprimer</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ const t=agenda.filter(a=>a.date===today&&a.statut!=="annulé").length;
+ const upcoming=agenda.filter(a=>a.date>today&&a.statut!=="annulé"&&a.statut!=="terminé").length;
+ const done=agenda.filter(a=>a.statut==="terminé").length;
+
+ document.getElementById("agenda-today").textContent=t;
+ document.getElementById("agenda-upcoming").textContent=upcoming;
+ document.getElementById("agenda-done").textContent=done;
+ document.getElementById("agenda-total").textContent=agenda.length;
+}
+
+/* FIN CALENDRIER ATLAS */
+renderAgenda();
 /* FACTURES : stockage local sur cet appareil en attendant une table Supabase dédiée */
 function getInvoices(){try{return JSON.parse(localStorage.getItem("atlas-invoices")||"[]")}catch(e){return []}}
 function renderInvoices(){
