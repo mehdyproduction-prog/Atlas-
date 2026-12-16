@@ -987,14 +987,23 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
       <span>VUE MENSUELLE</span>
     </div>
 
-    <div class="calendar-toolbar">
-      <div class="calendar-navigation">
-        <button class="secondary-btn" type="button" onclick="changeAgendaMonth(-1)">‹</button>
-        <h2 id="agenda-month-label">Décembre 2026</h2>
-        <button class="secondary-btn" type="button" onclick="changeAgendaMonth(1)">›</button>
-      </div>
-      <button class="secondary-btn" type="button" onclick="goAgendaToday()">Aujourd'hui</button>
-    </div>
+    
+<div class="calendar-toolbar">
+  <div class="calendar-navigation">
+    <button class="secondary-btn" type="button" onclick="changeAgendaMonth(-1)">‹</button>
+    <h2 id="agenda-month-label">Décembre 2026</h2>
+    <button class="secondary-btn" type="button" onclick="changeAgendaMonth(1)">›</button>
+  </div>
+
+  <div class="calendar-view-switch">
+    <button class="calendar-view-btn active" type="button" onclick="setAgendaView('month')">Mois</button>
+    <button class="calendar-view-btn" type="button" onclick="setAgendaView('week')">Semaine</button>
+    <button class="calendar-view-btn" type="button" onclick="setAgendaView('day')">Jour</button>
+  </div>
+
+  <button class="secondary-btn" type="button" onclick="goAgendaToday()">Aujourd'hui</button>
+</div>
+
 
     <div class="calendar-grid" id="agenda-calendar">
       <div class="calendar-weekday">Lun</div>
