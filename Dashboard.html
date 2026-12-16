@@ -1516,29 +1516,83 @@ function selectAgendaDay(date){
  renderAgenda();
 }
 
+let agendaView="month";
+
+function setAgendaView(view){
+ agendaView=view;
+
+ document.querySelectorAll(".calendar-view-btn").forEach(button=>{
+  button.classList.toggle(
+   "active",
+   button.textContent.trim().toLowerCase()===(view==="month"?"mois":view==="week"?"semaine":"jour")
+  );
+ });
+
 function renderAgenda(){
  const calendar=document.getElementById("agenda-calendar");
  const list=document.getElementById("agenda-list");
  if(!calendar||!list)return;
 
- const monthDate=new Date(agendaYear,agendaMonth,1);
- document.getElementById("agenda-month-label").textContent=
- monthDate.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
-
- const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
- calendar.innerHTML=weekdays.map(d=>`<div class="calendar-weekday">${d}</div>`).join("");
-
- const firstDay=(monthDate.getDay()+6)%7;
- const daysInMonth=new Date(agendaYear,agendaMonth+1,0).getDate();
  const today=todayAgenda();
+ const selected=new Date(agendaSelectedDate+"T00:00:00");
+ const monthDate=new Date(agendaYear,agendaMonth,1);
+ const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
 
- for(let i=0;i<firstDay;i++){
-  calendar.innerHTML+='<div class="calendar-day empty-day"></div>';
+ let startDate,endDate;
+
+ if(agendaView==="month"){
+  startDate=new Date(agendaYear,agendaMonth,1);
+  endDate=new Date(agendaYear,agendaMonth+1,0);
+  document.getElementById("agenda-month-label").textContent=
+   monthDate.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ }else if(agendaView==="week"){
+  startDate=new Date(selected);
+  startDate.setDate(selected.getDate()-(selected.getDay()+6)%7);
+  endDate=new Date(startDate);
+  endDate.setDate(startDate.getDate()+6);
+  document.getElementById("agenda-month-label").textContent=
+   startDate.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" – "+
+   endDate.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+ }else{
+  startDate=new Date(selected);
+  endDate=new Date(selected);
+  document.getElementById("agenda-month-label").textContent=
+   selected.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  }
 
- for(let day=1;day<=daysInMonth;day++){
-  const date=agendaYear+"-"+String(agendaMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
-  const events=agenda.filter(a=>a.date===date&&a.statut!=="annulé");
+ calendar.innerHTML="";
+
+ if(agendaView==="month"){
+  calendar.innerHTML=weekdays.map(d=>`<div class="calendar-weekday">${d}</div>`).join("");
+  const firstDay=(monthDate.getDay()+6)%7;
+  const daysInMonth=new Date(agendaYear,agendaMonth+1,0).getDate();
+
+  for(let i=0;i<firstDay;i++){
+   calendar.innerHTML+='<div class="calendar-day empty-day"></div>';
+  }
+
+  for(let day=1;day<=daysInMonth;day++){
+   const date=agendaYear+"-"+String(agendaMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+   addAgendaDay(date,day,today);
+  }
+ }else{
+  const count=agendaView==="week"?7:1;
+  calendar.innerHTML=weekdays.slice(0,count).map((d,i)=>{
+   const date=new Date(startDate);
+   date.setDate(startDate.getDate()+i);
+   return `<div class="calendar-weekday">${d}<br>${date.getDate()}</div>`;
+  }).join("");
+
+  for(let i=0;i<count;i++){
+   const date=new Date(startDate);
+   date.setDate(startDate.getDate()+i);
+   const dateString=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+   addAgendaDay(dateString,date.getDate(),today);
+  }
+ }
+
+ function addAgendaDay(date,day,today){
+  const events=agenda.filter(a=>a.date===date&&a.statut!=="annulé").sort((a,b)=>a.heure.localeCompare(b.heure));
   const classes=["calendar-day"];
   if(date===today)classes.push("today");
   if(date===agendaSelectedDate)classes.push("selected");
@@ -1546,20 +1600,18 @@ function renderAgenda(){
   calendar.innerHTML+=`
    <button type="button" class="${classes.join(" ")}" onclick="selectAgendaDay('${date}')">
     <span class="calendar-day-number">${day}</span>
-    ${events.slice(0,2).map(a=>`<span class="calendar-event-dot">${escapeHTML(a.heure)} ${escapeHTML(a.titre)}</span>`).join("")}
-    ${events.length>2?`<span class="calendar-event-dot">+${events.length-2} autres</span>`:""}
+    ${events.map(a=>`<span class="calendar-event-dot">${escapeHTML(a.heure)} ${escapeHTML(a.titre)}</span>`).join("")}
+    ${events.length===0?'<span class="calendar-event-dot">Aucun rendez-vous</span>':""}
    </button>`;
  }
 
- const selected=new Date(agendaSelectedDate+"T00:00:00");
  document.getElementById("agenda-selected-label").textContent=
  selected.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
 
  const events=agenda.filter(a=>a.date===agendaSelectedDate)
  .sort((a,b)=>a.heure.localeCompare(b.heure));
 
- document.getElementById("agenda-selected-count").textContent=
- events.length+" rendez-vous";
+ document.getElementById("agenda-selected-count").textContent=events.length+" rendez-vous";
 
  if(!events.length){
   list.innerHTML='<div class="empty">Aucun rendez-vous prévu ce jour.</div>';
