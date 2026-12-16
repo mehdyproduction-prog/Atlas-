@@ -1490,11 +1490,13 @@ document.getElementById("agenda-filter-status")?.addEventListener("change",rende
 loadAgenda();
 
 /* FIN DU MOTEUR AGENDA */
+
 /* ATLAS : CALENDRIER MENSUEL */
 
 let agendaMonth=new Date().getMonth();
 let agendaYear=new Date().getFullYear();
 let agendaSelectedDate=todayAgenda();
+let agendaView="month";
 
 function changeAgendaMonth(direction){
  agendaMonth+=direction;
@@ -1516,17 +1518,16 @@ function selectAgendaDay(date){
  renderAgenda();
 }
 
-let agendaView="month";
-
 function setAgendaView(view){
  agendaView=view;
 
  document.querySelectorAll(".calendar-view-btn").forEach(button=>{
-  button.classList.toggle(
-   "active",
-   button.textContent.trim().toLowerCase()===(view==="month"?"mois":view==="week"?"semaine":"jour")
-  );
+  const label=view==="month"?"mois":view==="week"?"semaine":"jour";
+  button.classList.toggle("active",button.textContent.trim().toLowerCase()===label);
  });
+
+ renderAgenda();
+}
 
 function renderAgenda(){
  const calendar=document.getElementById("agenda-calendar");
@@ -1538,24 +1539,22 @@ function renderAgenda(){
  const monthDate=new Date(agendaYear,agendaMonth,1);
  const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
 
- let startDate,endDate;
+ let startDate;
 
  if(agendaView==="month"){
   startDate=new Date(agendaYear,agendaMonth,1);
-  endDate=new Date(agendaYear,agendaMonth+1,0);
   document.getElementById("agenda-month-label").textContent=
    monthDate.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
  }else if(agendaView==="week"){
   startDate=new Date(selected);
   startDate.setDate(selected.getDate()-(selected.getDay()+6)%7);
-  endDate=new Date(startDate);
+  const endDate=new Date(startDate);
   endDate.setDate(startDate.getDate()+6);
   document.getElementById("agenda-month-label").textContent=
    startDate.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" – "+
    endDate.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
  }else{
   startDate=new Date(selected);
-  endDate=new Date(selected);
   document.getElementById("agenda-month-label").textContent=
    selected.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  }
@@ -1577,6 +1576,7 @@ function renderAgenda(){
   }
  }else{
   const count=agendaView==="week"?7:1;
+
   calendar.innerHTML=weekdays.slice(0,count).map((d,i)=>{
    const date=new Date(startDate);
    date.setDate(startDate.getDate()+i);
@@ -1641,6 +1641,7 @@ function renderAgenda(){
 }
 
 /* FIN CALENDRIER ATLAS */
+
 renderAgenda();
 /* FACTURES : stockage local sur cet appareil en attendant une table Supabase dédiée */
 function getInvoices(){try{return JSON.parse(localStorage.getItem("atlas-invoices")||"[]")}catch(e){return []}}
