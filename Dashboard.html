@@ -490,10 +490,31 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
  border-bottom:1px solid rgba(255,255,255,.07);
 }
 
-.calendar-navigation{
+
+.calendar-view-switch{
  display:flex;
- align-items:center;
- gap:14px;
+ gap:5px;
+ padding:4px;
+ border:1px solid rgba(160,115,255,.18);
+ background:rgba(255,255,255,.025);
+ border-radius:12px;
+}
+
+.calendar-view-btn{
+ padding:8px 13px;
+ border:0;
+ border-radius:8px;
+ background:transparent;
+ color:#88849b;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.calendar-view-btn.active{
+ background:rgba(137,85,255,.22);
+ color:#c7aaff;
+ box-shadow:0 0 12px rgba(137,85,255,.12);
 }
 
 .calendar-navigation h2{
