@@ -725,104 +725,334 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   display: block;
 }
 
-/* ATLAS OS — LIQUID GLASS RESTORE */
+/* ==========================================
+   ATLAS OS — NEO LIQUID GLASS / JARVIS 2050
+   ========================================== */
+
+#page-dashboard .atlas-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* BASE DES CARTES */
 
 #page-dashboard .atlas-widget-grid > .panel {
   position: relative;
+  min-width: 0;
   overflow: hidden;
   isolation: isolate;
+  padding: 21px;
+  border-radius: 25px;
 
   background:
-    linear-gradient(
-      145deg,
+    linear-gradient(145deg,
       rgba(255,255,255,.105),
-      rgba(255,255,255,.025) 45%,
-      rgba(139,92,246,.055)
+      rgba(255,255,255,.025) 48%,
+      rgba(119,75,190,.075)
     );
 
-  border: 1px solid rgba(220,205,255,.19);
-  border-radius: 24px;
+  border: 1px solid rgba(210,190,255,.17);
 
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
 
   box-shadow:
     inset 0 1px 1px rgba(255,255,255,.13),
-    inset 0 -1px 1px rgba(255,255,255,.035),
-    0 12px 35px rgba(0,0,0,.20),
-    0 0 22px rgba(139,92,246,.055);
+    inset 0 -1px 0 rgba(255,255,255,.025),
+    0 14px 35px rgba(0,0,0,.24),
+    0 0 25px rgba(130,85,220,.055);
 
   transition:
-    background .3s ease,
     border-color .3s ease,
-    box-shadow .3s ease;
+    box-shadow .3s ease,
+    background .3s ease;
 }
 
-/* REFLET LIQUIDE */
+/* REFLET DU VERRE */
 
 #page-dashboard .atlas-widget-grid > .panel::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   border-radius: inherit;
 
   background:
-    linear-gradient(
-      135deg,
-      rgba(255,255,255,.12),
-      transparent 35%,
-      transparent 70%,
-      rgba(167,139,250,.07)
+    linear-gradient(125deg,
+      rgba(255,255,255,.13),
+      transparent 30%,
+      transparent 75%,
+      rgba(160,115,255,.08)
     );
-
-  opacity: .8;
 }
 
-/* LUEUR VIOLETTE */
+/* HALO VIOLET */
 
 #page-dashboard .atlas-widget-grid > .panel::after {
   content: "";
   position: absolute;
-  top: -80px;
-  right: -80px;
-  width: 180px;
-  height: 180px;
+  top: -90px;
+  right: -85px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
+  z-index: 0;
   pointer-events: none;
 
-  background: rgba(139,92,246,.10);
+  background: rgba(139,92,246,.13);
   filter: blur(65px);
+}
+
+/* CONTENU AU-DESSUS DES REFLETS */
+
+#page-dashboard .atlas-widget-grid > .panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* MINI CARTES KPI */
+
+#page-dashboard .atlas-widget-grid > .atlas-kpi {
+  min-height: 145px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 23px;
+}
+
+#page-dashboard .atlas-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#page-dashboard .atlas-kpi-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: rgba(224,211,255,.72);
+}
+
+#page-dashboard .atlas-kpi-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #d7c2ff;
+  font-size: 17px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(173,130,255,.22),
+    rgba(120,75,200,.07)
+  );
+
+  border: 1px solid rgba(190,155,255,.20);
+  box-shadow: inset 0 1px rgba(255,255,255,.12);
+}
+
+#page-dashboard .atlas-kpi-value {
+  margin-top: 12px;
+  font-size: clamp(27px, 3vw, 37px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(174,130,255,.20);
+}
+
+#page-dashboard .atlas-kpi-foot {
+  margin-top: 9px;
+  font-size: 11px;
+  color: rgba(220,215,235,.58);
+}
+
+/* CARTE LIA */
+
+#page-dashboard .atlas-kpi-lia {
+  background:
+    radial-gradient(circle at 85% 15%,
+      rgba(155,100,255,.24),
+      transparent 55%
+    ),
+    linear-gradient(145deg,
+      rgba(100,65,155,.25),
+      rgba(255,255,255,.035)
+    );
+  border-color: rgba(180,135,255,.30);
+}
+
+#page-dashboard .atlas-kpi-lia .atlas-kpi-value {
+  color: #d9c4ff;
+  letter-spacing: 2px;
+}
+
+/* WIDGETS PRINCIPAUX */
+
+#page-dashboard .atlas-widget {
+  min-height: 225px;
+  border-radius: 27px;
+}
+
+#page-dashboard .atlas-activity {
+  grid-column: span 2;
+}
+
+#page-dashboard .atlas-lia-widget {
+  grid-column: span 2;
+  background:
+    radial-gradient(circle at 85% 20%,
+      rgba(142,91,255,.20),
+      transparent 45%
+    ),
+    linear-gradient(145deg,
+      rgba(100,65,155,.16),
+      rgba(255,255,255,.025)
+    );
+}
+
+#page-dashboard .panel-heading h3 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.4px;
+}
+
+#page-dashboard .atlas-activity-content {
+  padding-top: 23px;
+}
+
+#page-dashboard .atlas-activity-symbol {
+  color: #bd9aff;
+  font-size: 27px;
+  text-shadow: 0 0 25px rgba(160,110,255,.55);
+}
+
+#page-dashboard .atlas-activity-content h3 {
+  color: white;
+  font-size: 19px;
+  margin-top: 12px;
+}
+
+#page-dashboard .atlas-activity-content p,
+#page-dashboard .atlas-lia-widget p {
+  color: rgba(226,220,240,.65);
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+/* ACTIONS RAPIDES */
+
+#page-dashboard .quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#page-dashboard .quick {
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 15px;
+  color: rgba(245,239,255,.9);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(205,185,255,.13);
+
+  transition: .25s ease;
+}
+
+#page-dashboard .quick:active {
+  background: rgba(150,105,230,.18);
+  border-color: rgba(190,155,255,.4);
 }
 
 /* SURVOL */
 
 @media (hover:hover) {
   #page-dashboard .atlas-widget-grid > .panel:hover {
-    border-color: rgba(190,160,255,.38);
+    border-color: rgba(195,165,255,.38);
     box-shadow:
       inset 0 1px 1px rgba(255,255,255,.17),
-      0 16px 40px rgba(0,0,0,.28),
-      0 0 28px rgba(139,92,246,.13);
+      0 18px 42px rgba(0,0,0,.30),
+      0 0 30px rgba(139,92,246,.12);
   }
 }
 
-/* EMPLACEMENT DU WIDGET PENDANT LE GLISSEMENT */
+/* EMPLACEMENT PENDANT LE GLISSEMENT */
 
-#page-dashboard .atlas-widget-placeholder {
+.atlas-widget-placeholder {
   min-height: 100px;
-  border: 1px dashed rgba(190,160,255,.45);
   border-radius: 24px;
-  background: rgba(139,92,246,.07);
+  border: 1px dashed rgba(190,155,255,.55);
+  background: rgba(139,92,246,.09);
 }
 
-/* WIDGET SOULEVE */
+/* CARTE SOULEVEE */
 
-#page-dashboard .atlas-widget-grid > .panel.atlas-dragging {
-  background: rgba(30,20,50,.92);
-  border: 1px solid rgba(205,180,255,.65);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
+.atlas-dragging {
+  border-radius: 25px !important;
+  background: rgba(28,20,45,.96) !important;
+  border: 1px solid rgba(205,175,255,.65) !important;
+  box-shadow:
+    0 25px 65px rgba(0,0,0,.5),
+    0 0 35px rgba(145,95,255,.32) !important;
+}
+
+/* TABLETTE */
+
+@media (max-width: 900px) {
+  #page-dashboard .atlas-widget-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px;
+  }
+
+  #page-dashboard .atlas-activity,
+  #page-dashboard .atlas-lia-widget {
+    grid-column: span 2;
+  }
+}
+
+/* TELEPHONE */
+
+@media (max-width: 520px) {
+  #page-dashboard .atlas-widget-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 11px;
+  }
+
+  #page-dashboard .atlas-widget-grid > .atlas-kpi {
+    min-height: 132px;
+    padding: 15px;
+    border-radius: 20px;
+  }
+
+  #page-dashboard .atlas-kpi-value {
+    font-size: 29px;
+  }
+
+  #page-dashboard .atlas-kpi-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  #page-dashboard .atlas-widget {
+    grid-column: span 2;
+    padding: 18px;
+  }
+
+  #page-dashboard .quick-grid {
+    gap: 8px;
+  }
 }
 
 
