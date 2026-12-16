@@ -337,7 +337,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 /* CONFIGURATION SUPABASE */
 const SUPABASE_URL="https://lfwhtzkvpmbvrwztscvi.supabase.co";
 const SUPABASE_KEY="sb_publishable_ZfTKMHSQYrBHs4dqxi41Ag_asveEouh";
-let db=null,clients=[],prospects=[],devis=[];
+let db=null,clients=[],prospects=[],devis=[],messages=[];
 if(window.supabase){try{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);console.log("ATLAS Supabase initialisé")}catch(e){console.error(e)}}
 
 const pageNames={dashboard:"Vue générale",lia:"LIA Intelligence",clients:"Clients",prospection:"Prospection",applications:"Applications",devis:"Devis & factures",messages:"Messages",agenda:"Agenda",analytics:"Analytics",automations:"Automatisations",settings:"Personnalisation"};
@@ -348,7 +348,10 @@ function navigate(page){
  document.getElementById("crumb").textContent=pageNames[page]||page;
  document.getElementById("sidebar").classList.remove("open");
  window.scrollTo({top:0,behavior:"smooth"});
- if(page==="clients")loadClients();if(page==="prospection")loadProspects();if(page==="devis"){loadDevis();renderInvoices()}
+if(page==="clients")loadClients();
+if(page==="prospection")loadProspects();
+if(page==="devis"){loadDevis();renderInvoices()}
+if(page==="messages")loadMessages();
 }
 document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
