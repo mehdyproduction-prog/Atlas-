@@ -507,6 +507,45 @@ async function loadDevis(){
  if(!devis.length){target.innerHTML='<p class="empty">Aucun devis enregistré.</p>';return}
  target.innerHTML='<div class="table-wrap"><table><thead><tr><th>Numéro</th><th>Client</th><th>Objet</th><th>Total TTC</th><th>Statut</th></tr></thead><tbody>'+devis.map(d=>`<tr><td><strong>${escapeHTML(d.numero)}</strong></td><td>${escapeHTML(d.nom_client)}</td><td>${escapeHTML(d.objet)}</td><td>${money(d.total_ttc)}</td><td><span class="pill">${escapeHTML(d.statut)}</span></td></tr>`).join("")+'</tbody></table></div>';
 }
+ async function loadMessages(){
+ const target=document.getElementById("messages-body");
+ if(!target)return;
+ if(!db){
+  target.innerHTML='<tr><td colspan="6" class="empty">Supabase indisponible.</td></tr>';
+  return;
+ }
+ const {data,error}=await db.from("messages").select("*").order("id",{ascending:false});
+ if(error){
+  target.innerHTML='<tr><td colspan="6" class="empty">Erreur : '+escapeHTML(error.message)+'</td></tr>';
+  return;
+ }
+ messages=data||[];
+ document.getElementById("messages-total").textContent=messages.length;
+ document.getElementById("messages-new").textContent=messages.filter(m=>m.statut==="nouveau").length;
+ document.getElementById("messages-count").textContent=messages.length+" message(s)";
+ renderMessages();
+}
+
+function renderMessages(){
+ const target=document.getElementById("messages-body");
+ if(!target)return;
+ const search=(document.getElementById("messages-search")?.value||"").toLowerCase();
+ const filtered=messages.filter(m=>
+  [m.nom_contact,m.email,m.sujet,m.contenu,m.type,m.statut].join(" ").toLowerCase().includes(search)
+ );
+ if(!filtered.length){
+  target.innerHTML='<tr><td colspan="6" class="empty">Aucun message trouvé.</td></tr>';
+  return;
+ }
+ target.innerHTML=filtered.map(m=>`<tr>
+  <td>${escapeHTML(m.nom_contact||"")}</td>
+  <td>${escapeHTML(m.email||"")}</td>
+  <td>${escapeHTML(m.sujet||"")}</td>
+  <td>${escapeHTML(m.type||"")}</td>
+  <td><span class="pill">${escapeHTML(m.statut||"")}</span></td>
+  <td>—</td>
+ </tr>`).join("");
+}
 
 /* FACTURES : stockage local sur cet appareil en attendant une table Supabase dédiée */
 function getInvoices(){try{return JSON.parse(localStorage.getItem("atlas-invoices")||"[]")}catch(e){return []}}
