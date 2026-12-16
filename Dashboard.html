@@ -2270,49 +2270,149 @@ document.getElementById("message-form").addEventListener("submit",async e=>{
  showToast("Message enregistré");
  await loadMessages();
 });
+
 /* ATLAS OS — JARVIS EDIT MODE */
+
 let atlasEditMode = false;
 let atlasLongPressTimer = null;
+let atlasDraggedWidget = null;
+let atlasPointerId = null;
+let atlasDragStarted = false;
+
+const atlasLayoutKey = "atlas-dashboard-layout";
 
 function atlasEnterEditMode(){
   if(atlasEditMode) return;
 
-  atlasEditMode = true;
-
   const grid = document.getElementById("atlas-widget-grid");
+  const dashboard = document.getElementById("page-dashboard");
+
   if(!grid) return;
 
+  atlasEditMode = true;
   grid.classList.add("atlas-edit-mode");
+  dashboard?.classList.add("atlas-editing");
 
   if(navigator.vibrate) navigator.vibrate(30);
 }
 
-document.querySelectorAll(
-  "#atlas-widget-grid > .panel"
-).forEach(widget => {
+function atlasSaveLayout(){
+  const grid = document.getElementById("atlas-widget-grid");
+  if(!grid) return;
 
-  widget.addEventListener("pointerdown", () => {
-    atlasLongPressTimer = setTimeout(
-      atlasEnterEditMode, 550
+  const order = [...grid.children].map(
+    widget => widget.dataset.atlasId
+  );
+
+  localStorage.setItem(atlasLayoutKey, JSON.stringify(order));
+}
+
+function atlasRestoreLayout(){
+  const grid = document.getElementById("atlas-widget-grid");
+  if(!grid) return;
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(atlasLayoutKey) || "[]"
     );
-  });
 
-  ["pointerup","pointerleave","pointercancel"].forEach(event => {
-    widget.addEventListener(event, () => {
-      clearTimeout(atlasLongPressTimer);
+    saved.forEach(id => {
+      const widget = [...grid.children].find(
+        item => item.dataset.atlasId === id
+      );
+
+      if(widget) grid.appendChild(widget);
     });
+  } catch(error) {
+    console.warn("ATLAS layout error", error);
+  }
+}
+
+function atlasInitWidgets(){
+  const grid = document.getElementById("atlas-widget-grid");
+  if(!grid) return;
+
+  [...grid.children].forEach((widget, index) => {
+    widget.dataset.atlasId ||= "widget-" + index;
+
+    widget.addEventListener("pointerdown", event => {
+      if(event.target.closest("button, a, input, textarea, select")) return;
+
+      atlasPointerId = event.pointerId;
+      atlasDragStarted = false;
+
+      atlasLongPressTimer = setTimeout(() => {
+        atlasEnterEditMode();
+
+        atlasDraggedWidget = widget;
+        atlasDragStarted = true;
+
+        widget.classList.add("atlas-dragging");
+
+        try {
+          widget.setPointerCapture(atlasPointerId);
+        } catch(error) {}
+      }, 550);
+    });
+
+    widget.addEventListener("pointermove", event => {
+      if(!atlasEditMode || !atlasDragStarted) return;
+      if(event.pointerId !== atlasPointerId) return;
+
+      const target = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+      )?.closest("#atlas-widget-grid > .panel");
+
+      if(!target || target === atlasDraggedWidget) return;
+
+      const rect = target.getBoundingClientRect();
+
+      const after =
+        event.clientY > rect.top + rect.height / 2;
+
+      grid.insertBefore(
+        atlasDraggedWidget,
+        after ? target.nextSibling : target
+      );
+    });
+
+    function stopDrag(event){
+      clearTimeout(atlasLongPressTimer);
+
+      if(event.pointerId !== atlasPointerId) return;
+
+      if(atlasDraggedWidget){
+        atlasDraggedWidget.classList.remove("atlas-dragging");
+        atlasDraggedWidget = null;
+        atlasSaveLayout();
+      }
+
+      atlasPointerId = null;
+      atlasDragStarted = false;
+    }
+
+    widget.addEventListener("pointerup", stopDrag);
+    widget.addEventListener("pointercancel", stopDrag);
   });
 
-});
+  atlasRestoreLayout();
+}
+
 function atlasExitEditMode(){
   atlasEditMode = false;
+  atlasDraggedWidget = null;
 
-  const grid = document.getElementById("atlas-widget-grid");
-  const dashboard = document.getElementById("page-dashboard");
+  document.getElementById("atlas-widget-grid")
+    ?.classList.remove("atlas-edit-mode");
 
-  if(grid) grid.classList.remove("atlas-edit-mode");
-  if(dashboard) dashboard.classList.remove("atlas-editing");
+  document.getElementById("page-dashboard")
+    ?.classList.remove("atlas-editing");
+
+  atlasSaveLayout();
 }
+
+atlasInitWidgets();
 </script>
 </body>
 </html>
