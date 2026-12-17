@@ -2663,6 +2663,198 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   }
 }
 
+/* =====================================
+   ATLAS OS — JARVIS 2050
+   DEVIS & FACTURES
+===================================== */
+
+#page-devis .section-head{
+  align-items:center;
+  margin-bottom:26px;
+}
+
+#page-devis .section-head h1{
+  letter-spacing:-1.5px;
+  font-size:clamp(27px,4vw,38px);
+}
+
+#page-devis .section-head h1 span{
+  text-shadow:0 0 20px rgba(167,122,255,.7);
+}
+
+#page-devis .panel{
+  background:linear-gradient(145deg,rgba(23,21,39,.96),rgba(12,12,23,.98));
+  border:1px solid rgba(164,125,255,.13);
+  border-radius:17px;
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
+  transition:border-color .25s,transform .25s;
+}
+
+#page-devis .panel:hover{
+  border-color:rgba(164,125,255,.3);
+}
+
+#page-devis .grid.module-grid{
+  gap:15px;
+}
+
+#page-devis .grid.module-grid>.panel{
+  position:relative;
+  overflow:hidden;
+  min-height:145px;
+}
+
+#page-devis .grid.module-grid>.panel:after{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  right:-55px;
+  top:-55px;
+  border-radius:50%;
+  background:rgba(151,102,255,.10);
+  filter:blur(25px);
+}
+
+#page-devis .eyebrow{
+  color:#A98AFF;
+  letter-spacing:1.6px;
+  font-size:10px;
+  font-weight:700;
+}
+
+#page-devis .subtitle{
+  color:#9692AA;
+}
+
+#page-devis h2{
+  color:#F3EEFF;
+  letter-spacing:-.5px;
+}
+
+#page-devis #devis-creation{
+  border-color:rgba(159,112,255,.28);
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(119,74,201,.12),transparent 42%),
+    linear-gradient(145deg,#171526,#0D0D18);
+}
+
+#page-devis .form-group label{
+  color:#C8C1D9;
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+#page-devis .field{
+  background:#0C0B16;
+  border:1px solid rgba(171,145,220,.19);
+  color:#F5F0FF;
+  border-radius:10px;
+  min-height:43px;
+  transition:border-color .2s,box-shadow .2s;
+}
+
+#page-devis .field:focus{
+  border-color:#9B72FF;
+  box-shadow:0 0 0 3px rgba(155,114,255,.12);
+  outline:none;
+}
+
+#page-devis textarea.field{
+  min-height:110px;
+}
+
+#page-devis .primary-btn{
+  background:linear-gradient(110deg,#7043D5,#A477FF);
+  border:1px solid rgba(210,186,255,.25);
+  box-shadow:0 5px 20px rgba(117,72,213,.2);
+  transition:transform .2s,box-shadow .2s;
+}
+
+#page-devis .primary-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(117,72,213,.35);
+}
+
+#page-devis .secondary-btn{
+  background:rgba(155,114,255,.09);
+  border:1px solid rgba(155,114,255,.22);
+  color:#D9C9FF;
+  border-radius:9px;
+}
+
+#page-devis .table-wrap{
+  overflow-x:auto;
+  border:1px solid rgba(155,114,255,.12);
+  border-radius:12px;
+}
+
+#page-devis table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:570px;
+}
+
+#page-devis th{
+  color:#A99CBD;
+  background:rgba(155,114,255,.07);
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:15px;
+  text-align:left;
+}
+
+#page-devis td{
+  padding:15px;
+  border-top:1px solid rgba(255,255,255,.055);
+  color:#D8D2E5;
+  font-size:12px;
+}
+
+#page-devis tr:hover td{
+  background:rgba(155,114,255,.045);
+}
+
+#page-devis .pill{
+  border:1px solid rgba(155,114,255,.25);
+  background:rgba(155,114,255,.1);
+  color:#CBB5FF;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:10px;
+}
+
+@media(max-width:850px){
+  #page-devis .grid.module-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+@media(max-width:520px){
+  #page-devis .grid.module-grid{
+    grid-template-columns:1fr !important;
+  }
+
+  #page-devis .panel{
+    padding:17px !important;
+  }
+
+  #page-devis .section-head{
+    align-items:flex-start;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+
+  #page-devis .section-head .primary-btn{
+    width:100%;
+  }
+
+  #page-devis .form-grid{
+    grid-template-columns:1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3351,27 +3543,129 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 </section>
 
 
+
 <section class="page" id="page-devis">
- <div class="section-head"><div><div class="eyebrow">SALES & DOCUMENTS</div><h1>Devis & factures.</h1><p class="subtitle">Créez vos devis et suivez vos ventes avec ATLAS.</p></div></div>
- <div class="grid module-grid">
-  <div class="panel module-card"><div class="big-icon">▤</div><h3>Création de devis</h3><p>Créez et enregistrez vos devis professionnels.</p><span class="module-status">CRÉATION DE DEVIS</span></div>
-  <div class="panel module-card"><div class="big-icon">▧</div><h3>Facturation</h3><p>Suivez vos factures et vos paiements.</p><span class="module-status">GESTION DES FACTURES</span></div>
-  <div class="panel module-card"><div class="big-icon">✳</div><h3>Devis assistés par LIA</h3><p>Préparez vos propositions commerciales avec l'intelligence artificielle.</p><span class="module-status">INTELLIGENCE ARTIFICIELLE</span></div>
- </div>
- <div class="panel" style="margin-top:24px;padding:24px"><h2>Nouveau devis</h2><p class="subtitle">Renseignez les informations de votre client et de la prestation.</p>
-  <div class="form-grid">
-   <div class="form-group"><label>Nom du client</label><input class="field" id="devis-client" placeholder="Nom du client"></div>
-   <div class="form-group"><label>Date du devis</label><input class="field" type="date" id="devis-date"></div>
-   <div class="form-group"><label>Date de validité</label><input class="field" type="date" id="devis-validite"></div>
-   <div class="form-group"><label>Objet du devis</label><input class="field" id="devis-objet" placeholder="Ex : Travaux de rénovation"></div>
-   <div class="form-group full"><label>Description de la prestation</label><textarea class="field" id="devis-description" placeholder="Décrivez la prestation..."></textarea></div>
-   <div class="form-group"><label>Montant HT (€)</label><input class="field" type="number" id="devis-ht" placeholder="0.00" min="0" step="0.01"></div>
-   <div class="form-group"><label>TVA (%)</label><input class="field" type="number" id="devis-tva" value="20" min="0" step="0.01"></div>
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">ATLAS FINANCIAL INTELLIGENCE</div>
+      <h1>Devis & factures<span style="color:#A77AFF">.</span></h1>
+      <p class="subtitle">Votre espace de gestion commerciale et financière.</p>
+    </div>
+    <button class="primary-btn" onclick="document.getElementById('devis-client').scrollIntoView({behavior:'smooth'})">
+      ＋ Nouveau devis
+    </button>
   </div>
-  <button class="primary-btn" onclick="saveDevis()">Enregistrer le devis</button><p id="devis-message" style="margin-top:12px"></p>
- </div>
- <div class="panel" style="margin-top:24px;padding:24px"><h2>Mes devis</h2><div id="devis-list"><p class="empty">Chargement des devis...</p></div></div>
- <div class="panel" style="margin-top:24px;padding:24px"><div class="panel-heading"><div><h2>Mes factures</h2><p class="subtitle">Suivi des factures enregistrées sur cet appareil.</p></div><button class="primary-btn" onclick="openInvoiceModal()">＋ Nouvelle facture</button></div><div id="invoice-list"><p class="empty">Chargement des factures...</p></div></div>
+
+  <div class="grid module-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:24px">
+
+    <div class="panel" style="padding:22px">
+      <div class="eyebrow">DOCUMENTS ÉMIS</div>
+      <div style="font-size:30px;font-weight:700;margin:14px 0;color:#fff" id="devis-kpi-total">—</div>
+      <div class="subtitle">Devis enregistrés</div>
+    </div>
+
+    <div class="panel" style="padding:22px">
+      <div class="eyebrow">FACTURATION</div>
+      <div style="font-size:30px;font-weight:700;margin:14px 0;color:#fff" id="invoice-kpi-total">—</div>
+      <div class="subtitle">Factures enregistrées</div>
+    </div>
+
+    <div class="panel" style="padding:22px">
+      <div class="eyebrow">VALEUR DES DEVIS</div>
+      <div style="font-size:26px;font-weight:700;margin:14px 0;color:#B895FF" id="devis-kpi-amount">—</div>
+      <div class="subtitle">Montant TTC cumulé</div>
+    </div>
+
+    <div class="panel" style="padding:22px">
+      <div class="eyebrow">FACTURES ÉMISES</div>
+      <div style="font-size:26px;font-weight:700;margin:14px 0;color:#65E6B5" id="invoice-kpi-amount">—</div>
+      <div class="subtitle">Montant TTC cumulé</div>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:24px;padding:24px">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">DOCUMENT MANAGEMENT</div>
+        <h2>Centre documentaire</h2>
+        <p class="subtitle">Retrouvez et gérez vos documents commerciaux.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0">
+      <button class="secondary-btn" onclick="document.getElementById('devis-creation').scrollIntoView({behavior:'smooth'})">＋ Créer un devis</button>
+      <button class="secondary-btn" onclick="openInvoiceModal()">＋ Créer une facture</button>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:14px">DEVIS ENREGISTRÉS</div>
+    <div id="devis-list">
+      <p class="empty">Chargement des devis...</p>
+    </div>
+
+    <div style="height:28px"></div>
+    <div class="eyebrow" style="margin-bottom:14px">FACTURES ENREGISTRÉES</div>
+    <div id="invoice-list">
+      <p class="empty">Chargement des factures...</p>
+    </div>
+  </div>
+
+  <div class="panel" id="devis-creation" style="margin-top:24px;padding:24px">
+    <div class="eyebrow">QUOTE GENERATOR</div>
+    <h2>Nouveau devis</h2>
+    <p class="subtitle">Préparez une proposition commerciale professionnelle.</p>
+
+    <div class="form-grid" style="margin-top:22px">
+      <div class="form-group">
+        <label>Nom du client</label>
+        <input class="field" id="devis-client" placeholder="Nom du client">
+      </div>
+
+      <div class="form-group">
+        <label>Date du devis</label>
+        <input class="field" type="date" id="devis-date">
+      </div>
+
+      <div class="form-group">
+        <label>Date de validité</label>
+        <input class="field" type="date" id="devis-validite">
+      </div>
+
+      <div class="form-group">
+        <label>Objet du devis</label>
+        <input class="field" id="devis-objet" placeholder="Ex : Prestation de services">
+      </div>
+
+      <div class="form-group full">
+        <label>Description de la prestation</label>
+        <textarea class="field" id="devis-description" placeholder="Décrivez précisément la prestation..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Montant HT (€)</label>
+        <input class="field" type="number" id="devis-ht" placeholder="0.00" min="0" step="0.01">
+      </div>
+
+      <div class="form-group">
+        <label>TVA (%)</label>
+        <input class="field" type="number" id="devis-tva" value="20" min="0" step="0.01">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:22px">
+      <button class="primary-btn" onclick="saveDevis()">Enregistrer le devis</button>
+    </div>
+    <p id="devis-message" style="margin-top:12px"></p>
+  </div>
+
+  <div class="panel" style="margin-top:24px;padding:24px;border:1px solid rgba(155,114,255,.25)">
+    <div class="eyebrow">ATLAS INTELLIGENCE</div>
+    <h2>Votre assistant commercial.</h2>
+    <p class="subtitle">Laissez LIA vous aider à préparer vos devis, structurer vos prestations et rédiger vos propositions commerciales.</p>
+    <button class="primary-btn" style="margin-top:16px" onclick="navigate('lia')">✳ Ouvrir LIA Intelligence</button>
+  </div>
+
 </section>
 
 <section class="page" id="page-applications">
