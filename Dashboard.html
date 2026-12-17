@@ -1872,6 +1872,426 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   }
 }
 
+/* =========================================
+   ATLAS OS — PREMIUM CRM
+========================================= */
+
+.atlas-crm-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:22px;
+  align-items:start;
+}
+
+.atlas-crm-main { min-width:0; }
+
+.atlas-crm-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:30px;
+}
+
+.atlas-crm-header h1 {
+  font-size:clamp(28px,4vw,38px);
+  letter-spacing:-1.5px;
+  margin:9px 0;
+}
+
+.atlas-crm-header h1 span { color:#a77aff; }
+
+.atlas-crm-header p {
+  color:#9290a5;
+  margin:0;
+  font-size:13px;
+}
+
+.atlas-crm-create {
+  white-space:nowrap;
+  box-shadow:0 0 25px rgba(145,91,255,.2);
+}
+
+.atlas-crm-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.atlas-crm-toolbar h3 {
+  font-size:17px;
+  margin:0 0 5px;
+}
+
+.atlas-crm-toolbar > div:first-child > span {
+  color:#89869d;
+  font-size:12px;
+}
+
+.atlas-crm-search {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:min(340px,100%);
+  padding:0 14px;
+  height:43px;
+  border:1px solid rgba(164,132,255,.17);
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+}
+
+.atlas-crm-search > span {
+  color:#b18aff;
+  font-size:23px;
+}
+
+.atlas-crm-search input {
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#fff;
+  font:inherit;
+  font-size:12px;
+}
+
+.atlas-crm-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.atlas-crm-loading {
+  grid-column:1/-1;
+  padding:35px;
+  text-align:center;
+  color:#9290a5;
+  background:#10101c;
+  border:1px solid rgba(164,132,255,.13);
+  border-radius:17px;
+}
+
+.atlas-crm-card {
+  min-width:0;
+  position:relative;
+  padding:19px;
+  border:1px solid rgba(164,132,255,.17);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(35,27,57,.8),rgba(15,15,28,.96));
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  transition:.22s ease;
+}
+
+.atlas-crm-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(173,132,255,.5);
+  box-shadow:0 12px 30px rgba(93,49,164,.16);
+}
+
+.atlas-crm-card-top {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  margin-bottom:17px;
+}
+
+.atlas-crm-avatar {
+  width:47px;
+  height:47px;
+  flex:0 0 47px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  color:#e7d8ff;
+  font-size:17px;
+  font-weight:800;
+  background:linear-gradient(145deg,#7044b6,#34204f);
+  border:1px solid rgba(206,176,255,.3);
+  box-shadow:0 0 20px rgba(151,93,255,.16);
+}
+
+.atlas-crm-identity { min-width:0; }
+
+.atlas-crm-identity strong {
+  display:block;
+  color:#f5f0ff;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.atlas-crm-identity span {
+  display:block;
+  margin-top:4px;
+  color:#9993ad;
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.atlas-crm-card-label {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 9px;
+  border-radius:7px;
+  background:rgba(151,106,255,.12);
+  border:1px solid rgba(151,106,255,.2);
+  color:#c7a8ff;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:14px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+
+.atlas-crm-card-details {
+  display:grid;
+  gap:9px;
+  padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+
+.atlas-crm-detail {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#a9a4b8;
+  font-size:11px;
+  min-width:0;
+}
+
+.atlas-crm-detail span:last-child {
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+
+.atlas-crm-card-actions {
+  display:flex;
+  gap:8px;
+  margin-top:16px;
+}
+
+.atlas-crm-card-actions button {
+  flex:1;
+  min-width:0;
+  padding:8px 5px;
+  border:1px solid rgba(164,132,255,.2);
+  border-radius:8px;
+  color:#c9b2f3;
+  background:rgba(151,106,255,.08);
+  font-size:10px;
+  cursor:pointer;
+}
+
+.atlas-crm-card-actions button:hover {
+  background:rgba(151,106,255,.2);
+}
+
+.atlas-crm-sidebar {
+  display:grid;
+  gap:15px;
+  min-width:0;
+}
+
+.atlas-crm-side-card,
+.atlas-crm-lia-card {
+  position:relative;
+  overflow:hidden;
+  padding:19px;
+  border-radius:17px;
+  border:1px solid rgba(164,132,255,.18);
+  background:linear-gradient(145deg,#191426,#10101b);
+}
+
+.atlas-crm-side-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.atlas-crm-kicker {
+  color:#a98adf;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.atlas-crm-side-heading h3,
+.atlas-crm-source h3 {
+  font-size:15px;
+  margin:7px 0 0;
+}
+
+.atlas-crm-orbit {
+  color:#bd98ff;
+  font-size:25px;
+}
+
+.atlas-crm-total {
+  display:grid;
+  gap:4px;
+  margin:24px 0 16px;
+}
+
+.atlas-crm-total strong {
+  font-size:43px;
+  letter-spacing:-2px;
+  color:#fff;
+}
+
+.atlas-crm-total span {
+  font-size:11px;
+  color:#9690a5;
+}
+
+.atlas-crm-progress {
+  height:5px;
+  border-radius:9px;
+  background:#302641;
+  overflow:hidden;
+  margin-bottom:17px;
+}
+
+.atlas-crm-progress span {
+  display:block;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,#7242c7,#bd96ff);
+}
+
+.atlas-crm-side-stat {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:11px 0;
+  border-top:1px solid rgba(255,255,255,.07);
+  font-size:11px;
+  color:#a7a1b6;
+}
+
+.atlas-crm-side-stat strong { color:#eee5ff; }
+
+.atlas-crm-sector-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:15px;
+}
+
+.atlas-crm-sector-tag {
+  padding:7px 9px;
+  border-radius:8px;
+  color:#c8afff;
+  background:rgba(151,106,255,.11);
+  border:1px solid rgba(151,106,255,.17);
+  font-size:10px;
+}
+
+.atlas-crm-sector-empty {
+  color:#898397;
+  font-size:11px;
+}
+
+.atlas-crm-lia-card {
+  background:radial-gradient(ellipse at 85% 0%,rgba(126,77,207,.24),transparent 65%),#15111f;
+}
+
+.atlas-crm-lia-top {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  position:relative;
+}
+
+.atlas-crm-lia-avatar {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:#e8d9ff;
+  background:linear-gradient(145deg,#8151ce,#402365);
+  font-size:20px;
+}
+
+.atlas-crm-lia-top strong,
+.atlas-crm-lia-top span {
+  display:block;
+}
+
+.atlas-crm-lia-top strong {
+  font-size:12px;
+}
+
+.atlas-crm-lia-top div:nth-child(2) span {
+  color:#9d94af;
+  font-size:10px;
+  margin-top:3px;
+}
+
+.atlas-crm-lia-top i {
+  width:7px;
+  height:7px;
+  margin-left:auto;
+  border-radius:50%;
+  background:#57e6b1;
+  box-shadow:0 0 10px #57e6b1;
+}
+
+.atlas-crm-lia-card h3 {
+  margin:21px 0 8px;
+  font-size:15px;
+}
+
+.atlas-crm-lia-card p {
+  color:#a49caf;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.atlas-crm-lia-card button {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:11px 12px;
+  margin-top:13px;
+  border:1px solid rgba(177,137,255,.25);
+  border-radius:9px;
+  background:rgba(151,106,255,.12);
+  color:#d8c3ff;
+  cursor:pointer;
+  font-size:11px;
+}
+
+@media(max-width:1050px) {
+  .atlas-crm-layout {
+    grid-template-columns:1fr;
+  }
+  .atlas-crm-sidebar {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .atlas-crm-lia-card {
+    grid-column:1/-1;
+  }
+}
+
+@media(max-width:650px) {
+  .atlas-crm-header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .atlas-crm-toolbar {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .atlas-crm-search { width:100%; }
+  .atlas-crm-grid { grid-template-columns:1fr; }
+  .atlas-crm-sidebar { grid-template-columns:1fr; }
+  .atlas-crm-lia-card { grid-column:auto; }
+}
+
 </style>
 </head>
 <body>
@@ -2303,126 +2723,96 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   </div>
 </section>
 
-
 <section class="page" id="page-clients">
 
-  <!-- ATLAS OS — CLIENT MANAGEMENT -->
-  <div class="atlas-clients-page">
+  <div class="atlas-crm-layout">
 
-    <div class="atlas-clients-header">
-      <div>
-        <div class="eyebrow">ATLAS OS / CUSTOMER INTELLIGENCE</div>
-        <h1>Votre clientèle<span>.</span></h1>
-        <p>Centralisez vos relations. Développez votre activité.</p>
-      </div>
-      <button class="primary-btn atlas-client-create"
-        onclick="openClientModal()">
-        <span>＋</span> Nouveau client
-      </button>
-    </div>
+    <main class="atlas-crm-main">
 
-    <!-- CLIENT OVERVIEW -->
-    <div class="atlas-client-overview">
-
-      <div class="atlas-client-stat atlas-client-stat-main">
-        <div class="atlas-client-stat-top">
-          <span class="atlas-client-icon purple">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M20 20v-1.5a4 4 0 0 0-3-3.87M16 3.2a4 4 0 0 1 0 7.6"/>
-            </svg>
-          </span>
-          <span class="atlas-client-stat-tag">BASE CLIENTS</span>
-        </div>
-        <div class="atlas-client-stat-number" id="client-count">0 client(s)</div>
-        <div class="atlas-client-stat-label">Clients affichés</div>
-      </div>
-
-      <div class="atlas-client-stat">
-        <div class="atlas-client-stat-top">
-          <span class="atlas-client-icon blue">
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="7"/>
-              <path d="m16 16 5 5"/>
-            </svg>
-          </span>
-        </div>
-        <div class="atlas-client-stat-title">Recherche rapide</div>
-        <div class="atlas-client-stat-label">Retrouvez une fiche en quelques secondes.</div>
-      </div>
-
-      <div class="atlas-client-stat">
-        <div class="atlas-client-stat-top">
-          <span class="atlas-client-icon green">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M4 5h16M4 12h16M4 19h16"/>
-              <circle cx="8" cy="5" r="1.5"/>
-              <circle cx="15" cy="12" r="1.5"/>
-              <circle cx="10" cy="19" r="1.5"/>
-            </svg>
-          </span>
-        </div>
-        <div class="atlas-client-stat-title">Gestion centralisée</div>
-        <div class="atlas-client-stat-label">Toutes vos informations au même endroit.</div>
-      </div>
-
-    </div>
-
-    <!-- CLIENT DATABASE -->
-    <div class="atlas-client-database">
-
-      <div class="atlas-client-database-head">
+      <div class="atlas-crm-header">
         <div>
-          <div class="eyebrow">CUSTOMER DATABASE</div>
-          <h2>Base de données clients</h2>
-          <p>Consultez et gérez vos relations professionnelles.</p>
+          <div class="eyebrow">ATLAS OS / CUSTOMER INTELLIGENCE</div>
+          <h1>Manage clients<span>.</span></h1>
+          <p class="subtitle">Votre portefeuille professionnel, centralisé.</p>
         </div>
-        <div class="atlas-client-database-indicator">
-          <span></span> BASE ATLAS
+        <button class="primary-btn atlas-crm-create" onclick="openClientModal()">
+          ＋ Ajouter un client
+        </button>
+      </div>
+
+      <div class="atlas-crm-toolbar">
+        <div>
+          <h3>Votre portefeuille</h3>
+          <span id="client-count">0 client</span>
+        </div>
+        <div class="atlas-crm-search">
+          <span>⌕</span>
+          <input id="client-search" placeholder="Rechercher un client..." oninput="renderClients()">
         </div>
       </div>
 
-      <div class="atlas-client-toolbar">
-        <div class="atlas-client-search">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="m16 16 5 5"/>
-          </svg>
-          <input class="field search" id="client-search"
-            placeholder="Rechercher un nom, une entreprise, un email..."
-            oninput="renderClients()">
+      <div class="atlas-crm-grid" id="client-rows">
+        <div class="atlas-crm-loading">Chargement de vos clients...</div>
+      </div>
+
+    </main>
+
+    <aside class="atlas-crm-sidebar">
+
+      <div class="atlas-crm-side-card">
+        <div class="atlas-crm-side-heading">
+          <div>
+            <span class="atlas-crm-kicker">ATLAS OVERVIEW</span>
+            <h3>Vue d'ensemble</h3>
+          </div>
+          <span class="atlas-crm-orbit">◈</span>
         </div>
-        <div class="atlas-client-toolbar-label">
-          <span class="atlas-client-live-dot"></span>
-          Données clients
+
+        <div class="atlas-crm-total">
+          <strong id="atlas-client-total">0</strong>
+          <span>Clients enregistrés</span>
+        </div>
+
+        <div class="atlas-crm-progress">
+          <span></span>
+        </div>
+
+        <div class="atlas-crm-side-stat">
+          <span>Clients affichés</span>
+          <strong id="atlas-client-visible">0</strong>
+        </div>
+        <div class="atlas-crm-side-stat">
+          <span>Secteurs représentés</span>
+          <strong id="atlas-client-sectors">0</strong>
         </div>
       </div>
 
-      <div class="atlas-client-table-wrap">
-        <table class="atlas-client-table">
-          <thead>
-            <tr>
-              <th>ENTREPRISE</th>
-              <th>CONTACT</th>
-              <th>EMAIL</th>
-              <th>TÉLÉPHONE</th>
-              <th>SECTEUR</th>
-              <th>ACTIONS</th>
-            </tr>
-          </thead>
-          <tbody id="client-rows">
-            <tr>
-              <td colspan="6" class="empty">Chargement des clients...</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="atlas-crm-side-card atlas-crm-source">
+        <span class="atlas-crm-kicker">VOTRE PORTEFEUILLE</span>
+        <h3>Vos secteurs d'activité</h3>
+        <div id="atlas-client-sector-list" class="atlas-crm-sector-list">
+          <span class="atlas-crm-sector-empty">Vos secteurs apparaîtront ici.</span>
+        </div>
       </div>
 
-      <div class="atlas-client-database-footer">
-        <span>ATLAS OS <span class="atlas-client-footer-separator">/</span> CUSTOMER MANAGEMENT</span>
-        <span>Votre clientèle, au même endroit.</span>
+      <div class="atlas-crm-lia-card">
+        <div class="atlas-crm-lia-top">
+          <div class="atlas-crm-lia-avatar">✳</div>
+          <div>
+            <strong>LIA Intelligence</strong>
+            <span>Votre assistante ATLAS</span>
+          </div>
+          <i></i>
+        </div>
+        <h3>Comment puis-je vous aider ?</h3>
+        <p>Retrouvez vos informations et organisez vos relations clients avec ATLAS.</p>
+        <button onclick="navigate('lia')">Parler à LIA <span>↗</span></button>
       </div>
+
+    </aside>
+  </div>
+
+</section>
 
     </div>
   </div>
