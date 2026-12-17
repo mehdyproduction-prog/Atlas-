@@ -3153,39 +3153,113 @@ async function loadClients(){
  if(error){console.error(error);setStatus("Erreur clients : "+error.message);showToast("Erreur clients : "+error.message);return}
  clients=data||[];renderClients();document.getElementById("stat-clients").textContent=clients.length;setStatus("Connexion active · "+clients.length+" client(s)");
 }
+
 function renderClients(){
-  const body=document.getElementById("client-rows");
-  if(!body)return;
+  const body = document.getElementById("client-rows");
+  if(!body) return;
 
-  const q=(document.getElementById("client-search")?.value||"").toLowerCase();
+  const q = (document.getElementById("client-search")?.value || "").toLowerCase();
 
-  const list=clients.filter(c=>
-    [c.nom_entreprise,c.nom_contact,c.email,c.telephone,c.secteur_activite]
-    .join(" ").toLowerCase().includes(q)
+  const list = clients.filter(c =>
+    [
+      c.nom_entreprise,
+      c.nom_contact,
+      c.email,
+      c.telephone,
+      c.secteur_activite
+    ].join(" ").toLowerCase().includes(q)
   );
 
-  body.innerHTML=list.length?list.map(c=>`
-    <tr>
-      <td><strong>${escapeHTML(c.nom_entreprise)}</strong></td>
-      <td>${escapeHTML(c.nom_contact||"—")}</td>
-      <td>${escapeHTML(c.email||"—")}</td>
-      <td>${escapeHTML(c.telephone||"—")}</td>
-      <td>${escapeHTML(c.secteur_activite||"—")}</td>
-      <td>
-        <button class="secondary-btn"
-          onclick="editClient('${encodeURIComponent(String(c.id))}')">
+  const initials = name => {
+    return escapeHTML(
+      String(name || "Client")
+        .trim()
+        .split(/\s+/)
+        .slice(0,2)
+        .map(word => word.charAt(0))
+        .join("")
+        .toUpperCase()
+    );
+  };
+
+  body.innerHTML = list.length ? list.map(c => `
+    <article class="atlas-crm-card">
+
+      <div class="atlas-crm-card-top">
+        <div class="atlas-crm-avatar">
+          ${initials(c.nom_entreprise)}
+        </div>
+
+        <div class="atlas-crm-identity">
+          <strong>${escapeHTML(c.nom_entreprise || "Entreprise sans nom")}</strong>
+          <span>${escapeHTML(c.nom_contact || "Contact non renseigné")}</span>
+        </div>
+      </div>
+
+      <div class="atlas-crm-card-label">
+        ◈ ${escapeHTML(c.secteur_activite || "Secteur non renseigné")}
+      </div>
+
+      <div class="atlas-crm-card-details">
+        <div class="atlas-crm-detail">
+          <span>✉</span>
+          <span>${escapeHTML(c.email || "E-mail non renseigné")}</span>
+        </div>
+
+        <div class="atlas-crm-detail">
+          <span>☎</span>
+          <span>${escapeHTML(c.telephone || "Téléphone non renseigné")}</span>
+        </div>
+      </div>
+
+      <div class="atlas-crm-card-actions">
+        <button onclick="editClient('${escapeHTML(encodeURIComponent(String(c.id)))}')">
           Modifier
         </button>
-        <button class="secondary-btn"
-          onclick="deleteClient('${encodeURIComponent(String(c.id))}')">
+        <button onclick="deleteClient('${escapeHTML(encodeURIComponent(String(c.id)))}')">
           Supprimer
         </button>
-      </td>
-    </tr>
-  `).join(""):'<tr><td colspan="6" class="empty">Aucun client trouvé.</td></tr>';
+      </div>
 
-  document.getElementById("client-count").textContent=list.length+" client(s) affiché(s)";
-  document.getElementById("stat-clients").textContent=clients.length;
+    </article>
+  `).join("") : `
+    <div class="atlas-crm-loading">
+      Aucun client trouvé.
+    </div>
+  `;
+
+  const sectors = [...new Set(
+    clients
+      .map(c => String(c.secteur_activite || "").trim())
+      .filter(Boolean)
+  )];
+
+  const total = document.getElementById("atlas-client-total");
+  const visible = document.getElementById("atlas-client-visible");
+  const sectorCount = document.getElementById("atlas-client-sectors");
+  const sectorList = document.getElementById("atlas-client-sector-list");
+  const count = document.getElementById("client-count");
+  const dashboardStat = document.getElementById("stat-clients");
+
+  if(total) total.textContent = clients.length;
+  if(visible) visible.textContent = list.length;
+  if(sectorCount) sectorCount.textContent = sectors.length;
+
+  if(count){
+    count.textContent = list.length + (list.length > 1 ? " clients" : " client");
+  }
+
+  if(dashboardStat) dashboardStat.textContent = clients.length;
+
+  if(sectorList){
+    sectorList.innerHTML = sectors.length
+      ? sectors.map(s => `
+          <span class="atlas-crm-sector-tag">
+            ${escapeHTML(s)}
+          </span>
+        `).join("")
+      : '<span class="atlas-crm-sector-empty">Vos secteurs apparaîtront ici.</span>';
+  }
 }
 document.getElementById("client-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!db){showToast("Supabase indisponible");return}
