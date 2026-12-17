@@ -1056,6 +1056,42 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 }
 
 
+/* ATLAS — FUTURISTIC SVG ICONS */
+
+.nav-icon {
+  width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #B99AFF;
+  filter: drop-shadow(0 0 5px rgba(165,115,255,.35));
+  transition: .3s ease;
+}
+
+.nav-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.nav button:hover .nav-icon,
+.nav button.active .nav-icon {
+  color: #E0CCFF;
+  filter: drop-shadow(0 0 8px rgba(174,125,255,.8));
+  transform: scale(1.09);
+}
+
+.nav-icon.atlas-lia-icon {
+  color: #D0AEFF;
+  filter: drop-shadow(0 0 9px rgba(160,100,255,.8));
+}
+
 </style>
 </head>
 <body>
@@ -1064,29 +1100,76 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
  <div class="brand"><div class="brand-icon">A</div><div><div class="brand-name">ATLAS</div><div class="brand-sub">INTELLIGENCE SYSTEM</div></div></div>
  <div class="nav-label">WORKSPACE</div>
  <nav class="nav">
-  <button class="active" data-page="dashboard"><span class="nav-icon">◈</span>Vue générale</button>
-  <button data-page="lia"><span class="nav-icon">✳</span>LIA Intelligence <span class="nav-badge">AI</span></button>
-  <button data-page="clients"><span class="nav-icon">◉</span>Clients</button>
-  <button data-page="prospection"><span class="nav-icon">⌁</span>Prospection</button>
-  <button data-page="applications"><span class="nav-icon">▦</span>Applications</button>
-  <button data-page="devis"><span class="nav-icon">▤</span>Devis & factures</button>
-  <button data-page="messages"><span class="nav-icon">✉</span>Messages</button>
-  <button data-page="agenda"><span class="nav-icon">▦</span>Agenda</button>
-  <div class="nav-label">INTELLIGENCE</div>
-  <button data-page="analytics"><span class="nav-icon">⌁</span>Analytics</button>
-  <button data-page="automations"><span class="nav-icon">⟳</span>Automatisations</button>
- </nav>
- <div class="sidebar-bottom">
-  <div class="nav"><button data-page="settings"><span class="nav-icon">⚙</span>Personnalisation</button></div>
-  <div class="system-card"><div class="system-top"><span class="dot"></span> SYSTEM ONLINE</div><p>Votre espace ATLAS est prêt. L'intelligence centrale attend vos instructions.</p></div>
- </div>
-</aside>
+  
 <main class="main">
 <header class="topbar">
  <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" onclick="toggleMenu()">☰</button><div class="breadcrumb">ATLAS / <strong id="crumb">Vue générale</strong></div></div>
  <div class="top-actions"><button class="icon-btn" onclick="showToast('Centre de notifications bientôt disponible')">♧</button><div class="profile"><div class="avatar">A</div><div><strong id="profile-name" style="font-size:11px">Mon entreprise</strong><small>Workspace Owner</small></div></div></div>
 </header>
 
+<button class="active" data-page="dashboard">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>
+  Vue générale
+</button>
+
+<button data-page="lia">
+  <span class="nav-icon atlas-lia-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-35 12 12)"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/><path d="m17.5 3 .7 1.8L20 5.5l-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></span>
+  LIA Intelligence <span class="nav-badge">AI</span>
+</button>
+
+<button data-page="clients">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20z"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.7M17 13.5a5 5 0 0 1 4.5 5V20"/></svg></span>
+  Clients
+</button>
+
+<button data-page="prospection">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="12" r="9"/><circle cx="11" cy="12" r="5.5"/><circle cx="11" cy="12" r="2"/><path d="m16 7 5-5M17 2h4v4"/></svg></span>
+  Prospection
+</button>
+
+<button data-page="applications">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+  Applications
+</button>
+
+<button data-page="devis">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 2.5h8l5 5V21H6z"/><path d="M14 2.5V8h5M9 12h7M9 16h7M9 19h4"/></svg></span>
+  Devis & factures
+</button>
+
+<button data-page="messages">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v13H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg></span>
+  Messages
+</button>
+
+<button data-page="agenda">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 10h18M8 14h2M14 14h2M8 17h2"/></svg></span>
+  Agenda
+</button>
+
+<div class="nav-label">INTELLIGENCE</div>
+
+<button data-page="analytics">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18"/><path d="m6 15 5-5 4 3 6-7"/><path d="M16 6h5v5"/></svg></span>
+  Analytics
+</button>
+
+<button data-page="automations">
+  <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H15.5M18 8.5v7M15.5 18H8.5M6 15.5v-7"/></svg></span>
+  Automatisations
+</button>
+</nav>
+
+<div class="sidebar-bottom">
+  <div class="nav">
+    <button data-page="settings">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></span>
+      Personnalisation
+    </button>
+  </div>
+  <div class="system-card"><div class="system-top"><span class="dot"></span> SYSTEM ONLINE</div><p>Votre espace ATLAS est prêt. L'intelligence centrale attend vos instructions.</p></div>
+</div>
+</aside>
 
 <section class="page active" id="page-dashboard">
 
