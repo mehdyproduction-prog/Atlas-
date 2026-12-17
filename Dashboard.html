@@ -2982,7 +2982,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 }
 
 #page-messages .atlas-glass-label{
-  color:#9993B0;
+  color:rgba(205,190,235,.58);
   font-size:9px;
   font-weight:800;
   letter-spacing:1.6px;
@@ -2991,11 +2991,16 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 #page-messages .atlas-glass-icon{
   width:35px;
   height:35px;
-  border:1px solid rgba(255,255,255,.9);
-  background:rgba(255,255,255,.7);
-  color:#8170D9;
+  border:1px solid rgba(210,190,255,.2);
+  background:rgba(255,255,255,.055);
+  color:#C5AEFF;
   border-radius:12px;
   font-size:21px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    0 0 15px rgba(145,105,255,.08);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 
 #page-messages .atlas-message-search{
@@ -3004,10 +3009,13 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   display:flex;
   gap:9px;
   align-items:center;
-  background:rgba(255,255,255,.65);
-  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(210,190,255,.17);
   border-radius:12px;
-  color:#938BAF;
+  color:#C5AEFF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 
 #page-messages .atlas-message-search input{
@@ -3015,8 +3023,9 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   outline:0;
   background:transparent;
   width:100%;
-  color:#39354F;
+  color:#F1EDFF;
   font-size:12px;
+  caret-color:#B99AFF;
 }
 
 #page-messages .atlas-inbox-filters{
@@ -3026,17 +3035,22 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 }
 
 #page-messages .atlas-inbox-filters button{
-  border:0;
+  border:1px solid rgba(210,190,255,.14);
   border-radius:20px;
   padding:7px 11px;
   font-size:10px;
-  color:#858098;
-  background:rgba(255,255,255,.45);
+  color:rgba(220,210,245,.68);
+  background:rgba(255,255,255,.045);
+  transition:all .2s ease;
 }
 
 #page-messages .atlas-inbox-filters button.active{
-  background:#E9E4FF;
-  color:#7966CC;
+  color:#FFFFFF;
+  background:linear-gradient(135deg,rgba(125,87,220,.9),rgba(105,72,190,.78));
+  border:1px solid rgba(220,205,255,.32);
+  box-shadow:
+    0 0 16px rgba(135,95,230,.2),
+    inset 0 1px 0 rgba(255,255,255,.2);
 }
 
 #page-messages .atlas-conversation-list{
@@ -3060,8 +3074,11 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 
 #page-messages .atlas-conversation:hover,
 #page-messages .atlas-conversation.active{
-  background:rgba(255,255,255,.8);
-  box-shadow:0 4px 15px rgba(90,80,140,.07);
+  background:rgba(145,105,255,.11);
+  box-shadow:
+    inset 0 0 0 1px rgba(210,190,255,.12),
+    0 4px 18px rgba(0,0,0,.16);
+  transition:all .22s ease;
 }
 
 #page-messages .atlas-avatar{
@@ -3093,17 +3110,17 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 }
 
 #page-messages .atlas-conversation-line strong{
-  color:#39354F;
+  color:#F1EDFF;
   font-size:11px;
 }
 
 #page-messages .atlas-conversation-line time{
-  color:#A09AAF;
+  color:rgba(205,190,235,.52);
   font-size:9px;
 }
 
 #page-messages .atlas-conversation-preview{
-  color:#9994A9;
+  color:rgba(215,205,235,.58);
   font-size:10px;
   overflow:hidden;
   white-space:nowrap;
@@ -3133,7 +3150,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 #page-messages .atlas-chat-window{
   display:flex;
   flex-direction:column;
-  background:rgba(255,255,255,.48);
+  background:rgba(20,18,32,.24);
 }
 
 #page-messages .atlas-chat-header{
@@ -3141,8 +3158,11 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid rgba(145,130,190,.1);
-  background:rgba(255,255,255,.38);
+  border-bottom:1px solid rgba(210,190,255,.12);
+  background:rgba(255,255,255,.035);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
 }
 
 #page-messages .atlas-chat-person{
@@ -3153,13 +3173,13 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 
 #page-messages .atlas-chat-person strong{
   display:block;
-  color:#39354F;
+  color:#F1EDFF;
   font-size:12px;
 }
 
 #page-messages .atlas-chat-person span{
   display:block;
-  color:#A19AAF;
+  color:rgba(190,230,215,.78);
   font-size:9px;
   margin-top:4px;
 }
@@ -3172,15 +3192,19 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 #page-messages .atlas-chat-tools button{
   width:32px;
   height:32px;
-  border:1px solid rgba(255,255,255,.9);
+  border:1px solid rgba(210,190,255,.18);
   border-radius:11px;
-  color:#9184C4;
-  background:rgba(255,255,255,.6);
+  color:#C5AEFF;
+  background:rgba(255,255,255,.045);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:all .2s ease;
 }
 
 #page-messages .atlas-chat-date{
   align-self:center;
-  color:#AAA4B8;
+  color:rgba(205,190,235,.48);
   font-size:9px;
   letter-spacing:1px;
   margin:18px 0;
@@ -3197,7 +3221,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 
 #page-messages .atlas-chat-system{
   align-self:center;
-  color:#A8A2B6;
+  color:rgba(195,180,225,.48);
   font-size:9px;
   margin-bottom:8px;
 }
@@ -3346,7 +3370,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 #page-messages .atlas-contact-top{
   display:flex;
   justify-content:space-between;
-  color:#46415E;
+  color:#F1EDFF;
   font-size:12px;
 }
 
@@ -3371,13 +3395,13 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 }
 
 #page-messages .atlas-contact-profile h3{
-  color:#38334F;
+  color:#F1EDFF;
   font-size:14px;
   margin:12px 0 5px;
 }
 
 #page-messages .atlas-contact-profile span{
-  color:#A09AAF;
+  color:rgba(205,190,235,.58);
   font-size:9px;
 }
 
@@ -3406,7 +3430,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 
 #page-messages .atlas-contact-field strong{
   display:block;
-  color:#625C76;
+  color:#E7DFFF;
   font-size:10px;
   margin-top:4px;
   overflow-wrap:anywhere;
@@ -3416,13 +3440,21 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   display:block;
   width:100%;
   text-align:left;
-  border:0;
-  background:rgba(255,255,255,.55);
-  color:#77708F;
-  border-radius:10px;
+  border:1px solid rgba(210,190,255,.15);
+  background:rgba(255,255,255,.045);
+  color:#D8CCF5;
+  border-radius:12px;
   padding:12px;
   margin-top:9px;
   font-size:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  transition:all .2s ease;
+}
+#page-messages .atlas-contact-action:hover{
+  background:rgba(145,105,255,.12);
+  border-color:rgba(210,190,255,.28);
 }
 
 #page-messages .atlas-contact-footer{
