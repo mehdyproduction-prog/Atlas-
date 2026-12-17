@@ -5421,6 +5421,181 @@ function deleteInvoice(id){
  if(!confirm("Supprimer cette facture ?"))return;
  const list=getInvoices().filter(i=>i.id!==id);localStorage.setItem("atlas-invoices",JSON.stringify(list));renderInvoices();showToast("Facture supprimée");
 }
+ 
+const atlasDemoChats = {
+  "demo-1": {
+    name: "Sarah Martin",
+    initials: "S",
+    avatar: "avatar-purple",
+    email: "Non renseigné",
+    unread: true,
+    favorite: false,
+    messages: [
+      {from:"received", text:"Bonjour, je souhaiterais avoir des informations sur vos prestations.", time:"14:28"},
+      {from:"sent", text:"Bonjour Sarah ! Avec plaisir. Je peux vous présenter nos différentes prestations.", time:"14:30"},
+      {from:"received", text:"Parfait, merci ! Est-ce possible d'avoir un devis ?", time:"14:32"}
+    ]
+  },
+  "demo-2": {
+    name: "Thomas Bernard",
+    initials: "T",
+    avatar: "avatar-blue",
+    email: "Non renseigné",
+    unread: false,
+    favorite: false,
+    messages: [
+      {from:"received", text:"Merci pour votre proposition !", time:"Hier"}
+    ]
+  },
+  "demo-3": {
+    name: "Laura Petit",
+    initials: "L",
+    avatar: "avatar-green",
+    email: "Non renseigné",
+    unread: false,
+    favorite: true,
+    messages: [
+      {from:"received", text:"Je vous confirme notre rendez-vous.", time:"Mar."}
+    ]
+  }
+};
+
+let atlasCurrentChat = "demo-1";
+let atlasChatFilter = "all";
+
+function renderAtlasDemoFeed(){
+  const feed = document.getElementById("atlas-chat-feed");
+  const chat = atlasDemoChats[atlasCurrentChat];
+  if(!feed || !chat) return;
+
+  feed.innerHTML = "";
+
+  const system = document.createElement("div");
+  system.className = "atlas-chat-system";
+  system.textContent = "Début de la conversation";
+  feed.appendChild(system);
+
+  chat.messages.forEach(message => {
+    const bubble = document.createElement("div");
+    bubble.className = "atlas-bubble " + message.from;
+    bubble.textContent = message.text;
+
+    const time = document.createElement("time");
+    time.textContent = message.time;
+    bubble.appendChild(time);
+
+    feed.appendChild(bubble);
+  });
+
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function selectAtlasChat(id, element){
+  const chat = atlasDemoChats[id];
+  if(!chat) return;
+
+  atlasCurrentChat = id;
+  chat.unread = false;
+
+  document.querySelectorAll(".atlas-conversation").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if(element) element.classList.add("active");
+
+  const avatar = document.getElementById("atlas-active-avatar");
+  avatar.className = "atlas-avatar " + chat.avatar;
+  avatar.textContent = chat.initials;
+
+  document.getElementById("atlas-active-name").textContent = chat.name;
+  document.getElementById("atlas-contact-name").textContent = chat.name;
+  document.getElementById("atlas-contact-email").textContent = chat.email;
+
+  const profileAvatar = document.querySelector(".atlas-avatar-large");
+  if(profileAvatar){
+    profileAvatar.className = "atlas-avatar atlas-avatar-large " + chat.avatar;
+    profileAvatar.textContent = chat.initials;
+  }
+
+  const unread = element?.querySelector(".atlas-unread");
+  if(unread) unread.remove();
+
+  renderAtlasDemoFeed();
+  filterAtlasChats(document.getElementById("atlas-chat-search")?.value || "");
+}
+
+function filterAtlasChats(value){
+  const search = (value || "").toLowerCase().trim();
+
+  document.querySelectorAll(".atlas-conversation").forEach(item => {
+    const id = item.getAttribute("onclick")?.match(/demo-[123]/)?.[0];
+    const chat = atlasDemoChats[id];
+    if(!chat) return;
+
+    const preview = item.querySelector(".atlas-conversation-preview")?.textContent || "";
+    const matchesSearch = (chat.name + " " + preview + " " + chat.messages.map(m => m.text).join(" ")).toLowerCase().includes(search);
+    const matchesFilter =
+      atlasChatFilter === "all" ||
+      (atlasChatFilter === "unread" && chat.unread) ||
+      (atlasChatFilter === "favorites" && chat.favorite);
+
+    item.style.display = matchesSearch && matchesFilter ? "" : "none";
+  });
+}
+
+function filterAtlasChatType(type, button){
+  atlasChatFilter = type;
+
+  document.querySelectorAll(".atlas-inbox-filters button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if(button) button.classList.add("active");
+
+  filterAtlasChats(document.getElementById("atlas-chat-search")?.value || "");
+}
+
+function toggleAtlasContact(){
+  const panel = document.getElementById("atlas-contact-panel");
+  if(!panel) return;
+
+  panel.style.display = panel.style.display === "none" ? "" : "none";
+}
+
+function sendAtlasDemoMessage(){
+  const input = document.getElementById("atlas-chat-input");
+  if(!input) return;
+
+  const value = input.value.trim();
+  if(!value) return;
+
+  const chat = atlasDemoChats[atlasCurrentChat];
+  if(!chat) return;
+
+  const time = new Date().toLocaleTimeString("fr-FR", {
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+
+  chat.messages.push({
+    from:"sent",
+    text:value,
+    time:time
+  });
+
+  const conversation = [...document.querySelectorAll(".atlas-conversation")].find(item =>
+    item.getAttribute("onclick")?.includes(atlasCurrentChat)
+  );
+
+  if(conversation){
+    const preview = conversation.querySelector(".atlas-conversation-preview");
+    if(preview) preview.textContent = value;
+  }
+
+  input.value = "";
+  renderAtlasDemoFeed();
+}
+
  function openMessageModal(){
  document.getElementById("message-modal").classList.add("show");
 }
