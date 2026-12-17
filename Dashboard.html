@@ -1522,6 +1522,356 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   }
 }
 
+/* =========================================
+   ATLAS OS — PREMIUM CLIENT MANAGEMENT
+========================================= */
+
+.atlas-clients-page {
+  width: 100%;
+  color: #f5f1ff;
+}
+
+.atlas-clients-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.atlas-clients-header h1 {
+  margin: 12px 0 7px;
+  font-size: clamp(29px, 4vw, 42px);
+  letter-spacing: -1.8px;
+  font-weight: 750;
+}
+
+.atlas-clients-header h1 span {
+  color: #a77bff;
+}
+
+.atlas-clients-header p {
+  margin: 0;
+  color: #918ba5;
+  font-size: 13px;
+}
+
+.atlas-client-create {
+  white-space: nowrap;
+  border-radius: 13px;
+  box-shadow: 0 8px 28px rgba(139, 85, 255, .2);
+}
+
+.atlas-client-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.atlas-client-stat {
+  position: relative;
+  min-height: 145px;
+  padding: 19px;
+  overflow: hidden;
+  border: 1px solid rgba(180, 145, 255, .13);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(132, 83, 255, .13), transparent 55%),
+    linear-gradient(145deg, rgba(28, 24, 43, .96), rgba(13, 13, 23, .96));
+  box-shadow: inset 0 1px rgba(255,255,255,.035),
+              0 12px 35px rgba(0,0,0,.14);
+}
+
+.atlas-client-stat-main {
+  background:
+    radial-gradient(circle at 90% 0%, rgba(153, 100, 255, .28), transparent 58%),
+    linear-gradient(145deg, #211936, #100e1b);
+  border-color: rgba(174, 128, 255, .28);
+}
+
+.atlas-client-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.atlas-client-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.atlas-client-icon svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.atlas-client-icon.purple { color: #c4a4ff; }
+.atlas-client-icon.blue { color: #82baff; }
+.atlas-client-icon.green { color: #70e7bd; }
+
+.atlas-client-stat-tag {
+  color: #b89aff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.atlas-client-stat-number {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -.8px;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.atlas-client-stat-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 4px 0 8px;
+}
+
+.atlas-client-stat-label {
+  color: #9690a8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.atlas-client-database {
+  overflow: hidden;
+  border: 1px solid rgba(174, 140, 255, .14);
+  border-radius: 21px;
+  background:
+    linear-gradient(145deg, rgba(24, 21, 36, .97), rgba(12, 12, 21, .98));
+  box-shadow: 0 18px 55px rgba(0,0,0,.2),
+              inset 0 1px rgba(255,255,255,.035);
+}
+
+.atlas-client-database-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 23px 19px;
+}
+
+.atlas-client-database-head h2 {
+  margin: 7px 0 5px;
+  font-size: 19px;
+  letter-spacing: -.5px;
+}
+
+.atlas-client-database-head p {
+  margin: 0;
+  color: #918ba5;
+  font-size: 11px;
+}
+
+.atlas-client-database-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid rgba(100, 226, 180, .15);
+  border-radius: 30px;
+  color: #8de7c2;
+  background: rgba(69, 201, 151, .06);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  white-space: nowrap;
+}
+
+.atlas-client-database-indicator span,
+.atlas-client-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64e6b5;
+  box-shadow: 0 0 10px rgba(100,230,181,.7);
+}
+
+.atlas-client-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 23px 19px;
+}
+
+.atlas-client-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  max-width: 510px;
+  min-width: 0;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid rgba(175, 145, 255, .15);
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+}
+
+.atlas-client-search:focus-within {
+  border-color: rgba(174, 128, 255, .55);
+  box-shadow: 0 0 0 3px rgba(145, 91, 255, .08);
+}
+
+.atlas-client-search svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  stroke: #a98be1;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.atlas-client-search .field {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f5f1ff;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.atlas-client-search .field::placeholder {
+  color: #777187;
+}
+
+.atlas-client-toolbar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8e899f;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.atlas-client-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255,255,255,.055);
+}
+
+.atlas-client-table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+}
+
+.atlas-client-table th {
+  padding: 15px 16px;
+  color: #8f879f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .9px;
+  text-align: left;
+  background: rgba(255,255,255,.018);
+}
+
+.atlas-client-table td {
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,.045);
+  color: #d9d3e8;
+  font-size: 11px;
+}
+
+.atlas-client-table tbody tr {
+  transition: background .2s ease;
+}
+
+.atlas-client-table tbody tr:hover {
+  background: rgba(153, 112, 255, .055);
+}
+
+.atlas-client-table .empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: #8e879e;
+}
+
+.atlas-client-database-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(255,255,255,.055);
+  color: #777187;
+  font-size: 9px;
+  letter-spacing: .3px;
+}
+
+.atlas-client-footer-separator {
+  color: #a77bff;
+  padding: 0 4px;
+}
+
+@media (max-width: 700px) {
+  .atlas-clients-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .atlas-client-create {
+    width: 100%;
+  }
+
+  .atlas-client-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .atlas-client-stat {
+    min-height: 132px;
+    padding: 15px;
+  }
+
+  .atlas-client-stat-main {
+    grid-column: span 2;
+  }
+
+  .atlas-client-database-head {
+    align-items: flex-start;
+    padding: 19px 16px;
+  }
+
+  .atlas-client-database-indicator {
+    font-size: 8px;
+  }
+
+  .atlas-client-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 0 16px 16px;
+  }
+
+  .atlas-client-search {
+    max-width: none;
+    width: 100%;
+  }
+
+  .atlas-client-database-footer {
+    padding: 13px 15px;
+    flex-direction: column;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1953,10 +2303,129 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   </div>
 </section>
 
+
 <section class="page" id="page-clients">
- <div class="section-head"><div><div class="eyebrow">CUSTOMER MANAGEMENT</div><h1>Clients.</h1><p class="subtitle">Retrouvez et gérez vos clients enregistrés.</p></div><button class="primary-btn" onclick="openClientModal()">＋ Nouveau client</button></div>
- <div class="toolbar"><input class="field search" id="client-search" placeholder="Rechercher un client..." oninput="renderClients()"></div>
- <div class="panel"><div class="panel-heading"><h3>Base clients</h3><span id="client-count">0 client(s)</span></div><div class="table-wrap"><table><thead><tr><th>Entreprise</th><th>Contact</th><th>Email</th><th>Téléphone</th><th>Secteur</th><th>Actions</th></tr></thead><tbody id="client-rows"><tr><td colspan="6" class="empty">Chargement des clients...</td></tr></tbody></table></div></div>
+
+  <!-- ATLAS OS — CLIENT MANAGEMENT -->
+  <div class="atlas-clients-page">
+
+    <div class="atlas-clients-header">
+      <div>
+        <div class="eyebrow">ATLAS OS / CUSTOMER INTELLIGENCE</div>
+        <h1>Votre clientèle<span>.</span></h1>
+        <p>Centralisez vos relations. Développez votre activité.</p>
+      </div>
+      <button class="primary-btn atlas-client-create"
+        onclick="openClientModal()">
+        <span>＋</span> Nouveau client
+      </button>
+    </div>
+
+    <!-- CLIENT OVERVIEW -->
+    <div class="atlas-client-overview">
+
+      <div class="atlas-client-stat atlas-client-stat-main">
+        <div class="atlas-client-stat-top">
+          <span class="atlas-client-icon purple">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M20 20v-1.5a4 4 0 0 0-3-3.87M16 3.2a4 4 0 0 1 0 7.6"/>
+            </svg>
+          </span>
+          <span class="atlas-client-stat-tag">BASE CLIENTS</span>
+        </div>
+        <div class="atlas-client-stat-number" id="client-count">0 client(s)</div>
+        <div class="atlas-client-stat-label">Clients affichés</div>
+      </div>
+
+      <div class="atlas-client-stat">
+        <div class="atlas-client-stat-top">
+          <span class="atlas-client-icon blue">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m16 16 5 5"/>
+            </svg>
+          </span>
+        </div>
+        <div class="atlas-client-stat-title">Recherche rapide</div>
+        <div class="atlas-client-stat-label">Retrouvez une fiche en quelques secondes.</div>
+      </div>
+
+      <div class="atlas-client-stat">
+        <div class="atlas-client-stat-top">
+          <span class="atlas-client-icon green">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 5h16M4 12h16M4 19h16"/>
+              <circle cx="8" cy="5" r="1.5"/>
+              <circle cx="15" cy="12" r="1.5"/>
+              <circle cx="10" cy="19" r="1.5"/>
+            </svg>
+          </span>
+        </div>
+        <div class="atlas-client-stat-title">Gestion centralisée</div>
+        <div class="atlas-client-stat-label">Toutes vos informations au même endroit.</div>
+      </div>
+
+    </div>
+
+    <!-- CLIENT DATABASE -->
+    <div class="atlas-client-database">
+
+      <div class="atlas-client-database-head">
+        <div>
+          <div class="eyebrow">CUSTOMER DATABASE</div>
+          <h2>Base de données clients</h2>
+          <p>Consultez et gérez vos relations professionnelles.</p>
+        </div>
+        <div class="atlas-client-database-indicator">
+          <span></span> BASE ATLAS
+        </div>
+      </div>
+
+      <div class="atlas-client-toolbar">
+        <div class="atlas-client-search">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+          <input class="field search" id="client-search"
+            placeholder="Rechercher un nom, une entreprise, un email..."
+            oninput="renderClients()">
+        </div>
+        <div class="atlas-client-toolbar-label">
+          <span class="atlas-client-live-dot"></span>
+          Données clients
+        </div>
+      </div>
+
+      <div class="atlas-client-table-wrap">
+        <table class="atlas-client-table">
+          <thead>
+            <tr>
+              <th>ENTREPRISE</th>
+              <th>CONTACT</th>
+              <th>EMAIL</th>
+              <th>TÉLÉPHONE</th>
+              <th>SECTEUR</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="client-rows">
+            <tr>
+              <td colspan="6" class="empty">Chargement des clients...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="atlas-client-database-footer">
+        <span>ATLAS OS <span class="atlas-client-footer-separator">/</span> CUSTOMER MANAGEMENT</span>
+        <span>Votre clientèle, au même endroit.</span>
+      </div>
+
+    </div>
+  </div>
 </section>
 
 <section class="page" id="page-prospection">
