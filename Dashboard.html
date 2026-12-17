@@ -3959,6 +3959,16 @@ function toggleMenu(){document.getElementById("sidebar").classList.toggle("open"
 function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(window.atlasToastTimer);window.atlasToastTimer=setTimeout(()=>t.classList.remove("show"),3000)}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return Number(n||0).toLocaleString("fr-FR",{style:"currency",currency:"EUR"})}
+function updateFinancialKPIs(){
+  const invoices=getInvoices();
+  const totalDevis=devis.reduce((sum,d)=>sum+Number(d.total_ttc||0),0);
+  const totalInvoices=invoices.reduce((sum,i)=>sum+Number(i.montant||0),0);
+
+  document.getElementById("devis-kpi-total").textContent=devis.length;
+  document.getElementById("invoice-kpi-total").textContent=invoices.length;
+  document.getElementById("devis-kpi-amount").textContent=money(totalDevis);
+  document.getElementById("invoice-kpi-amount").textContent=money(totalInvoices);
+}
 function setStatus(text){document.getElementById("db-status").textContent=text}
 
 function openClientModal(){document.getElementById("client-modal").classList.add("show")}
