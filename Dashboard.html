@@ -2292,6 +2292,377 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   .atlas-crm-lia-card { grid-column:auto; }
 }
 
+/* =====================================
+   ATLAS OS — PROSPECTION JARVIS
+===================================== */
+
+#page-prospection {
+  color: #eee9fa;
+}
+
+#page-prospection .pros-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:28px;
+}
+
+#page-prospection .pros-topbar h1 {
+  font-size:clamp(28px,4vw,38px);
+  letter-spacing:-1.5px;
+  margin:8px 0;
+}
+
+#page-prospection .pros-topbar h1 span {
+  color:#a77aff;
+}
+
+#page-prospection .pros-kpis {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+
+#page-prospection .pros-kpi,
+#page-prospection .pros-panel,
+#page-prospection .pros-lia-panel {
+  background:linear-gradient(145deg,#171522,#100f19);
+  border:1px solid rgba(171,133,255,.13);
+  border-radius:17px;
+  box-shadow:0 10px 35px rgba(0,0,0,.15);
+}
+
+#page-prospection .pros-kpi {
+  min-height:135px;
+  padding:19px;
+  position:relative;
+  overflow:hidden;
+}
+
+#page-prospection .pros-kpi:after {
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-40px;
+  top:-45px;
+  background:rgba(151,102,255,.09);
+  filter:blur(20px);
+  border-radius:50%;
+}
+
+#page-prospection .pros-kpi-icon {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:#302044;
+  color:#c49cff;
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+#page-prospection .pros-kpi-icon.blue {color:#72baff;background:#172b42}
+#page-prospection .pros-kpi-icon.orange {color:#ffb66c;background:#3b291c}
+#page-prospection .pros-kpi-icon.green {color:#6be5ae;background:#18382d}
+
+#page-prospection .pros-kpi span {
+  display:block;
+  color:#aaa3b8;
+  font-size:12px;
+}
+
+#page-prospection .pros-kpi strong {
+  display:block;
+  font-size:29px;
+  margin:5px 0;
+  color:#fff;
+  letter-spacing:-1px;
+}
+
+#page-prospection .pros-kpi small {
+  color:#777184;
+  font-size:11px;
+}
+
+#page-prospection .pros-panel {
+  padding:20px;
+  min-width:0;
+}
+
+#page-prospection .pros-panel-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+#page-prospection .pros-panel-heading h3 {
+  color:#fff;
+  font-size:17px;
+  margin:6px 0 0;
+}
+
+#page-prospection .pros-live {
+  color:#77dcb0;
+  font-size:11px;
+  white-space:nowrap;
+}
+
+#page-prospection .pros-live i {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#61e5a5;
+  border-radius:50%;
+  margin-right:6px;
+  box-shadow:0 0 10px #61e5a5;
+}
+
+#page-prospection .pros-pipeline {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+
+#page-prospection .pros-stage {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:11px;
+  padding:15px;
+  background:#1b1926;
+  border:1px solid #30283e;
+  border-radius:12px;
+  color:#aaa3b8;
+  cursor:pointer;
+  transition:.2s;
+  text-align:left;
+}
+
+#page-prospection .pros-stage:hover {
+  border-color:#9b72ff;
+  background:#252036;
+  transform:translateY(-2px);
+}
+
+#page-prospection .pros-stage strong {
+  color:#fff;
+  font-size:24px;
+}
+
+#page-prospection .stage-dot {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+}
+
+#page-prospection .stage-dot.purple {background:#a77aff;box-shadow:0 0 10px #a77aff}
+#page-prospection .stage-dot.blue {background:#62aaff}
+#page-prospection .stage-dot.orange {background:#ffb56a}
+#page-prospection .stage-dot.green {background:#60e5a5}
+#page-prospection .stage-dot.red {background:#ff737f}
+
+#page-prospection .pros-workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);
+  gap:17px;
+  margin-top:20px;
+  align-items:start;
+}
+
+#page-prospection .pros-tools {
+  display:flex;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+#page-prospection .pros-tools input {
+  flex:1;
+  min-width:0;
+}
+
+#page-prospection .pros-tools select {
+  max-width:165px;
+}
+
+#page-prospection .pros-table-wrap {
+  width:100%;
+  overflow-x:auto;
+}
+
+#page-prospection .pros-table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:570px;
+}
+
+#page-prospection .pros-table th {
+  color:#817a91;
+  font-size:10px;
+  letter-spacing:.8px;
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid #302b3a;
+  white-space:nowrap;
+}
+
+#page-prospection .pros-table td {
+  padding:15px 10px;
+  border-bottom:1px solid rgba(255,255,255,.055);
+  color:#c9c3d2;
+  font-size:12px;
+}
+
+#page-prospection .pros-table tbody tr {
+  cursor:pointer;
+  transition:.2s;
+}
+
+#page-prospection .pros-table tbody tr:hover {
+  background:rgba(151,102,255,.07);
+}
+
+#page-prospection .pros-table td strong {
+  color:#fff;
+}
+
+#page-prospection .pros-table .field {
+  max-width:120px;
+  font-size:11px;
+}
+
+#page-prospection .pros-detail-panel {
+  min-height:330px;
+}
+
+#page-prospection .pros-detail-icon {
+  color:#bd9aff;
+  font-size:25px;
+}
+
+#page-prospection .pros-detail-empty {
+  min-height:225px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  gap:10px;
+}
+
+#page-prospection .pros-empty-icon {
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border:1px solid #6949a0;
+  border-radius:16px;
+  color:#bd9aff;
+  font-size:27px;
+  background:#241b35;
+}
+
+#page-prospection .pros-detail-empty strong {
+  color:#eee;
+  font-size:14px;
+}
+
+#page-prospection .pros-detail-empty p {
+  color:#858093;
+  font-size:12px;
+  line-height:1.6;
+  max-width:230px;
+}
+
+#page-prospection .pros-lia-panel {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:18px;
+  margin-top:20px;
+  background:linear-gradient(110deg,#211832,#14121e);
+}
+
+#page-prospection .pros-lia-avatar {
+  flex-shrink:0;
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(145deg,#9f70ff,#49228a);
+  color:white;
+  font-size:25px;
+  box-shadow:0 0 22px rgba(157,104,255,.3);
+}
+
+#page-prospection .pros-lia-content {
+  flex:1;
+  min-width:0;
+}
+
+#page-prospection .pros-lia-content strong {
+  display:block;
+  color:#fff;
+  font-size:13px;
+  margin:5px 0;
+}
+
+#page-prospection .pros-lia-content p {
+  color:#a49bae;
+  font-size:11px;
+  line-height:1.5;
+  margin:0;
+}
+
+/* MOBILE / IPAD */
+
+@media(max-width:900px) {
+  #page-prospection .pros-workspace {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:650px) {
+  #page-prospection .pros-topbar {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  #page-prospection .pros-kpis {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  #page-prospection .pros-kpi {
+    min-height:125px;
+    padding:14px;
+  }
+
+  #page-prospection .pros-pipeline {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  #page-prospection .pros-tools {
+    flex-direction:column;
+  }
+
+  #page-prospection .pros-tools select {
+    max-width:none;
+    width:100%;
+  }
+
+  #page-prospection .pros-lia-panel {
+    flex-wrap:wrap;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2815,10 +3186,170 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 </section>
 
 <section class="page" id="page-prospection">
- <div class="section-head"><div><div class="eyebrow">BUSINESS DEVELOPMENT</div><h1>Prospection.</h1><p class="subtitle">Identifiez vos opportunités et suivez vos futurs clients.</p></div><button class="primary-btn" onclick="openProspectModal()">＋ Nouveau prospect</button></div>
- <div class="toolbar"><input class="field search" id="pros-search" placeholder="Rechercher un prospect..." oninput="renderProspects()"><select class="field" id="pros-filter" style="width:auto" onchange="renderProspects()"><option value="">Tous les statuts</option><option>nouveau</option><option>contacté</option><option>relancé</option><option>gagné</option><option>perdu</option></select></div>
- <div class="panel"><div class="panel-heading"><h3>Pipeline commercial</h3><span id="pros-count">0 prospect(s)</span></div><div class="table-wrap"><table><thead><tr><th>Entreprise</th><th>Contact</th><th>Email</th><th>Téléphone</th><th>Secteur</th><th>Statut</th><th>Actions</th></tr></thead><tbody id="pros-body"><tr><td colspan="7" class="empty">Chargement des prospects...</td></tr></tbody></table></div></div>
+
+  <div class="pros-topbar">
+    <div>
+      <div class="eyebrow">ATLAS OS / BUSINESS DEVELOPMENT</div>
+      <h1>Prospection<span>.</span></h1>
+      <p class="subtitle">Pilotez vos opportunités commerciales intelligemment.</p>
+    </div>
+    <button class="primary-btn" onclick="openProspectModal()">
+      ＋ Nouveau prospect
+    </button>
+  </div>
+
+  <!-- INDICATEURS -->
+  <div class="pros-kpis">
+    <div class="pros-kpi">
+      <div class="pros-kpi-icon">◈</div>
+      <span>Total prospects</span>
+      <strong id="pros-kpi-total">0</strong>
+      <small>Base commerciale</small>
+    </div>
+    <div class="pros-kpi">
+      <div class="pros-kpi-icon blue">◎</div>
+      <span>À contacter</span>
+      <strong id="pros-kpi-new">0</strong>
+      <small>Nouveaux prospects</small>
+    </div>
+    <div class="pros-kpi">
+      <div class="pros-kpi-icon orange">↗</div>
+      <span>En suivi</span>
+      <strong id="pros-kpi-follow">0</strong>
+      <small>Contacts et relances</small>
+    </div>
+    <div class="pros-kpi">
+      <div class="pros-kpi-icon green">✦</div>
+      <span>Convertis</span>
+      <strong id="pros-kpi-won">0</strong>
+      <small>Clients gagnés</small>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="pros-panel">
+    <div class="pros-panel-heading">
+      <div>
+        <span class="eyebrow">SALES OVERVIEW</span>
+        <h3>Pipeline commercial</h3>
+      </div>
+      <span class="pros-live"><i></i> Données actualisées</span>
+    </div>
+
+    <div class="pros-pipeline">
+      <button onclick="filterProspectsByStatus('nouveau')" class="pros-stage">
+        <span class="stage-dot purple"></span>
+        <span>Nouveaux</span>
+        <strong id="pros-stage-new">0</strong>
+      </button>
+      <button onclick="filterProspectsByStatus('contacté')" class="pros-stage">
+        <span class="stage-dot blue"></span>
+        <span>Contactés</span>
+        <strong id="pros-stage-contact">0</strong>
+      </button>
+      <button onclick="filterProspectsByStatus('relancé')" class="pros-stage">
+        <span class="stage-dot orange"></span>
+        <span>Relancés</span>
+        <strong id="pros-stage-follow">0</strong>
+      </button>
+      <button onclick="filterProspectsByStatus('gagné')" class="pros-stage">
+        <span class="stage-dot green"></span>
+        <span>Gagnés</span>
+        <strong id="pros-stage-won">0</strong>
+      </button>
+      <button onclick="filterProspectsByStatus('perdu')" class="pros-stage">
+        <span class="stage-dot red"></span>
+        <span>Perdus</span>
+        <strong id="pros-stage-lost">0</strong>
+      </button>
+    </div>
+  </div>
+
+  <!-- ESPACE PRINCIPAL -->
+  <div class="pros-workspace">
+
+    <div class="pros-panel pros-list-panel">
+      <div class="pros-panel-heading">
+        <div>
+          <span class="eyebrow">CUSTOMER DATABASE</span>
+          <h3>Mes prospects</h3>
+        </div>
+        <span id="pros-count">0 prospect(s)</span>
+      </div>
+
+      <div class="pros-tools">
+        <input
+          class="field"
+          id="pros-search"
+          placeholder="⌕  Rechercher une entreprise, un contact..."
+          oninput="renderProspects()"
+        >
+
+        <select class="field" id="pros-filter" onchange="renderProspects()">
+          <option value="">Tous les statuts</option>
+          <option value="nouveau">Nouveau</option>
+          <option value="contacté">Contacté</option>
+          <option value="relancé">Relancé</option>
+          <option value="gagné">Gagné</option>
+          <option value="perdu">Perdu</option>
+        </select>
+      </div>
+
+      <div class="pros-table-wrap">
+        <table class="pros-table">
+          <thead>
+            <tr>
+              <th>ENTREPRISE / CONTACT</th>
+              <th>SECTEUR</th>
+              <th>STATUT</th>
+              <th>COORDONNÉES</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="pros-body">
+            <tr>
+              <td colspan="5" class="empty">Chargement des prospects...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- FICHE DETAIL -->
+    <div class="pros-panel pros-detail-panel" id="pros-detail">
+      <div class="pros-panel-heading">
+        <div>
+          <span class="eyebrow">PROSPECT INTELLIGENCE</span>
+          <h3>Fiche prospect</h3>
+        </div>
+        <span class="pros-detail-icon">◈</span>
+      </div>
+
+      <div id="pros-detail-content" class="pros-detail-empty">
+        <div class="pros-empty-icon">◎</div>
+        <strong>Aucun prospect sélectionné</strong>
+        <p>Sélectionnez une entreprise dans votre liste pour consulter ses informations.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LIA ASSISTANT -->
+  <div class="pros-lia-panel">
+    <div class="pros-lia-avatar">✳</div>
+    <div class="pros-lia-content">
+      <span class="eyebrow">ATLAS INTELLIGENCE</span>
+      <strong>LIA — Votre assistante commerciale</strong>
+      <p>Analysez vos prospects, identifiez les opportunités et préparez vos prochaines prises de contact.</p>
+    </div>
+    <button class="secondary-btn" onclick="navigate('lia')">
+      Ouvrir LIA →
+    </button>
+  </div>
+
 </section>
+
 
 <section class="page" id="page-devis">
  <div class="section-head"><div><div class="eyebrow">SALES & DOCUMENTS</div><h1>Devis & factures.</h1><p class="subtitle">Créez vos devis et suivez vos ventes avec ATLAS.</p></div></div>
