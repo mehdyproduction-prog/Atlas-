@@ -2855,6 +2855,558 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
   }
 }
 
+/* =====================================
+   ATLAS MESSAGES — LIQUID GLASS 2050
+===================================== */
+
+#page-messages{
+  color:#26243A;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(190,174,255,.25),transparent 40%),
+    radial-gradient(ellipse at 90% 85%,rgba(183,218,255,.3),transparent 42%),
+    linear-gradient(145deg,#F7F7FC,#EEF0F8);
+  border-radius:22px;
+  padding:22px;
+}
+
+#page-messages .section-head{
+  align-items:center;
+  margin-bottom:22px;
+}
+
+#page-messages h1{
+  color:#242236;
+  font-size:clamp(28px,4vw,38px);
+  letter-spacing:-1.5px;
+}
+
+#page-messages .subtitle{
+  color:#89869D;
+}
+
+#page-messages .atlas-message-actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+#page-messages .atlas-live-indicator{
+  font-size:10px;
+  letter-spacing:1px;
+  color:#77738D;
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:30px;
+  padding:10px 13px;
+  backdrop-filter:blur(16px);
+}
+
+#page-messages .atlas-live-indicator i{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#8C79E8;
+  margin-right:6px;
+  box-shadow:0 0 9px #A18BFF;
+}
+
+#page-messages .primary-btn{
+  background:linear-gradient(120deg,#8170D9,#A89AF0);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:13px;
+  box-shadow:0 7px 20px rgba(130,112,217,.2);
+}
+
+/* PRINCIPAL */
+#page-messages .atlas-messenger{
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr) 245px;
+  min-height:650px;
+  height:calc(100vh - 220px);
+  max-height:850px;
+  gap:12px;
+}
+
+/* VERRE */
+#page-messages .atlas-inbox,
+#page-messages .atlas-chat-window,
+#page-messages .atlas-contact-panel{
+  min-width:0;
+  background:rgba(255,255,255,.57);
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:21px;
+  box-shadow:
+    0 12px 35px rgba(72,66,110,.07),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  overflow:hidden;
+}
+
+/* COLONNE GAUCHE */
+#page-messages .atlas-inbox{
+  display:flex;
+  flex-direction:column;
+}
+
+#page-messages .atlas-inbox-top{
+  padding:23px 18px 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+#page-messages .atlas-inbox-top h2{
+  color:#29263E;
+  font-size:20px;
+  margin:7px 0 0;
+}
+
+#page-messages .atlas-glass-label{
+  color:#9993B0;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.6px;
+}
+
+#page-messages .atlas-glass-icon{
+  width:35px;
+  height:35px;
+  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.7);
+  color:#8170D9;
+  border-radius:12px;
+  font-size:21px;
+}
+
+#page-messages .atlas-message-search{
+  margin:0 14px 14px;
+  padding:10px 12px;
+  display:flex;
+  gap:9px;
+  align-items:center;
+  background:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:12px;
+  color:#938BAF;
+}
+
+#page-messages .atlas-message-search input{
+  border:0;
+  outline:0;
+  background:transparent;
+  width:100%;
+  color:#39354F;
+  font-size:12px;
+}
+
+#page-messages .atlas-inbox-filters{
+  display:flex;
+  gap:6px;
+  padding:0 13px 13px;
+}
+
+#page-messages .atlas-inbox-filters button{
+  border:0;
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:10px;
+  color:#858098;
+  background:rgba(255,255,255,.45);
+}
+
+#page-messages .atlas-inbox-filters button.active{
+  background:#E9E4FF;
+  color:#7966CC;
+}
+
+#page-messages .atlas-conversation-list{
+  overflow-y:auto;
+  padding:0 8px 12px;
+}
+
+#page-messages .atlas-conversation{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:13px 9px;
+  border:0;
+  border-radius:14px;
+  background:transparent;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#page-messages .atlas-conversation:hover,
+#page-messages .atlas-conversation.active{
+  background:rgba(255,255,255,.8);
+  box-shadow:0 4px 15px rgba(90,80,140,.07);
+}
+
+#page-messages .atlas-avatar{
+  width:39px;
+  height:39px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-weight:700;
+  font-size:14px;
+  color:white;
+  box-shadow:inset 0 1px 4px rgba(255,255,255,.4);
+}
+
+#page-messages .avatar-purple{background:linear-gradient(135deg,#9C83EA,#C5B5F8)}
+#page-messages .avatar-blue{background:linear-gradient(135deg,#74A8E8,#A6C8F6)}
+#page-messages .avatar-green{background:linear-gradient(135deg,#6BBCA6,#A1DCC9)}
+
+#page-messages .atlas-conversation-info{
+  min-width:0;
+  flex:1;
+}
+
+#page-messages .atlas-conversation-line{
+  display:flex;
+  justify-content:space-between;
+  gap:5px;
+}
+
+#page-messages .atlas-conversation-line strong{
+  color:#39354F;
+  font-size:11px;
+}
+
+#page-messages .atlas-conversation-line time{
+  color:#A09AAF;
+  font-size:9px;
+}
+
+#page-messages .atlas-conversation-preview{
+  color:#9994A9;
+  font-size:10px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  margin-top:5px;
+}
+
+#page-messages .atlas-chat-tag{
+  display:inline-block;
+  margin-top:5px;
+  color:#8A75D8;
+  font-size:8px;
+}
+
+#page-messages .atlas-unread{
+  background:#9079E5;
+  color:white;
+  border-radius:20px;
+  min-width:17px;
+  height:17px;
+  display:grid;
+  place-items:center;
+  font-size:9px;
+}
+
+/* FENÊTRE DE DISCUSSION */
+#page-messages .atlas-chat-window{
+  display:flex;
+  flex-direction:column;
+  background:rgba(255,255,255,.48);
+}
+
+#page-messages .atlas-chat-header{
+  padding:16px 21px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(145,130,190,.1);
+  background:rgba(255,255,255,.38);
+}
+
+#page-messages .atlas-chat-person{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+#page-messages .atlas-chat-person strong{
+  display:block;
+  color:#39354F;
+  font-size:12px;
+}
+
+#page-messages .atlas-chat-person span{
+  display:block;
+  color:#A19AAF;
+  font-size:9px;
+  margin-top:4px;
+}
+
+#page-messages .atlas-chat-tools{
+  display:flex;
+  gap:7px;
+}
+
+#page-messages .atlas-chat-tools button{
+  width:32px;
+  height:32px;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:11px;
+  color:#9184C4;
+  background:rgba(255,255,255,.6);
+}
+
+#page-messages .atlas-chat-date{
+  align-self:center;
+  color:#AAA4B8;
+  font-size:9px;
+  letter-spacing:1px;
+  margin:18px 0;
+}
+
+#page-messages .atlas-chat-feed{
+  flex:1;
+  overflow-y:auto;
+  padding:10px 22px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+#page-messages .atlas-chat-system{
+  align-self:center;
+  color:#A8A2B6;
+  font-size:9px;
+  margin-bottom:8px;
+}
+
+#page-messages .atlas-bubble{
+  max-width:76%;
+  padding:13px 15px 9px;
+  border-radius:17px;
+  font-size:12px;
+  line-height:1.6;
+  box-shadow:0 5px 16px rgba(65,55,105,.045);
+}
+
+#page-messages .atlas-bubble time{
+  display:block;
+  text-align:right;
+  font-size:8px;
+  margin-top:7px;
+  opacity:.65;
+}
+
+#page-messages .atlas-bubble.received{
+  align-self:flex-start;
+  background:rgba(255,255,255,.88);
+  color:#5A566D;
+  border:1px solid rgba(255,255,255,.95);
+  border-bottom-left-radius:5px;
+}
+
+#page-messages .atlas-bubble.sent{
+  align-self:flex-end;
+  background:linear-gradient(135deg,#E9E3FF,#F2EDFF);
+  color:#62548E;
+  border:1px solid rgba(255,255,255,.9);
+  border-bottom-right-radius:5px;
+}
+
+/* BARRE DE SAISIE */
+#page-messages .atlas-chat-composer{
+  margin:0 15px 9px;
+  padding:9px 11px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius:17px;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 7px 22px rgba(75,65,120,.08);
+}
+
+#page-messages .atlas-chat-composer textarea{
+  flex:1;
+  min-width:0;
+  resize:none;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#48435F;
+  font:inherit;
+  font-size:12px;
+  padding:7px 0;
+}
+
+#page-messages .atlas-chat-composer button{
+  border:0;
+  background:transparent;
+  color:#9587C6;
+  font-size:19px;
+  cursor:pointer;
+}
+
+#page-messages .atlas-chat-composer .atlas-send-button{
+  width:33px;
+  height:33px;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(135deg,#8C78DC,#B1A0F4);
+  box-shadow:0 4px 12px rgba(130,110,210,.25);
+}
+
+#page-messages .atlas-chat-disclaimer{
+  text-align:center;
+  color:#B0AABD;
+  font-size:8px;
+  letter-spacing:1px;
+  padding:0 0 12px;
+}
+
+/* FICHE CONTACT */
+#page-messages .atlas-contact-panel{
+  padding:19px 15px;
+}
+
+#page-messages .atlas-contact-top{
+  display:flex;
+  justify-content:space-between;
+  color:#46415E;
+  font-size:12px;
+}
+
+#page-messages .atlas-contact-top button{
+  border:0;
+  background:transparent;
+  color:#948AAE;
+  font-size:20px;
+}
+
+#page-messages .atlas-contact-profile{
+  text-align:center;
+  padding:30px 0 24px;
+  border-bottom:1px solid rgba(145,130,190,.12);
+}
+
+#page-messages .atlas-avatar-large{
+  width:70px;
+  height:70px;
+  margin:auto;
+  font-size:24px;
+}
+
+#page-messages .atlas-contact-profile h3{
+  color:#38334F;
+  font-size:14px;
+  margin:12px 0 5px;
+}
+
+#page-messages .atlas-contact-profile span{
+  color:#A09AAF;
+  font-size:9px;
+}
+
+#page-messages .atlas-contact-section{
+  padding:20px 0;
+  border-bottom:1px solid rgba(145,130,190,.12);
+}
+
+#page-messages .atlas-contact-field{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:12px 0;
+}
+
+#page-messages .atlas-contact-field>span{
+  color:#9887D4;
+  font-size:17px;
+}
+
+#page-messages .atlas-contact-field small{
+  display:block;
+  color:#AAA4B6;
+  font-size:9px;
+}
+
+#page-messages .atlas-contact-field strong{
+  display:block;
+  color:#625C76;
+  font-size:10px;
+  margin-top:4px;
+  overflow-wrap:anywhere;
+}
+
+#page-messages .atlas-contact-action{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:0;
+  background:rgba(255,255,255,.55);
+  color:#77708F;
+  border-radius:10px;
+  padding:12px;
+  margin-top:9px;
+  font-size:10px;
+}
+
+#page-messages .atlas-contact-footer{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding-top:22px;
+  color:#AAA4B6;
+  font-size:8px;
+  letter-spacing:1px;
+}
+
+/* TABLETTE ET MOBILE */
+@media(max-width:1100px){
+  #page-messages .atlas-messenger{
+    grid-template-columns:235px minmax(0,1fr);
+  }
+  #page-messages .atlas-contact-panel{
+    display:none;
+  }
+}
+
+@media(max-width:650px){
+  #page-messages{
+    padding:12px;
+  }
+  #page-messages .atlas-messenger{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    max-height:none;
+    min-height:0;
+  }
+  #page-messages .atlas-inbox{
+    min-height:270px;
+    max-height:340px;
+  }
+  #page-messages .atlas-chat-window{
+    min-height:480px;
+  }
+  #page-messages .atlas-message-actions{
+    flex-wrap:wrap;
+  }
+  #page-messages .atlas-message-actions .primary-btn{
+    width:100%;
+  }
+  #page-messages .atlas-chat-feed{
+    padding:12px;
+  }
+  #page-messages .atlas-bubble{
+    max-width:88%;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3680,55 +4232,185 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
  </div>
 </section>
 
+
 <section class="page" id="page-messages">
-  <div class="section-head">
+
+  <div class="section-head atlas-message-header">
     <div>
-      <div class="eyebrow">COMMUNICATION HUB</div>
-      <h1>Messages.</h1>
-      <p class="subtitle">Centralisez vos échanges professionnels.</p>
+      <div class="eyebrow">ATLAS COMMUNICATION SYSTEM</div>
+      <h1>Messages<span style="color:#9675F5">.</span></h1>
+      <p class="subtitle">Votre espace de communication intelligent.</p>
     </div>
-    <button class="primary-btn" onclick="openMessageModal()">＋ Nouveau message</button>
-  </div>
-
-  <div class="grid kpis atlas-widget-grid" id="atlas-widget-grid">
-    <div class="panel">
-      <div class="kpi-label">Total des messages</div>
-      <div class="kpi-value" id="messages-total">0</div>
-    </div>
-    <div class="panel">
-      <div class="kpi-label">Nouveaux messages</div>
-      <div class="kpi-value" id="messages-new">0</div>
+    <div class="atlas-message-actions">
+      <span class="atlas-live-indicator"><i></i> ESPACE PRIVÉ</span>
+      <button class="primary-btn" onclick="openMessageModal()">＋ Nouveau message</button>
     </div>
   </div>
 
-  <div class="panel">
-    <div class="panel-heading">
-      <h3>Boîte de réception</h3>
-      <span id="messages-count">0 message(s)</span>
-    </div>
-    <div class="toolbar">
-      <input class="field search" id="messages-search"
-        placeholder="Rechercher un message..." oninput="renderMessages()">
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Contact</th>
-            <th>Email</th>
-            <th>Sujet</th>
-            <th>Type</th>
-            <th>Statut</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="messages-body">
-          <tr><td colspan="6" class="empty">Chargement...</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="atlas-messenger">
+
+    <!-- CONVERSATIONS -->
+    <aside class="atlas-inbox">
+
+      <div class="atlas-inbox-top">
+        <div>
+          <div class="atlas-glass-label">MESSAGERIE</div>
+          <h2>Conversations</h2>
+        </div>
+        <button class="atlas-glass-icon" title="Nouvelle conversation">＋</button>
+      </div>
+
+      <div class="atlas-message-search">
+        <span>⌕</span>
+        <input id="atlas-chat-search" placeholder="Rechercher..." oninput="filterAtlasChats(this.value)">
+      </div>
+
+      <div class="atlas-inbox-filters">
+        <button class="active" onclick="filterAtlasChatType('all',this)">Tous</button>
+        <button onclick="filterAtlasChatType('unread',this)">Non lus</button>
+        <button onclick="filterAtlasChatType('favorites',this)">Favoris</button>
+      </div>
+
+      <div class="atlas-conversation-list" id="atlas-conversation-list">
+
+        <button class="atlas-conversation active" onclick="selectAtlasChat('demo-1',this)">
+          <div class="atlas-avatar avatar-purple">S</div>
+          <div class="atlas-conversation-info">
+            <div class="atlas-conversation-line">
+              <strong>Sarah Martin</strong>
+              <time>14:32</time>
+            </div>
+            <div class="atlas-conversation-preview">
+              Bonjour, je voulais avoir des informations...
+            </div>
+            <span class="atlas-chat-tag">Nouveau contact</span>
+          </div>
+          <span class="atlas-unread">2</span>
+        </button>
+
+        <button class="atlas-conversation" onclick="selectAtlasChat('demo-2',this)">
+          <div class="atlas-avatar avatar-blue">T</div>
+          <div class="atlas-conversation-info">
+            <div class="atlas-conversation-line">
+              <strong>Thomas Bernard</strong>
+              <time>Hier</time>
+            </div>
+            <div class="atlas-conversation-preview">
+              Merci pour votre proposition !
+            </div>
+          </div>
+        </button>
+
+        <button class="atlas-conversation" onclick="selectAtlasChat('demo-3',this)">
+          <div class="atlas-avatar avatar-green">L</div>
+          <div class="atlas-conversation-info">
+            <div class="atlas-conversation-line">
+              <strong>Laura Petit</strong>
+              <time>Mar.</time>
+            </div>
+            <div class="atlas-conversation-preview">
+              Je vous confirme notre rendez-vous.
+            </div>
+          </div>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- DISCUSSION -->
+    <main class="atlas-chat-window">
+
+      <div class="atlas-chat-header">
+        <div class="atlas-chat-person">
+          <div class="atlas-avatar avatar-purple" id="atlas-active-avatar">S</div>
+          <div>
+            <strong id="atlas-active-name">Sarah Martin</strong>
+            <span id="atlas-active-status">Conversation de démonstration</span>
+          </div>
+        </div>
+        <div class="atlas-chat-tools">
+          <button title="Appel">⌕</button>
+          <button title="Informations" onclick="toggleAtlasContact()">ⓘ</button>
+          <button title="Options">•••</button>
+        </div>
+      </div>
+
+      <div class="atlas-chat-date">AUJOURD'HUI</div>
+
+      <div class="atlas-chat-feed" id="atlas-chat-feed">
+        <div class="atlas-chat-system">Début de la conversation</div>
+
+        <div class="atlas-bubble received">
+          Bonjour, je souhaiterais avoir des informations sur vos prestations.
+          <time>14:28</time>
+        </div>
+
+        <div class="atlas-bubble sent">
+          Bonjour Sarah ! Avec plaisir. Je peux vous présenter nos différentes prestations.
+          <time>14:30 · ✓✓</time>
+        </div>
+
+        <div class="atlas-bubble received">
+          Parfait, merci ! Est-ce possible d'avoir un devis ?
+          <time>14:32</time>
+        </div>
+      </div>
+
+      <div class="atlas-chat-composer">
+        <button title="Pièce jointe">＋</button>
+        <textarea id="atlas-chat-input" rows="1" placeholder="Écrire un message..."></textarea>
+        <button title="Émojis">☺</button>
+        <button class="atlas-send-button" onclick="sendAtlasDemoMessage()">↑</button>
+      </div>
+
+      <div class="atlas-chat-disclaimer">
+        APERÇU VISUEL · MESSAGES DE DÉMONSTRATION
+      </div>
+
+    </main>
+
+    <!-- FICHE CONTACT -->
+    <aside class="atlas-contact-panel" id="atlas-contact-panel">
+
+      <div class="atlas-contact-top">
+        <strong>Informations</strong>
+        <button onclick="toggleAtlasContact()">×</button>
+      </div>
+
+      <div class="atlas-contact-profile">
+        <div class="atlas-avatar avatar-purple atlas-avatar-large">S</div>
+        <h3 id="atlas-contact-name">Sarah Martin</h3>
+        <span>Contact de démonstration</span>
+      </div>
+
+      <div class="atlas-contact-section">
+        <div class="atlas-glass-label">COORDONNÉES</div>
+        <div class="atlas-contact-field">
+          <span>✉</span>
+          <div><small>Email</small><strong id="atlas-contact-email">Non renseigné</strong></div>
+        </div>
+        <div class="atlas-contact-field">
+          <span>⌕</span>
+          <div><small>Téléphone</small><strong>Non renseigné</strong></div>
+        </div>
+      </div>
+
+      <div class="atlas-contact-section">
+        <div class="atlas-glass-label">GESTION DU CONTACT</div>
+        <button class="atlas-contact-action" onclick="navigate('clients')">Voir la fiche client ↗</button>
+        <button class="atlas-contact-action" onclick="navigate('prospection')">Voir les prospects ↗</button>
+      </div>
+
+      <div class="atlas-contact-footer">
+        <span>ATLAS INTELLIGENCE</span>
+        <span>Communication Hub</span>
+      </div>
+
+    </aside>
+
   </div>
 </section>
+
  
 <section class="page" id="page-agenda">
   <div class="section-head">
