@@ -2860,14 +2860,23 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 ===================================== */
 
 #page-messages{
+  position:relative;
+  isolation:isolate;
   color:#26243A;
   background:
-    radial-gradient(ellipse at 15% 5%,rgba(190,174,255,.25),transparent 40%),
-    radial-gradient(ellipse at 90% 85%,rgba(183,218,255,.3),transparent 42%),
-    linear-gradient(145deg,#F7F7FC,#EEF0F8);
-  border-radius:22px;
+    radial-gradient(ellipse at 12% 8%,rgba(183,157,255,.42),transparent 38%),
+    radial-gradient(ellipse at 88% 18%,rgba(170,215,255,.42),transparent 36%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95),transparent 55%),
+    linear-gradient(135deg,#F5F2FC 0%,#E9ECF7 48%,#F8F7FC 100%);
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:26px;
   padding:22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 18px 55px rgba(90,78,145,.10);
+  overflow:hidden;
 }
+
 
 #page-messages .section-head{
   align-items:center;
