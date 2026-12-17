@@ -3832,14 +3832,207 @@ async function loadProspects(){
  if(error){showToast("Erreur prospects : "+error.message);console.error(error);return}
  prospects=data||[];renderProspects();document.getElementById("stat-prospects").textContent=prospects.length;
 }
+
 function renderProspects(){
- const body=document.getElementById("pros-body");if(!body)return;
+ const body=document.getElementById("pros-body");
+ if(!body)return;
+
  const q=(document.getElementById("pros-search")?.value||"").toLowerCase();
  const f=document.getElementById("pros-filter")?.value||"";
- const list=prospects.filter(p=>[p.nom_entreprise,p.nom_contact,p.email,p.telephone,p.secteur_activite].join(" ").toLowerCase().includes(q)&&(!f||p.statut===f));
- body.innerHTML=list.length?list.map(p=>`<tr><td><strong>${escapeHTML(p.nom_entreprise)}</strong></td><td>${escapeHTML(p.nom_contact||"—")}</td><td>${escapeHTML(p.email||"—")}</td><td>${escapeHTML(p.telephone||"—")}</td><td>${escapeHTML(p.secteur_activite||"—")}</td><td><select class="field" style="min-width:105px;padding:7px" onchange="updateProspectStatus('${escapeHTML(p.id)}',this.value)">${STATUTS.map(s=>`<option value="${s}" ${s===(p.statut||"nouveau")?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="secondary-btn" onclick="deleteProspect('${escapeHTML(p.id)}')">Supprimer</button></td></tr>`).join(""):'<tr><td colspan="7" class="empty">Aucun prospect trouvé.</td></tr>';
- document.getElementById("pros-count").textContent=list.length+" prospect(s) affiché(s)";
+
+ const total=prospects.length;
+ const count=s=>prospects.filter(p=>(p.statut||"nouveau")===s).length;
+
+ const nouveaux=count("nouveau");
+ const contactes=count("contacté");
+ const relances=count("relancé");
+ const gagnes=count("gagné");
+ const perdus=count("perdu");
+
+ document.getElementById("pros-kpi-total").textContent=total;
+ document.getElementById("pros-kpi-new").textContent=nouveaux;
+ document.getElementById("pros-kpi-follow").textContent=contactes+relances;
+ document.getElementById("pros-kpi-won").textContent=gagnes;
+
+ document.getElementById("pros-stage-new").textContent=nouveaux;
+ document.getElementById("pros-stage-contact").textContent=contactes;
+ document.getElementById("pros-stage-follow").textContent=relances;
+ document.getElementById("pros-stage-won").textContent=gagnes;
+ document.getElementById("pros-stage-lost").textContent=perdus;
+
+ const filtered=prospects.filter(p=>
+  [
+   p.nom_entreprise,
+   p.nom_contact,
+   p.email,
+   p.telephone,
+   p.secteur_activite
+  ].join(" ").toLowerCase().includes(q)
+  &&(!f||(p.statut||"nouveau")===f)
+ );
+
+ const labels={
+  nouveau:"Nouveau",
+  contacté:"Contacté",
+  relancé:"Relancé",
+  gagné:"Gagné",
+  perdu:"Perdu"
+ };
+
+ body.innerHTML=filtered.length
+ ?filtered.map(p=>{
+  const id=escapeHTML(String(p.id));
+  const status=p.statut||"nouveau";
+  return `
+   <tr onclick="selectProspect('${id}')"
+       style="cursor:pointer">
+    <td>
+     <strong>${escapeHTML(p.nom_entreprise||"Sans nom")}</strong>
+     <div style="font-size:11px;color:#898296;margin-top:5px">
+      ${escapeHTML(p.nom_contact||"Contact non renseigné")}
+     </div>
+    </td>
+    <td>${escapeHTML(p.secteur_activite||"—")}</td>
+    <td>
+     <select class="field"
+       style="min-width:105px;padding:7px"
+       onclick="event.stopPropagation()"
+       onchange="updateProspectStatus('${id}',this.value)">
+      ${STATUTS.map(s=>`
+       <option value="${s}" ${s===status?"selected":""}>
+        ${labels[s]||s}
+       </option>
+      `).join("")}
+     </select>
+    </td>
+    <td>
+     <div>${escapeHTML(p.email||"—")}</div>
+     <div style="font-size:11px;color:#898296;margin-top:5px">
+      ${escapeHTML(p.telephone||"—")}
+     </div>
+    </td>
+    <td>
+     <button class="secondary-btn"
+       onclick="event.stopPropagation();deleteProspect('${id}')">
+       Supprimer
+     </button>
+    </td>
+   </tr>
+  `;
+ }).join("")
+ :'<tr><td colspan="5" class="empty">Aucun prospect trouvé.</td></tr>';
+
+ document.getElementById("pros-count").textContent=
+  filtered.length+" prospect(s) affiché(s)";
+
+ const selected=prospects.find(
+  p=>String(p.id)===String(window.atlasSelectedProspectId)
+ );
+
+ if(selected){
+  renderProspectDetail(selected);
+ }
 }
+
+// FILTRER DEPUIS LE PIPELINE
+function filterProspectsByStatus(status){
+ const filter=document.getElementById("pros-filter");
+ if(!filter)return;
+ filter.value=status;
+ renderProspects();
+}
+
+// SELECTIONNER UN PROSPECT
+function selectProspect(id){
+ const prospect=prospects.find(p=>String(p.id)===String(id));
+ if(!prospect)return;
+
+ window.atlasSelectedProspectId=id;
+ renderProspectDetail(prospect);
+}
+
+// FICHE DETAILLEE
+function renderProspectDetail(p){
+ const container=document.getElementById("pros-detail-content");
+ if(!container)return;
+
+ const labels={
+  nouveau:"Nouveau",
+  contacté:"Contacté",
+  relancé:"Relancé",
+  gagné:"Gagné",
+  perdu:"Perdu"
+ };
+
+ const status=p.statut||"nouveau";
+
+ container.className="pros-detail-content";
+
+ container.innerHTML=`
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px">
+   <div style="width:48px;height:48px;border-radius:14px;background:#302044;color:#c49cff;display:grid;place-items:center;font-size:23px">
+    ◈
+   </div>
+   <div style="min-width:0">
+    <strong style="display:block;color:white;font-size:15px">
+     ${escapeHTML(p.nom_entreprise||"Sans nom")}
+    </strong>
+    <span style="font-size:11px;color:#9e96ad">
+     ${escapeHTML(p.secteur_activite||"Secteur non renseigné")}
+    </span>
+   </div>
+  </div>
+
+  <div style="padding:12px;background:#211b30;border-radius:11px;margin-bottom:18px">
+   <span style="font-size:10px;color:#9d91b3">STATUT COMMERCIAL</span>
+   <strong style="display:block;color:#c49cff;margin-top:6px">
+    ${labels[status]||status}
+   </strong>
+  </div>
+
+  <div style="display:grid;gap:16px">
+   <div>
+    <span class="eyebrow">CONTACT</span>
+    <strong style="display:block;color:#fff;margin-top:5px">
+     ${escapeHTML(p.nom_contact||"Non renseigné")}
+    </strong>
+   </div>
+
+   <div>
+    <span class="eyebrow">EMAIL</span>
+    <div style="margin-top:5px;overflow-wrap:anywhere">
+     ${p.email
+      ?`<a style="color:#b997ff" href="mailto:${escapeHTML(p.email)}">${escapeHTML(p.email)}</a>`
+      :"Non renseigné"}
+    </div>
+   </div>
+
+   <div>
+    <span class="eyebrow">TÉLÉPHONE</span>
+    <div style="margin-top:5px">
+     ${p.telephone
+      ?`<a style="color:#b997ff" href="tel:${escapeHTML(p.telephone)}">${escapeHTML(p.telephone)}</a>`
+      :"Non renseigné"}
+    </div>
+   </div>
+
+   <div>
+    <span class="eyebrow">SECTEUR D'ACTIVITÉ</span>
+    <strong style="display:block;color:#fff;margin-top:5px">
+     ${escapeHTML(p.secteur_activite||"Non renseigné")}
+    </strong>
+   </div>
+  </div>
+
+  <div style="margin-top:24px;padding-top:18px;border-top:1px solid #302b3a">
+   <button class="secondary-btn" style="width:100%"
+    onclick="openProspectModal()">
+    Modifier les informations
+   </button>
+  </div>
+ `;
+}
+
 document.getElementById("prospect-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!db){showToast("Supabase indisponible");return}
  const record=Object.fromEntries(new FormData(e.target).entries());record.statut="nouveau";
