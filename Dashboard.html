@@ -4381,7 +4381,7 @@ async function loadDevis(){
  if(!db){target.innerHTML='<p class="empty">Supabase indisponible.</p>';return}
  const {data,error}=await db.from("devis").select("*").order("id",{ascending:false});
  if(error){target.innerHTML='<p class="empty">Erreur : '+escapeHTML(error.message)+'</p>';return}
- devis=data||[];document.getElementById("stat-devis").textContent=devis.length;
+devis=data||[];document.getElementById("stat-devis").textContent=devis.length;updateFinancialKPIs();
  if(!devis.length){target.innerHTML='<p class="empty">Aucun devis enregistré.</p>';return}
  target.innerHTML='<div class="table-wrap"><table><thead><tr><th>Numéro</th><th>Client</th><th>Objet</th><th>Total TTC</th><th>Statut</th></tr></thead><tbody>'+devis.map(d=>`<tr><td><strong>${escapeHTML(d.numero)}</strong></td><td>${escapeHTML(d.nom_client)}</td><td>${escapeHTML(d.objet)}</td><td>${money(d.total_ttc)}</td><td><span class="pill">${escapeHTML(d.statut)}</span></td></tr>`).join("")+'</tbody></table></div>';
 }
