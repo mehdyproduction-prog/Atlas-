@@ -4724,6 +4724,7 @@ function getInvoices(){try{return JSON.parse(localStorage.getItem("atlas-invoice
 function renderInvoices(){
  const target=document.getElementById("invoice-list");if(!target)return;
  const list=getInvoices();
+updateFinancialKPIs();
  if(!list.length){target.innerHTML='<p class="empty">Aucune facture enregistrée pour le moment.</p>';return}
  target.innerHTML='<div class="table-wrap"><table><thead><tr><th>Numéro</th><th>Client</th><th>Date</th><th>Objet</th><th>Montant TTC</th><th>Action</th></tr></thead><tbody>'+list.map(i=>`<tr><td><strong>${escapeHTML(i.numero)}</strong></td><td>${escapeHTML(i.client)}</td><td>${escapeHTML(i.date)}</td><td>${escapeHTML(i.objet||"—")}</td><td>${money(i.montant)}</td><td><button class="secondary-btn" onclick="deleteInvoice('${i.id}')">Supprimer</button></td></tr>`).join("")+'</tbody></table></div>';
 }
