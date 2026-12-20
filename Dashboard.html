@@ -5779,1166 +5779,188 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 </header>
 
 <section class="page active" id="page-dashboard">
-
 <style>
-/* =====================================
-   ATLAS OS — OBSIDIAN DASHBOARD
-===================================== */
-
-#page-dashboard .atlas-desk {
-  --desk-bg:#101012;
-  --desk-card:#1c1c20;
-  --desk-card2:#242428;
-  --desk-border:rgba(255,255,255,.075);
-  --desk-text:#f5f5f7;
-  --desk-muted:#85858e;
-  --desk-purple:#a78bfa;
-  color:var(--desk-text);
-  padding:22px;
-  min-height:100vh;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
-}
-
-#page-dashboard .atlas-desk * {
-  box-sizing:border-box;
-}
-
-/* TOP BAR */
-
-#page-dashboard .desk-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:25px;
-  gap:15px;
-}
-
-#page-dashboard .desk-brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-#page-dashboard .desk-logo {
-  width:39px;
-  height:39px;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#38383e,#19191d);
-  border:1px solid rgba(255,255,255,.12);
-  font-size:19px;
-  font-weight:700;
-}
-
-#page-dashboard .desk-brand strong {
-  display:block;
-  font-size:15px;
-  letter-spacing:2px;
-}
-
-#page-dashboard .desk-brand small {
-  display:block;
-  font-size:9px;
-  color:var(--desk-muted);
-  letter-spacing:1.5px;
-  margin-top:3px;
-}
-
-#page-dashboard .desk-top-right {
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
-#page-dashboard .desk-status {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#a5a5ad;
-  font-size:11px;
-  padding:10px 14px;
-  border:1px solid var(--desk-border);
-  border-radius:30px;
-  background:#1b1b1f;
-}
-
-#page-dashboard .desk-dot {
-  width:7px;
-  height:7px;
-  background:#65d99b;
-  border-radius:50%;
-  box-shadow:0 0 9px rgba(101,217,155,.6);
-}
-
-#page-dashboard #atlas-finish-edit {
-  border:1px solid var(--desk-border);
-  background:#29292f;
-  color:#fff;
-  padding:10px 15px;
-  border-radius:12px;
-}
-
-/* WIDGET GRID */
-
-#page-dashboard .desk-grid {
-  display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  grid-auto-flow:dense;
-  gap:14px;
-  align-items:stretch;
-}
-
-/* COMMON WIDGET */
-
-#page-dashboard .desk-widget {
-  position:relative;
-  min-width:0;
-  overflow:hidden;
-  padding:19px;
-  border-radius:23px;
-  background:linear-gradient(145deg,#29292e 0%,#1b1b1f 65%,#17171a 100%);
-  border:1px solid var(--desk-border);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.055),
-    0 12px 30px rgba(0,0,0,.19);
-  transition:background .2s,border-color .2s,transform .2s;
-}
-
-#page-dashboard .desk-widget:hover {
-  border-color:rgba(255,255,255,.16);
-  background:linear-gradient(145deg,#303036,#1c1c21);
-}
-
-#page-dashboard .desk-widget h3 {
-  font-size:14px;
-  font-weight:550;
-  margin:0;
-  color:#ededf0;
-}
-
-#page-dashboard .desk-muted {
-  color:var(--desk-muted);
-  font-size:12px;
-}
-
-#page-dashboard .desk-widget-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:17px;
-}
-
-#page-dashboard .desk-icon {
-  width:36px;
-  height:36px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:rgba(255,255,255,.075);
-  color:#dedee5;
-  font-size:17px;
-}
-
-#page-dashboard .desk-arrow {
-  color:#777780;
-  font-size:17px;
-}
-
-/* WIDGET SIZES */
-
-#page-dashboard .desk-lia {
-  grid-column:span 5;
-  min-height:220px;
-}
-
-#page-dashboard .desk-clients,
-#page-dashboard .desk-prospects,
-#page-dashboard .desk-documents {
-  grid-column:span 2;
-  min-height:145px;
-}
-
-#page-dashboard .desk-ca {
-  grid-column:span 3;
-  min-height:145px;
-}
-
-#page-dashboard .desk-agenda {
-  grid-column:span 4;
-  min-height:220px;
-}
-
-#page-dashboard .desk-messages {
-  grid-column:span 4;
-  min-height:220px;
-}
-
-#page-dashboard .desk-apps {
-  grid-column:span 4;
-  min-height:220px;
-}
-
-#page-dashboard .desk-analytics {
-  grid-column:span 5;
-  min-height:180px;
-}
-
-#page-dashboard .desk-automations {
-  grid-column:span 3;
-  min-height:180px;
-}
-
-#page-dashboard .desk-activity {
-  grid-column:span 7;
-  min-height:190px;
-}
-
-#page-dashboard .desk-quick {
-  grid-column:span 5;
-  min-height:190px;
-}
-
+.lg{position:relative;isolation:isolate;min-height:100vh;padding:18px 16px 40px;color:#fff;font-family:"DM Sans",-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(165deg,#6840E8 0%,#4a2cb8 38%,#21134B 100%)}
+.lg *{box-sizing:border-box}
+.lg::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px 360px at 85% 0,rgba(216,200,255,.35),transparent 70%),radial-gradient(420px 320px at 0 90%,rgba(167,131,237,.35),transparent 70%)}
+.lg-wrap{max-width:980px;margin:0 auto}
+.lg-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.lg-brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk","DM Sans",sans-serif;font-weight:700;letter-spacing:4px}
+.lg-brand i{width:34px;height:34px;border-radius:12px;background:#D8C8FF;color:#21134B;display:flex;align-items:center;justify-content:center;font-style:normal;letter-spacing:0}
+.lg-hi{font-size:15px;color:#D8C8FF}
+.lg-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:84px;gap:16px}
+.w{position:relative;cursor:pointer;transition:transform .2s}
+.w:active{transform:scale(.97)}
+.w:hover{transform:translateY(-2px)}
+.c{position:absolute;inset:0;border-radius:28px;padding:16px;overflow:hidden;background:linear-gradient(145deg,rgba(104,64,232,.7),rgba(33,19,75,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 30px rgba(20,8,60,.35);-webkit-mask:radial-gradient(circle 41px at var(--x) var(--y),transparent 40px,#000 41px);mask:radial-gradient(circle 41px at var(--x) var(--y),transparent 40px,#000 41px)}
+.tr .c{--x:100%;--y:0}
+.light .c{background:linear-gradient(145deg,#E9DFFF,#C9B5FF);color:#21134B;box-shadow:inset 0 1px 0 #fff,0 14px 30px rgba(20,8,60,.3)}
+.nb{position:absolute;top:-12px;right:-12px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:#D8C8FF;color:#21134B;box-shadow:0 6px 16px rgba(20,8,60,.35)}
+.light .nb{background:#6840E8;color:#fff}
+.t{font-family:"Space Grotesk","DM Sans",sans-serif;font-size:13px;opacity:.85;padding-right:34px}
+.n{font-family:"Space Grotesk","DM Sans",sans-serif;font-size:34px;font-weight:700;margin-top:6px;display:block}
+.sub{font-size:12px;opacity:.7}
+/* heure */
+.time{grid-column:1/span 2;grid-row:1;display:flex;gap:12px;align-items:center}
+.clk{width:84px;height:84px;flex-shrink:0;border-radius:50%;background:linear-gradient(145deg,rgba(104,64,232,.8),rgba(33,19,75,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px rgba(20,8,60,.35)}
+.pill{flex:1;height:84px;border-radius:42px;padding:0 20px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#E9DFFF,#C9B5FF);color:#21134B;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(20,8,60,.3)}
+.pill b{font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1}
+.pill span{font-size:12px;text-transform:capitalize;margin-top:4px}
+/* agenda */
+.agenda{grid-column:1/span 2;grid-row:2/span 3}
+.agenda .mo{font-family:"Space Grotesk",sans-serif;font-size:26px;color:#D8C8FF;font-weight:700}
+.agenda .yr{font-size:12px;opacity:.7;margin-bottom:8px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px}
+.cg b{font-weight:500;font-size:10px;opacity:.6;padding-bottom:3px}
+.cg span{height:25px;line-height:25px;border-radius:50%}
+.cg .now{background:#D8C8FF;color:#21134B;font-weight:700}
 /* LIA */
-
-#page-dashboard .desk-lia {
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  background:
-    radial-gradient(ellipse at 85% 20%,rgba(139,92,246,.13),transparent 45%),
-    linear-gradient(145deg,#29272f,#1b1b20);
-}
-
-#page-dashboard .desk-lia-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-#page-dashboard .desk-lia-identity {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-#page-dashboard .desk-lia-orb {
-  width:43px;
-  height:43px;
-  border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#e5d7ff,#9b72e9 42%,#432477 100%);
-  box-shadow:0 0 24px rgba(139,92,246,.35);
-  position:relative;
-}
-
-#page-dashboard .desk-lia-orb:after {
-  content:"";
-  position:absolute;
-  width:23px;
-  height:11px;
-  left:10px;
-  top:15px;
-  border-radius:15px;
-  background:#21133c;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
-}
-
-#page-dashboard .desk-lia-name strong {
-  display:block;
-  font-size:14px;
-}
-
-#page-dashboard .desk-lia-name small {
-  color:#a99ac5;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-#page-dashboard .desk-lia-chat {
-  display:flex;
-  gap:8px;
-  align-items:center;
-  padding:6px;
-  border-radius:15px;
-  background:rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.09);
-}
-
-#page-dashboard .desk-lia-chat input {
-  flex:1;
-  width:0;
-  min-width:0;
-  background:transparent;
-  border:0;
-  outline:none;
-  color:white;
-  padding:9px 8px;
-  font-size:12px;
-}
-
-#page-dashboard .desk-lia-chat input::placeholder {
-  color:#88858f;
-}
-
-#page-dashboard .desk-lia-chat button {
-  width:36px;
-  height:36px;
-  flex-shrink:0;
-  border:0;
-  border-radius:11px;
-  color:white;
-  background:#34313e;
-  cursor:pointer;
-}
-
-#page-dashboard .desk-lia-chat button:first-of-type {
-  background:linear-gradient(135deg,#9870e9,#6744b1);
-}
-
-/* STATISTICS */
-
-#page-dashboard .desk-stat {
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-}
-
-#page-dashboard .desk-stat-number {
-  display:block;
-  font-size:30px;
-  line-height:1;
-  font-weight:600;
-  letter-spacing:-1px;
-  margin-top:15px;
-}
-
-#page-dashboard .desk-stat-label {
-  display:block;
-  color:#92929b;
-  font-size:11px;
-  margin-top:7px;
-}
-
-#page-dashboard .desk-stat-bottom {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-/* AGENDA */
-
-#page-dashboard .desk-agenda,
-#page-dashboard .desk-messages,
-#page-dashboard .desk-apps {
-  cursor:pointer;
-}
-
-#page-dashboard .desk-agenda-content {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-#page-dashboard .desk-agenda-day {
-  font-size:49px;
-  font-weight:600;
-  letter-spacing:-3px;
-}
-
-#page-dashboard .desk-agenda-month {
-  color:#a2a2aa;
-  font-size:12px;
-}
-
-#page-dashboard .desk-agenda-calendar {
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:5px;
-  text-align:center;
-  margin-top:17px;
-}
-
-#page-dashboard .desk-agenda-calendar span {
-  font-size:10px;
-  padding:5px 0;
-  color:#aaaab2;
-  border-radius:7px;
-}
-
-#page-dashboard .desk-agenda-calendar .today {
-  color:white;
-  background:#7657b3;
-}
-
-/* MESSAGES */
-
-#page-dashboard .desk-message-preview {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:12px 0;
-  border-bottom:1px solid rgba(255,255,255,.06);
-}
-
-#page-dashboard .desk-message-preview:last-child {
-  border:0;
-}
-
-#page-dashboard .desk-message-icon {
-  width:35px;
-  height:35px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  background:#303036;
-  border-radius:12px;
-  font-size:15px;
-}
-
-#page-dashboard .desk-message-preview strong {
-  display:block;
-  font-size:12px;
-  font-weight:500;
-}
-
-#page-dashboard .desk-message-preview small {
-  color:#888891;
-  font-size:10px;
-}
-
-/* APPLICATIONS */
-
-#page-dashboard .desk-app-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-}
-
-#page-dashboard .desk-app-item {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  min-height:61px;
-  border-radius:14px;
-  background:rgba(255,255,255,.045);
-  border:1px solid rgba(255,255,255,.055);
-}
-
-#page-dashboard .desk-app-item span {
-  font-size:19px;
-}
-
-#page-dashboard .desk-app-item small {
-  font-size:10px;
-  color:#a5a5ad;
-}
-
-/* ANALYTICS */
-
-#page-dashboard .desk-analytics {
-  cursor:pointer;
-}
-
-#page-dashboard .desk-analytics-number {
-  font-size:25px;
-  font-weight:600;
-  margin-top:18px;
-}
-
-#page-dashboard .desk-analytics-placeholder {
-  height:65px;
-  display:flex;
-  align-items:flex-end;
-  gap:7px;
-  margin-top:10px;
-  opacity:.65;
-}
-
-#page-dashboard .desk-analytics-placeholder i {
-  flex:1;
-  min-width:4px;
-  border-radius:5px 5px 2px 2px;
-  background:linear-gradient(to top,#625080,#a78bfa);
-}
-
-/* AUTOMATIONS */
-
-#page-dashboard .desk-automation-item {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 0;
-  border-bottom:1px solid rgba(255,255,255,.06);
-  font-size:12px;
-}
-
-#page-dashboard .desk-automation-item:last-child {
-  border:0;
-}
-
-#page-dashboard .desk-automation-status {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#777780;
-}
-
-/* ACTIVITY */
-
-#page-dashboard .desk-activity #recent-activity {
-  font-size:12px;
-  color:#aaaab2;
-}
-
-#page-dashboard .desk-activity #recent-activity p {
-  margin:0;
-}
-
-/* QUICK ACTIONS */
-
-#page-dashboard .desk-quick-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-}
-
-#page-dashboard .desk-quick-grid button {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  text-align:left;
-  padding:13px 10px;
-  border-radius:13px;
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(255,255,255,.07);
-  color:#e7e7eb;
-  font-size:11px;
-  cursor:pointer;
-  transition:background .2s;
-}
-
-#page-dashboard .desk-quick-grid button:hover {
-  background:rgba(255,255,255,.12);
-}
-
-#page-dashboard .desk-quick-grid button span {
-  font-size:17px;
-}
-
-/* FOOTER */
-
-#page-dashboard .desk-footer {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:19px;
-  color:#66666f;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1100px) {
-  #page-dashboard .desk-lia {
-    grid-column:span 6;
-  }
-
-  #page-dashboard .desk-clients,
-  #page-dashboard .desk-prospects,
-  #page-dashboard .desk-documents {
-    grid-column:span 2;
-  }
-
-  #page-dashboard .desk-ca {
-    grid-column:span 6;
-  }
-
-  #page-dashboard .desk-agenda,
-  #page-dashboard .desk-messages,
-  #page-dashboard .desk-apps {
-    grid-column:span 4;
-  }
-
-  #page-dashboard .desk-analytics {
-    grid-column:span 6;
-  }
-
-  #page-dashboard .desk-automations {
-    grid-column:span 6;
-  }
-
-  #page-dashboard .desk-activity {
-    grid-column:span 7;
-  }
-
-  #page-dashboard .desk-quick {
-    grid-column:span 5;
-  }
-}
-
-@media(max-width:650px) {
-  #page-dashboard .atlas-desk {
-    padding:13px;
-  }
-
-  #page-dashboard .desk-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  #page-dashboard .desk-lia,
-  #page-dashboard .desk-activity,
-  #page-dashboard .desk-quick {
-    grid-column:span 2;
-  }
-
-  #page-dashboard .desk-clients,
-  #page-dashboard .desk-prospects,
-  #page-dashboard .desk-documents,
-  #page-dashboard .desk-ca {
-    grid-column:span 1;
-    min-height:125px;
-  }
-
-  #page-dashboard .desk-agenda,
-  #page-dashboard .desk-messages,
-  #page-dashboard .desk-apps,
-  #page-dashboard .desk-analytics,
-  #page-dashboard .desk-automations {
-    grid-column:span 2;
-  }
-
-  #page-dashboard .desk-widget {
-    padding:15px;
-    border-radius:19px;
-  }
-
-  #page-dashboard .desk-stat-number {
-    font-size:25px;
-  }
-
-  #page-dashboard .desk-status {
-    display:none;
-  }
-
-  #page-dashboard .desk-footer {
-    font-size:9px;
-  }
-}
+.lia{grid-column:3/span 2;grid-row:1/span 4}
+.lia .row{display:flex;gap:8px;margin-top:12px}
+.lia input{flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;padding:0 14px;font-size:14px;outline:none}
+.lia input::placeholder{color:#D8C8FF}
+.rb{width:42px;height:42px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;background:#D8C8FF;color:#21134B;flex-shrink:0}
+.rb.g{background:#57E6B1}
+.circ{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.circ div{text-align:center;font-size:11px}
+.circ button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);font-size:21px;margin-bottom:5px;cursor:pointer;color:#fff}
+.bars{display:flex;gap:3px;align-items:center;height:36px;margin-top:20px}
+.bars i{flex:1;border-radius:3px;background:linear-gradient(#D8C8FF,#A783ED);animation:b 1.3s ease-in-out infinite}
+@keyframes b{50%{transform:scaleY(.3)}}
+/* stats */
+.st{grid-row:5/span 2}
+.st1{grid-column:1}.st2{grid-column:2}.st3{grid-column:3}.st4{grid-column:4}
+.st .c{display:flex;flex-direction:column;justify-content:flex-end}
+.st .t{position:absolute;top:16px;left:16px}
+.act{grid-column:1/span 4;grid-row:7/span 2;cursor:default}
+#recent-activity{margin-top:10px;font-size:13px;opacity:.9;max-height:100px;overflow:auto}
+.dock{grid-column:1/span 4;grid-row:9;display:flex;justify-content:space-around;align-items:center;cursor:default}
+.dock .c{display:none}
+.dk{text-align:center;font-size:11px;cursor:pointer}
+.dk button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;font-size:20px;margin-bottom:4px;cursor:pointer}
+.lg-foot{margin-top:18px;font-size:12px;color:#D8C8FF;display:flex;gap:8px;align-items:center}
+.lg-foot i{width:8px;height:8px;border-radius:50%;background:#57E6B1;box-shadow:0 0 10px #57E6B1}
+@media(max-width:700px){.lg-grid{gap:14px}.time{grid-column:1/span 4}.agenda{grid-column:1/span 4;grid-row:auto/span 3}.lia{grid-column:1/span 4;grid-row:auto/span 4}.st{grid-row:auto/span 2}.st1,.st2,.st3,.st4{grid-column:span 2}.act{grid-column:1/span 4;grid-row:auto/span 2}.dock{grid-column:1/span 4;grid-row:auto}.time,.agenda,.lia,.st,.act,.dock{grid-row-start:auto}}
 </style>
 
-<div class="atlas-desk">
-
-  <!-- TOP BAR -->
-  <header class="desk-top">
-
-    <div class="desk-brand">
-      <div class="desk-logo">A</div>
-      <div>
-        <strong>ATLAS</strong>
-        <small>BUSINESS OS</small>
-      </div>
-    </div>
-
-    <div class="desk-top-right">
-      <div class="desk-status">
-        <span class="desk-dot"></span>
-        Opérationnel
-      </div>
-
-      <button id="atlas-finish-edit" type="button"
-        onclick="atlasExitEditMode()">✓ Terminer</button>
-    </div>
-
-  </header>
-
-  <!-- WIDGETS -->
-  <div class="desk-grid" id="atlas-widget-grid">
-
-    <!-- LIA -->
-    <section class="desk-widget desk-lia atlas-widget"
-      data-atlas-id="lia"
-      onclick="navigate('lia')">
-
-      <div class="desk-lia-top">
-        <div class="desk-lia-identity">
-          <div class="desk-lia-orb"></div>
-          <div class="desk-lia-name">
-            <strong>LIA</strong>
-            <small>INTELLIGENCE</small>
-          </div>
-        </div>
-
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div class="desk-lia-chat"
-        onclick="event.stopPropagation()">
-
-        <input id="dashboard-lia-input"
-          placeholder="Écrire à LIA..."
-          onkeydown="if(event.key==='Enter')atlasDashboardSend()">
-
-        <button type="button"
-          onclick="atlasDashboardSend()">↗</button>
-
-        <button type="button"
-          onclick="startLiaListening()">🎙</button>
-
-      </div>
-
-    </section>
-
-    <!-- CLIENTS -->
-    <section class="desk-widget desk-stat desk-clients atlas-widget"
-      data-atlas-id="clients"
-      onclick="navigate('clients')">
-
-      <div class="desk-stat-bottom">
-        <span class="desk-icon">◉</span>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div>
-        <strong class="desk-stat-number" id="stat-clients">0</strong>
-        <span class="desk-stat-label">Clients</span>
-      </div>
-
-    </section>
-
-    <!-- PROSPECTS -->
-    <section class="desk-widget desk-stat desk-prospects atlas-widget"
-      data-atlas-id="prospects"
-      onclick="navigate('prospection')">
-
-      <div class="desk-stat-bottom">
-        <span class="desk-icon">⌖</span>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div>
-        <strong class="desk-stat-number" id="stat-prospects">0</strong>
-        <span class="desk-stat-label">Prospects</span>
-      </div>
-
-    </section>
-
-    <!-- DOCUMENTS -->
-    <section class="desk-widget desk-stat desk-documents atlas-widget"
-      data-atlas-id="devis"
-      onclick="navigate('devis')">
-
-      <div class="desk-stat-bottom">
-        <span class="desk-icon">▤</span>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div>
-        <strong class="desk-stat-number" id="stat-devis">0</strong>
-        <span class="desk-stat-label">Devis & factures</span>
-      </div>
-
-    </section>
-
-    <!-- CHIFFRE D'AFFAIRES -->
-    <section class="desk-widget desk-stat desk-ca atlas-widget"
-      data-atlas-id="ca"
-      onclick="navigate('analytics')">
-
-      <div class="desk-stat-bottom">
-        <span class="desk-icon">€</span>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div>
-        <strong class="desk-stat-number" id="stat-ca">—</strong>
-        <span class="desk-stat-label">Chiffre d'affaires</span>
-      </div>
-
-    </section>
-
-    <!-- AGENDA -->
-    <section class="desk-widget desk-agenda atlas-widget"
-      data-atlas-id="agenda"
-      onclick="navigate('agenda')">
-
-      <div class="desk-widget-head">
-        <h3>Agenda</h3>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div class="desk-agenda-content">
-        <div>
-          <div class="desk-agenda-day" id="desk-day">--</div>
-          <div class="desk-agenda-month" id="desk-month">Calendrier</div>
-        </div>
-        <span class="desk-icon">◷</span>
-      </div>
-
-      <div class="desk-agenda-calendar" id="desk-calendar"></div>
-
-    </section>
-
-    <!-- MESSAGES -->
-    <section class="desk-widget desk-messages atlas-widget"
-      data-atlas-id="messages"
-      onclick="navigate('messages')">
-
-      <div class="desk-widget-head">
-        <h3>Messages</h3>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div class="desk-message-preview">
-        <div class="desk-message-icon">✉</div>
-        <div>
-          <strong>Messagerie</strong>
-          <small>Accéder aux échanges</small>
-        </div>
-      </div>
-
-      <div class="desk-message-preview">
-        <div class="desk-message-icon">⌁</div>
-        <div>
-          <strong>Conversations</strong>
-          <small>Centralisation des messages</small>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- APPLICATIONS -->
-    <section class="desk-widget desk-apps atlas-widget"
-      data-atlas-id="applications"
-      onclick="navigate('applications')">
-
-      <div class="desk-widget-head">
-        <h3>Applications</h3>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div class="desk-app-grid">
-        <div class="desk-app-item">
-          <span>✉</span><small>Gmail</small>
-        </div>
-        <div class="desk-app-item">
-          <span>▦</span><small>Agenda</small>
-        </div>
-        <div class="desk-app-item">
-          <span>▣</span><small>Drive</small>
-        </div>
-        <div class="desk-app-item">
-          <span>◉</span><small>WhatsApp</small>
-        </div>
-        <div class="desk-app-item">
-          <span>€</span><small>Stripe</small>
-        </div>
-        <div class="desk-app-item">
-          <span>＋</span><small>Ajouter</small>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ANALYTICS -->
-    <section class="desk-widget desk-analytics atlas-widget"
-      data-atlas-id="analytics"
-      onclick="navigate('analytics')">
-
-      <div class="desk-widget-head">
-        <h3>Analytics</h3>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div class="desk-muted">Indicateurs de l'entreprise</div>
-
-      <div class="desk-analytics-placeholder" aria-hidden="true">
-        <i style="height:25%"></i>
-        <i style="height:42%"></i>
-        <i style="height:34%"></i>
-        <i style="height:60%"></i>
-        <i style="height:48%"></i>
-        <i style="height:78%"></i>
-        <i style="height:65%"></i>
-        <i style="height:90%"></i>
-      </div>
-
-    </section>
-
-    <!-- AUTOMATIONS -->
-    <section class="desk-widget desk-automations atlas-widget"
-      data-atlas-id="automations"
-      onclick="navigate('automations')">
-
-      <div class="desk-widget-head">
-        <h3>Automatisations</h3>
-        <span class="desk-arrow">↗</span>
-      </div>
-
-      <div class="desk-automation-item">
-        <span>Scénarios</span>
-        <span class="desk-automation-status"></span>
-      </div>
-
-      <div class="desk-automation-item">
-        <span>Workflows</span>
-        <span class="desk-automation-status"></span>
-      </div>
-
-      <div class="desk-automation-item">
-        <span>Gestion</span>
-        <span class="desk-automation-status"></span>
-      </div>
-
-    </section>
-
-    <!-- ACTIVITY -->
-    <section class="desk-widget desk-activity atlas-widget"
-      data-atlas-id="activity">
-
-      <div class="desk-widget-head">
-        <h3>Activité récente</h3>
-        <span class="desk-muted">Historique</span>
-      </div>
-
-      <div id="recent-activity" class="atlas-recent-activity">
-        <p>Aucune activité récente à afficher.</p>
-      </div>
-
-    </section>
-
-    <!-- QUICK ACTIONS -->
-    <section class="desk-widget desk-quick atlas-widget"
-      data-atlas-id="quick-actions">
-
-      <div class="desk-widget-head">
-        <h3>Accès rapides</h3>
-      </div>
-
-      <div class="desk-quick-grid">
-
-        <button onclick="openClientModal()">
-          <span>＋</span> Nouveau client
-        </button>
-
-        <button onclick="navigate('prospection')">
-          <span>⌖</span> Prospecter
-        </button>
-
-        <button onclick="navigate('devis')">
-          <span>▤</span> Nouveau devis
-        </button>
-
-        <button onclick="navigate('lia')">
-          <span>✳</span> Parler à LIA
-        </button>
-
-      </div>
-
-    </section>
-
-  </div>
-
-  <footer class="desk-footer">
-    <span>ATLAS OS</span>
-    <span>OBSIDIAN INTERFACE</span>
-    <span>2026</span>
-  </footer>
-
+<div class="lg" id="atlas-command">
+<div class="lg-wrap">
+
+  <div class="lg-head">
+    <div class="lg-brand"><i>A</i>ATLAS</div>
+    <div class="lg-hi">Bonjour Mehdy 👋</div>
+    <button id="atlas-finish-edit" type="button" onclick="atlasExitEditMode()">✓ Terminer</button>
+  </div>
+
+  <div class="lg-grid" id="atlas-widget-grid">
+
+    <!-- HEURE -->
+    <div class="w time atlas-widget" data-atlas-id="clock" onclick="navigate('agenda')">
+      <svg class="clk" viewBox="0 0 100 100">
+        <g stroke="#D8C8FF" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M50 8v6M50 86v6M8 50h6M86 50h6"/></g>
+        <line id="lg-h" x1="50" y1="50" x2="50" y2="28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <line id="lg-m" x1="50" y1="50" x2="50" y2="18" stroke="#D8C8FF" stroke-width="3" stroke-linecap="round"/>
+        <line id="lg-s" x1="50" y1="56" x2="50" y2="14" stroke="#57E6B1" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="3.5" fill="#57E6B1"/>
+      </svg>
+      <div class="pill"><b id="lg-time">--:--</b><span id="lg-date"></span></div>
+    </div>
+
+    <!-- LIA -->
+    <div class="w tr lia atlas-widget" data-atlas-id="lia" onclick="navigate('lia')">
+      <div class="c">
+        <div class="t">LIA · Intelligence</div>
+        <span style="font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;display:block;margin-top:4px">Que souhaitez-vous accomplir ?</span>
+        <div class="row" onclick="event.stopPropagation()">
+          <input id="dashboard-lia-input" placeholder="Demandez à LIA…" onkeydown="if(event.key==='Enter')atlasDashboardSend()">
+          <button class="rb" type="button" onclick="atlasDashboardSend()">↗</button>
+          <button class="rb g" type="button" onclick="startLiaListening()">🎙</button>
+        </div>
+        <div class="circ" onclick="event.stopPropagation()">
+          <div><button type="button" onclick="lgAsk('Prépare un devis pour ')">📄</button>Devis</div>
+          <div><button type="button" onclick="lgAsk('Rédige une relance pour ')">🔁</button>Relance</div>
+          <div><button type="button" onclick="lgAsk('Analyse mon activité de ce mois')">📊</button>Analyse</div>
+          <div><button type="button" onclick="lgAsk('Rédige un e-mail pour ')">✉️</button>E-mail</div>
+        </div>
+        <div class="bars" id="lg-bars"></div>
+      </div>
+      <span class="nb">🤖</span>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="w tr agenda light atlas-widget" data-atlas-id="agenda" onclick="navigate('agenda')">
+      <div class="c">
+        <div class="mo" id="lg-mo"></div>
+        <div class="yr" id="lg-yr"></div>
+        <div class="cg" id="lg-cal"></div>
+      </div>
+      <span class="nb">📅</span>
+    </div>
+
+    <!-- STATS -->
+    <div class="w tr st st1 atlas-widget" data-atlas-id="clients" onclick="navigate('clients')">
+      <div class="c"><div class="t">Clients</div><b class="n" id="stat-clients">—</b><span class="sub">Votre portefeuille</span></div><span class="nb">👥</span>
+    </div>
+    <div class="w tr st st2 light atlas-widget" data-atlas-id="prospects" onclick="navigate('prospection')">
+      <div class="c"><div class="t">Prospects</div><b class="n" id="stat-prospects">—</b><span class="sub">À développer</span></div><span class="nb">🎯</span>
+    </div>
+    <div class="w tr st st3 atlas-widget" data-atlas-id="devis" onclick="navigate('devis')">
+      <div class="c"><div class="t">Devis & factures</div><b class="n" id="stat-devis">—</b><span class="sub">Documents</span></div><span class="nb">📄</span>
+    </div>
+    <div class="w tr st st4 light atlas-widget" data-atlas-id="ca" onclick="navigate('analytics')">
+      <div class="c"><div class="t">Chiffre d'affaires</div><b class="n" id="stat-ca">—</b><span class="sub">Ce mois</span></div><span class="nb">💶</span>
+    </div>
+
+    <!-- ACTIVITÉ -->
+    <div class="w tr act atlas-widget" data-atlas-id="activity">
+      <div class="c"><div class="t">Activité récente</div>
+        <div id="recent-activity" class="atlas-recent-activity"><p>Aucune activité récente à afficher.</p></div>
+      </div>
+      <span class="nb">⚡</span>
+    </div>
+
+    <!-- DOCK : actions rondes -->
+    <div class="w dock atlas-widget" data-atlas-id="quick-actions">
+      <div class="dk" onclick="openClientModal()"><button type="button">👤</button>+ Client</div>
+      <div class="dk" onclick="openProspectModal()"><button type="button">🎯</button>+ Prospect</div>
+      <div class="dk" onclick="navigate('messages')"><button type="button">💬</button>Messages</div>
+      <div class="dk" onclick="navigate('applications')"><button type="button">🧩</button>Applis</div>
+      <div class="dk" onclick="navigate('analytics')"><button type="button">📈</button>Analytics</div>
+      <div class="dk" onclick="navigate('automations')"><button type="button">⚡</button>Auto</div>
+    </div>
+
+  </div>
+
+  <div class="lg-foot"><i></i>ATLAS est en ligne · Système opérationnel</div>
+</div>
 </div>
 
 <script>
+function lgAsk(txt){var i=document.getElementById("dashboard-lia-input");if(i){i.value=txt;i.focus()}}
 (function(){
-
-  /* MINI CALENDRIER */
-
-  var now = new Date();
-
-  var months = [
-    "Janvier","Février","Mars","Avril",
-    "Mai","Juin","Juillet","Août",
-    "Septembre","Octobre","Novembre","Décembre"
-  ];
-
-  var day = document.getElementById("desk-day");
-  var month = document.getElementById("desk-month");
-  var calendar = document.getElementById("desk-calendar");
-
-  if(!day || !month || !calendar) return;
-
-  day.textContent = now.getDate();
-  month.textContent = months[now.getMonth()]+" "+now.getFullYear();
-
-  var first = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    1
-  ).getDay();
-
-  first = (first + 6) % 7;
-
-  var total = new Date(
-    now.getFullYear(),
-    now.getMonth()+1,
-    0
-  ).getDate();
-
-  var html = "";
-
-  ["L","M","M","J","V","S","D"].forEach(function(letter){
-    html += "<span>"+letter+"</span>";
-  });
-
-  for(var i=0;i<first;i++){
-    html += "<span></span>";
-  }
-
-  for(var d=1;d<=total;d++){
-    html += '<span class="'+
-      (d===now.getDate()?"today":"")+
-      '">'+d+'</span>';
-  }
-
-  calendar.innerHTML = html;
-
+  var bars=document.getElementById("lg-bars");
+  for(var i=0;i<30;i++){var b=document.createElement("i");b.style.height=(8+Math.abs(Math.sin(i/2.5))*26)+"px";b.style.animationDelay=(i*0.07)+"s";bars.appendChild(b)}
+  function tick(){
+    var d=new Date(),h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();
+    document.getElementById("lg-time").textContent=("0"+h).slice(-2)+":"+("0"+m).slice(-2);
+    document.getElementById("lg-date").textContent=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+    document.getElementById("lg-h").setAttribute("transform","rotate("+((h%12)*30+m*0.5)+" 50 50)");
+    document.getElementById("lg-m").setAttribute("transform","rotate("+(m*6+s*0.1)+" 50 50)");
+    document.getElementById("lg-s").setAttribute("transform","rotate("+(s*6)+" 50 50)");
+  }
+  tick();setInterval(tick,1000);
+  var n=new Date(),y=n.getFullYear(),mo=n.getMonth();
+  document.getElementById("lg-mo").textContent=n.toLocaleDateString("fr-FR",{month:"long"}).replace(/^./,function(c){return c.toUpperCase()});
+  document.getElementById("lg-yr").textContent=y;
+  var h="";["L","M","M","J","V","S","D"].forEach(function(x){h+="<b>"+x+"</b>"});
+  var first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+  for(var k=0;k<first;k++)h+="<span></span>";
+  for(var d=1;d<=days;d++)h+='<span class="'+(d===n.getDate()?"now":"")+'">'+d+"</span>";
+  document.getElementById("lg-cal").innerHTML=h;
 })();
 </script>
-
 </section>
-  
-<section class="page" id="page-lia">
 
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">ATLAS ARTIFICIAL INTELLIGENCE</div>
-      <h1>LIA Intelligence.</h1>
-      <p class="subtitle">Votre intelligence centrale. Toujours à vos côtés.</p>
-    </div>
-    <div class="status-pill"><span class="status-dot"></span> SYSTÈME ATLAS</div>
-  </div>
-
-  <div class="lia-dashboard">
-
-    <div class="lia-main">
-
-      <div class="lia-hero">
-
-        <div class="lia-orbit orbit-one"></div>
-        <div class="lia-orbit orbit-two"></div>
-
-        <div class="lia-robot">
-          <div class="robot-aura"></div>
-          <div class="robot-head">
-            <div class="robot-ear left"></div>
-            <div class="robot-ear right"></div>
-            <div class="robot-face">
-              <div class="robot-eyes">
-                <span></span>
-                <span></span>
-              </div>
-              <div class="robot-mouth"></div>
-            </div>
-            <div class="robot-neck"></div>
-          </div>
-          <div class="robot-body"></div>
-        </div>
-
-        <div class="lia-greeting">
-          <span class="eyebrow">VOTRE ASSISTANTE ATLAS</span>
-          <h2>Bonjour, je suis LIA.</h2>
-          <p>Votre activité avance. Je suis là pour vous aider à la piloter.</p>
-        </div>
-
-        <div class="lia-live">
-          <span class="status-dot"></span>
-          Intelligence connectée à ATLAS
-        </div>
-
-      </div>
-
-      <div class="lia-chat panel">
-        <div class="lia-chat-heading">
-          <div>
-            <span class="eyebrow">ESPACE DE CONVERSATION</span>
-            <h3>Parlons de votre activité.</h3>
-          </div>
-          <span class="lia-chat-icon">✳</span>
-        </div>
-
-        <div class="chat-feed" id="chat-feed">
-          <div class="chat-bubble ai">
-            Bonjour. Je suis LIA, votre assistante ATLAS. Que puis-je faire pour vous aujourd’hui ?
-          </div>
-        </div>
-
-        <div class="lia-input-area">
-          <input
-            class="field"
-            id="chat-input"
-            placeholder="Écrivez votre demande à LIA..."
-            onkeydown="if(event.key==='Enter')sendChat()"
-          >
-          <button class="lia-mic" onclick="startLiaListening()" title="Parler à LIA">🎙</button>
-          <button class="primary-btn" onclick="sendChat()">Envoyer ↗</button>
-        </div>
-        <div id="lia-voice-status" class="lia-voice-status"></div>
-      </div>
-
-    </div>
-
-    <aside class="lia-side">
-
-      <div class="panel lia-side-card">
-        <div class="lia-card-title">
-          <span class="lia-mini-icon">✦</span>
-          <div>
-            <h3>Activité récente</h3>
-            <small>VOTRE ESPACE</small>
-          </div>
-        </div>
-        <div class="lia-side-line">
-          <span class="lia-line-dot"></span>
-          <div><strong>Clients</strong><small>Gestion de votre clientèle</small></div>
-        </div>
-        <div class="lia-side-line">
-          <span class="lia-line-dot"></span>
-          <div><strong>Prospection</strong><small>Développez votre activité</small></div>
-        </div>
-        <div class="lia-side-line">
-          <span class="lia-line-dot"></span>
-          <div><strong>Documents</strong><small>Devis et facturation</small></div>
-        </div>
-      </div>
-
-      <div class="panel lia-side-card">
-        <div class="lia-card-title">
-          <span class="lia-mini-icon">◈</span>
-          <div>
-            <h3>Capacités LIA</h3>
-            <small>INTELLIGENCE ATLAS</small>
-          </div>
-        </div>
-        <div class="lia-capability">Gestion des clients <span>↗</span></div>
-        <div class="lia-capability">Prospection commerciale <span>↗</span></div>
-        <div class="lia-capability">Devis et factures <span>↗</span></div>
-        <div class="lia-capability">Organisation <span>↗</span></div>
-      </div>
-
-      <div class="lia-side-note">
-        <span>✦</span>
-        <p>Une seule intelligence pour centraliser et simplifier votre entreprise.</p>
-      </div>
-
-    </aside>
-
-  </div>
-</section>
 
 <section class="page" id="page-clients">
 
