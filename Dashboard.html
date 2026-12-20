@@ -5780,274 +5780,1038 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
 
 <section class="page active" id="page-dashboard">
 
-  <div class="atlas-command" id="atlas-command">
+<style>
+/* =====================================
+   ATLAS OS — OBSIDIAN DASHBOARD
+===================================== */
 
-    <!-- TOP BAR -->
-    <header class="command-topbar">
-      <div class="command-brand">
-        <span class="command-brand-mark">A</span>
-        <div>
-          <strong>ATLAS</strong>
-          <small>INTELLIGENT BUSINESS OS</small>
-        </div>
-      </div>
+#page-dashboard .atlas-desk {
+  --desk-bg:#101012;
+  --desk-card:#1c1c20;
+  --desk-card2:#242428;
+  --desk-border:rgba(255,255,255,.075);
+  --desk-text:#f5f5f7;
+  --desk-muted:#85858e;
+  --desk-purple:#a78bfa;
+  color:var(--desk-text);
+  padding:22px;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+}
 
-      <div class="command-system">
-        <span class="command-live-dot"></span>
-        SYSTEM OPERATIONAL
-      </div>
+#page-dashboard .atlas-desk * {
+  box-sizing:border-box;
+}
 
-      <button id="atlas-finish-edit" type="button"
-        onclick="atlasExitEditMode()">✓ Terminer</button>
-    </header>
+/* TOP BAR */
 
-    <!-- HERO -->
-    <div class="command-hero">
+#page-dashboard .desk-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:25px;
+  gap:15px;
+}
 
-      <div class="command-hero-content">
-        <div class="command-eyebrow">
-          <span></span> YOUR BUSINESS ECOSYSTEM
-        </div>
+#page-dashboard .desk-brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
 
-        <h1>
-          Think<br>
-          <span>Beyond.</span>
-        </h1>
+#page-dashboard .desk-logo {
+  width:39px;
+  height:39px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#38383e,#19191d);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:19px;
+  font-weight:700;
+}
 
-        <p>
-          Votre entreprise entre dans une nouvelle dimension.
-          Pilotez, anticipez et développez votre activité
-          depuis un seul environnement intelligent.
-        </p>
+#page-dashboard .desk-brand strong {
+  display:block;
+  font-size:15px;
+  letter-spacing:2px;
+}
 
-        <div class="command-hero-actions">
-          <button onclick="navigate('lia')">
-            <span>✳</span> Explorer ATLAS
-          </button>
-          <span class="command-version">ATLAS OS / 2050</span>
-        </div>
-      </div>
+#page-dashboard .desk-brand small {
+  display:block;
+  font-size:9px;
+  color:var(--desk-muted);
+  letter-spacing:1.5px;
+  margin-top:3px;
+}
 
-      <!-- CENTRAL VISUAL -->
-      <div class="command-core">
-        <div class="command-core-grid"></div>
-        <div class="command-core-ring ring-one"></div>
-        <div class="command-core-ring ring-two"></div>
-        <div class="command-core-ring ring-three"></div>
+#page-dashboard .desk-top-right {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
 
-        <div class="command-core-orbit">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+#page-dashboard .desk-status {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#a5a5ad;
+  font-size:11px;
+  padding:10px 14px;
+  border:1px solid var(--desk-border);
+  border-radius:30px;
+  background:#1b1b1f;
+}
 
-        <div class="command-core-center">
-          <div class="command-core-symbol">A</div>
-          <div class="command-core-light"></div>
-        </div>
+#page-dashboard .desk-dot {
+  width:7px;
+  height:7px;
+  background:#65d99b;
+  border-radius:50%;
+  box-shadow:0 0 9px rgba(101,217,155,.6);
+}
 
-        <div class="command-core-caption">
-          <span>ATLAS CORE</span>
-          <small>INTELLIGENCE SYSTEM</small>
-        </div>
+#page-dashboard #atlas-finish-edit {
+  border:1px solid var(--desk-border);
+  background:#29292f;
+  color:#fff;
+  padding:10px 15px;
+  border-radius:12px;
+}
 
-        <div class="command-coordinate coordinate-one">
-          43°49' N
-        </div>
-        <div class="command-coordinate coordinate-two">
-          SYSTEM / ACTIVE
-        </div>
-      </div>
+/* WIDGET GRID */
 
-    </div>
+#page-dashboard .desk-grid {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-flow:dense;
+  gap:14px;
+  align-items:stretch;
+}
 
-    <!-- INTELLIGENCE -->
-    <section class="command-intelligence atlas-widget"
-      data-atlas-id="lia" onclick="navigate('lia')">
+/* COMMON WIDGET */
 
-      <div class="command-intelligence-left">
-        <div class="command-section-label">
-          01 / ARTIFICIAL INTELLIGENCE
-        </div>
+#page-dashboard .desk-widget {
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  padding:19px;
+  border-radius:23px;
+  background:linear-gradient(145deg,#29292e 0%,#1b1b1f 65%,#17171a 100%);
+  border:1px solid var(--desk-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.055),
+    0 12px 30px rgba(0,0,0,.19);
+  transition:background .2s,border-color .2s,transform .2s;
+}
 
-        <h2>Meet your<br><span>intelligence.</span></h2>
+#page-dashboard .desk-widget:hover {
+  border-color:rgba(255,255,255,.16);
+  background:linear-gradient(145deg,#303036,#1c1c21);
+}
 
-        <p>
-          Votre partenaire intelligent analyse,
-          organise et accompagne votre activité.
-        </p>
+#page-dashboard .desk-widget h3 {
+  font-size:14px;
+  font-weight:550;
+  margin:0;
+  color:#ededf0;
+}
 
-        <div class="command-lia-status">
-          <span></span> LIA INTELLIGENCE
-        </div>
-      </div>
+#page-dashboard .desk-muted {
+  color:var(--desk-muted);
+  font-size:12px;
+}
 
-      <div class="command-lia-visual">
-        <div class="command-lia-aura"></div>
-        <div class="command-lia-orbit"></div>
-        <div class="command-lia-avatar">
-          <div class="atlas-lia-avatar-face">
-            <span></span><span></span>
-          </div>
-        </div>
-        <span class="command-lia-tag">LIA / 01</span>
-      </div>
+#page-dashboard .desk-widget-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:17px;
+}
 
-      <div class="command-lia-chat"
-        onclick="event.stopPropagation()">
-        <span>ASK LIA</span>
-        <div class="command-lia-input">
-          <input id="dashboard-lia-input"
-            placeholder="Que souhaitez-vous accomplir ?"
-            onkeydown="if(event.key==='Enter')atlasDashboardSend()">
-          <button type="button"
-            onclick="atlasDashboardSend()">↗</button>
-          <button type="button"
-            onclick="startLiaListening()">🎙</button>
-        </div>
-      </div>
+#page-dashboard .desk-icon {
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:rgba(255,255,255,.075);
+  color:#dedee5;
+  font-size:17px;
+}
 
-    </section>
+#page-dashboard .desk-arrow {
+  color:#777780;
+  font-size:17px;
+}
 
-    <!-- BUSINESS UNIVERSE -->
-    <section class="command-universe">
+/* WIDGET SIZES */
 
-      <div class="command-section-heading">
-        <div>
-          <div class="command-section-label">02 / BUSINESS ENVIRONMENT</div>
-          <h2>Your universe.</h2>
-        </div>
-        <span>EXPLORE ATLAS <span>↘</span></span>
-      </div>
+#page-dashboard .desk-lia {
+  grid-column:span 5;
+  min-height:220px;
+}
 
-      <div class="command-modules">
+#page-dashboard .desk-clients,
+#page-dashboard .desk-prospects,
+#page-dashboard .desk-documents {
+  grid-column:span 2;
+  min-height:145px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="clients" onclick="navigate('clients')">
-          <span class="command-module-number">01</span>
-          <span class="command-module-icon">◉</span>
-          <h3>Clients</h3>
-          <p>Votre réseau professionnel</p>
-          <strong id="stat-clients">0</strong>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-ca {
+  grid-column:span 3;
+  min-height:145px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="prospects" onclick="navigate('prospection')">
-          <span class="command-module-number">02</span>
-          <span class="command-module-icon">⌖</span>
-          <h3>Prospection</h3>
-          <p>Développez vos opportunités</p>
-          <strong id="stat-prospects">0</strong>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-agenda {
+  grid-column:span 4;
+  min-height:220px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="devis" onclick="navigate('devis')">
-          <span class="command-module-number">03</span>
-          <span class="command-module-icon">▤</span>
-          <h3>Documents</h3>
-          <p>Devis et facturation</p>
-          <strong id="stat-devis">0</strong>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-messages {
+  grid-column:span 4;
+  min-height:220px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="agenda" onclick="navigate('agenda')">
-          <span class="command-module-number">04</span>
-          <span class="command-module-icon">◷</span>
-          <h3>Agenda</h3>
-          <p>Votre temps, votre organisation</p>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-apps {
+  grid-column:span 4;
+  min-height:220px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="messages" onclick="navigate('messages')">
-          <span class="command-module-number">05</span>
-          <span class="command-module-icon">⌁</span>
-          <h3>Messages</h3>
-          <p>Centralisez vos échanges</p>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-analytics {
+  grid-column:span 5;
+  min-height:180px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="applications" onclick="navigate('applications')">
-          <span class="command-module-number">06</span>
-          <span class="command-module-icon">⊞</span>
-          <h3>Applications</h3>
-          <p>Votre environnement connecté</p>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-automations {
+  grid-column:span 3;
+  min-height:180px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="analytics" onclick="navigate('analytics')">
-          <span class="command-module-number">07</span>
-          <span class="command-module-icon">⌁</span>
-          <h3>Analytics</h3>
-          <p>Comprendre et anticiper</p>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-activity {
+  grid-column:span 7;
+  min-height:190px;
+}
 
-        <div class="command-module atlas-widget"
-          data-atlas-id="automations" onclick="navigate('automations')">
-          <span class="command-module-number">08</span>
-          <span class="command-module-icon">✳</span>
-          <h3>Automatisations</h3>
-          <p>Un écosystème intelligent</p>
-          <span class="command-module-arrow">↗</span>
-        </div>
+#page-dashboard .desk-quick {
+  grid-column:span 5;
+  min-height:190px;
+}
 
-      </div>
-    </section>
+/* LIA */
 
-    <!-- LIVE ACTIVITY -->
-    <section class="command-activity atlas-widget"
-      data-atlas-id="activity">
+#page-dashboard .desk-lia {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:
+    radial-gradient(ellipse at 85% 20%,rgba(139,92,246,.13),transparent 45%),
+    linear-gradient(145deg,#29272f,#1b1b20);
+}
 
-      <div>
-        <div class="command-section-label">03 / LIVE ENVIRONMENT</div>
-        <h2>Activity stream.</h2>
-        <p>Les mouvements de votre entreprise en temps réel.</p>
-      </div>
+#page-dashboard .desk-lia-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 
-      <div class="command-activity-status">
-        <span></span> ATLAS LIVE
-      </div>
+#page-dashboard .desk-lia-identity {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
 
-      <div id="recent-activity" class="atlas-recent-activity">
-        <p>Aucune activité récente à afficher.</p>
-      </div>
+#page-dashboard .desk-lia-orb {
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e5d7ff,#9b72e9 42%,#432477 100%);
+  box-shadow:0 0 24px rgba(139,92,246,.35);
+  position:relative;
+}
 
-    </section>
+#page-dashboard .desk-lia-orb:after {
+  content:"";
+  position:absolute;
+  width:23px;
+  height:11px;
+  left:10px;
+  top:15px;
+  border-radius:15px;
+  background:#21133c;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+}
 
-    <!-- QUICK ACCESS -->
-    <section class="command-footer atlas-widget"
-      data-atlas-id="quick-actions">
+#page-dashboard .desk-lia-name strong {
+  display:block;
+  font-size:14px;
+}
 
-      <div>
-        <div class="command-section-label">04 / QUICK ACCESS</div>
-        <h2>Make it happen.</h2>
-      </div>
+#page-dashboard .desk-lia-name small {
+  color:#a99ac5;
+  font-size:10px;
+  letter-spacing:1px;
+}
 
-      <div class="command-footer-actions">
-        <button onclick="openClientModal()">＋ Nouveau client</button>
-        <button onclick="navigate('prospection')">↗ Prospecter</button>
-        <button onclick="navigate('devis')">▤ Nouveau devis</button>
-        <button onclick="navigate('lia')">✳ Parler à LIA</button>
-      </div>
+#page-dashboard .desk-lia-chat {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:6px;
+  border-radius:15px;
+  background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.09);
+}
 
-    </section>
+#page-dashboard .desk-lia-chat input {
+  flex:1;
+  width:0;
+  min-width:0;
+  background:transparent;
+  border:0;
+  outline:none;
+  color:white;
+  padding:9px 8px;
+  font-size:12px;
+}
 
-    <footer class="command-bottom">
-      <span>ATLAS OS</span>
-      <span>DESIGNED TO THINK BEYOND.</span>
-      <span>2050 ©</span>
-    </footer>
+#page-dashboard .desk-lia-chat input::placeholder {
+  color:#88858f;
+}
 
-  </div>
+#page-dashboard .desk-lia-chat button {
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  border:0;
+  border-radius:11px;
+  color:white;
+  background:#34313e;
+  cursor:pointer;
+}
+
+#page-dashboard .desk-lia-chat button:first-of-type {
+  background:linear-gradient(135deg,#9870e9,#6744b1);
+}
+
+/* STATISTICS */
+
+#page-dashboard .desk-stat {
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+#page-dashboard .desk-stat-number {
+  display:block;
+  font-size:30px;
+  line-height:1;
+  font-weight:600;
+  letter-spacing:-1px;
+  margin-top:15px;
+}
+
+#page-dashboard .desk-stat-label {
+  display:block;
+  color:#92929b;
+  font-size:11px;
+  margin-top:7px;
+}
+
+#page-dashboard .desk-stat-bottom {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* AGENDA */
+
+#page-dashboard .desk-agenda,
+#page-dashboard .desk-messages,
+#page-dashboard .desk-apps {
+  cursor:pointer;
+}
+
+#page-dashboard .desk-agenda-content {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+#page-dashboard .desk-agenda-day {
+  font-size:49px;
+  font-weight:600;
+  letter-spacing:-3px;
+}
+
+#page-dashboard .desk-agenda-month {
+  color:#a2a2aa;
+  font-size:12px;
+}
+
+#page-dashboard .desk-agenda-calendar {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  text-align:center;
+  margin-top:17px;
+}
+
+#page-dashboard .desk-agenda-calendar span {
+  font-size:10px;
+  padding:5px 0;
+  color:#aaaab2;
+  border-radius:7px;
+}
+
+#page-dashboard .desk-agenda-calendar .today {
+  color:white;
+  background:#7657b3;
+}
+
+/* MESSAGES */
+
+#page-dashboard .desk-message-preview {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+#page-dashboard .desk-message-preview:last-child {
+  border:0;
+}
+
+#page-dashboard .desk-message-icon {
+  width:35px;
+  height:35px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:#303036;
+  border-radius:12px;
+  font-size:15px;
+}
+
+#page-dashboard .desk-message-preview strong {
+  display:block;
+  font-size:12px;
+  font-weight:500;
+}
+
+#page-dashboard .desk-message-preview small {
+  color:#888891;
+  font-size:10px;
+}
+
+/* APPLICATIONS */
+
+#page-dashboard .desk-app-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+#page-dashboard .desk-app-item {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:61px;
+  border-radius:14px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.055);
+}
+
+#page-dashboard .desk-app-item span {
+  font-size:19px;
+}
+
+#page-dashboard .desk-app-item small {
+  font-size:10px;
+  color:#a5a5ad;
+}
+
+/* ANALYTICS */
+
+#page-dashboard .desk-analytics {
+  cursor:pointer;
+}
+
+#page-dashboard .desk-analytics-number {
+  font-size:25px;
+  font-weight:600;
+  margin-top:18px;
+}
+
+#page-dashboard .desk-analytics-placeholder {
+  height:65px;
+  display:flex;
+  align-items:flex-end;
+  gap:7px;
+  margin-top:10px;
+  opacity:.65;
+}
+
+#page-dashboard .desk-analytics-placeholder i {
+  flex:1;
+  min-width:4px;
+  border-radius:5px 5px 2px 2px;
+  background:linear-gradient(to top,#625080,#a78bfa);
+}
+
+/* AUTOMATIONS */
+
+#page-dashboard .desk-automation-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:12px;
+}
+
+#page-dashboard .desk-automation-item:last-child {
+  border:0;
+}
+
+#page-dashboard .desk-automation-status {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#777780;
+}
+
+/* ACTIVITY */
+
+#page-dashboard .desk-activity #recent-activity {
+  font-size:12px;
+  color:#aaaab2;
+}
+
+#page-dashboard .desk-activity #recent-activity p {
+  margin:0;
+}
+
+/* QUICK ACTIONS */
+
+#page-dashboard .desk-quick-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+
+#page-dashboard .desk-quick-grid button {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-align:left;
+  padding:13px 10px;
+  border-radius:13px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.07);
+  color:#e7e7eb;
+  font-size:11px;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+#page-dashboard .desk-quick-grid button:hover {
+  background:rgba(255,255,255,.12);
+}
+
+#page-dashboard .desk-quick-grid button span {
+  font-size:17px;
+}
+
+/* FOOTER */
+
+#page-dashboard .desk-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:19px;
+  color:#66666f;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+  #page-dashboard .desk-lia {
+    grid-column:span 6;
+  }
+
+  #page-dashboard .desk-clients,
+  #page-dashboard .desk-prospects,
+  #page-dashboard .desk-documents {
+    grid-column:span 2;
+  }
+
+  #page-dashboard .desk-ca {
+    grid-column:span 6;
+  }
+
+  #page-dashboard .desk-agenda,
+  #page-dashboard .desk-messages,
+  #page-dashboard .desk-apps {
+    grid-column:span 4;
+  }
+
+  #page-dashboard .desk-analytics {
+    grid-column:span 6;
+  }
+
+  #page-dashboard .desk-automations {
+    grid-column:span 6;
+  }
+
+  #page-dashboard .desk-activity {
+    grid-column:span 7;
+  }
+
+  #page-dashboard .desk-quick {
+    grid-column:span 5;
+  }
+}
+
+@media(max-width:650px) {
+  #page-dashboard .atlas-desk {
+    padding:13px;
+  }
+
+  #page-dashboard .desk-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  #page-dashboard .desk-lia,
+  #page-dashboard .desk-activity,
+  #page-dashboard .desk-quick {
+    grid-column:span 2;
+  }
+
+  #page-dashboard .desk-clients,
+  #page-dashboard .desk-prospects,
+  #page-dashboard .desk-documents,
+  #page-dashboard .desk-ca {
+    grid-column:span 1;
+    min-height:125px;
+  }
+
+  #page-dashboard .desk-agenda,
+  #page-dashboard .desk-messages,
+  #page-dashboard .desk-apps,
+  #page-dashboard .desk-analytics,
+  #page-dashboard .desk-automations {
+    grid-column:span 2;
+  }
+
+  #page-dashboard .desk-widget {
+    padding:15px;
+    border-radius:19px;
+  }
+
+  #page-dashboard .desk-stat-number {
+    font-size:25px;
+  }
+
+  #page-dashboard .desk-status {
+    display:none;
+  }
+
+  #page-dashboard .desk-footer {
+    font-size:9px;
+  }
+}
+</style>
+
+<div class="atlas-desk">
+
+  <!-- TOP BAR -->
+  <header class="desk-top">
+
+    <div class="desk-brand">
+      <div class="desk-logo">A</div>
+      <div>
+        <strong>ATLAS</strong>
+        <small>BUSINESS OS</small>
+      </div>
+    </div>
+
+    <div class="desk-top-right">
+      <div class="desk-status">
+        <span class="desk-dot"></span>
+        Opérationnel
+      </div>
+
+      <button id="atlas-finish-edit" type="button"
+        onclick="atlasExitEditMode()">✓ Terminer</button>
+    </div>
+
+  </header>
+
+  <!-- WIDGETS -->
+  <div class="desk-grid" id="atlas-widget-grid">
+
+    <!-- LIA -->
+    <section class="desk-widget desk-lia atlas-widget"
+      data-atlas-id="lia"
+      onclick="navigate('lia')">
+
+      <div class="desk-lia-top">
+        <div class="desk-lia-identity">
+          <div class="desk-lia-orb"></div>
+          <div class="desk-lia-name">
+            <strong>LIA</strong>
+            <small>INTELLIGENCE</small>
+          </div>
+        </div>
+
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div class="desk-lia-chat"
+        onclick="event.stopPropagation()">
+
+        <input id="dashboard-lia-input"
+          placeholder="Écrire à LIA..."
+          onkeydown="if(event.key==='Enter')atlasDashboardSend()">
+
+        <button type="button"
+          onclick="atlasDashboardSend()">↗</button>
+
+        <button type="button"
+          onclick="startLiaListening()">🎙</button>
+
+      </div>
+
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="desk-widget desk-stat desk-clients atlas-widget"
+      data-atlas-id="clients"
+      onclick="navigate('clients')">
+
+      <div class="desk-stat-bottom">
+        <span class="desk-icon">◉</span>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div>
+        <strong class="desk-stat-number" id="stat-clients">0</strong>
+        <span class="desk-stat-label">Clients</span>
+      </div>
+
+    </section>
+
+    <!-- PROSPECTS -->
+    <section class="desk-widget desk-stat desk-prospects atlas-widget"
+      data-atlas-id="prospects"
+      onclick="navigate('prospection')">
+
+      <div class="desk-stat-bottom">
+        <span class="desk-icon">⌖</span>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div>
+        <strong class="desk-stat-number" id="stat-prospects">0</strong>
+        <span class="desk-stat-label">Prospects</span>
+      </div>
+
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section class="desk-widget desk-stat desk-documents atlas-widget"
+      data-atlas-id="devis"
+      onclick="navigate('devis')">
+
+      <div class="desk-stat-bottom">
+        <span class="desk-icon">▤</span>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div>
+        <strong class="desk-stat-number" id="stat-devis">0</strong>
+        <span class="desk-stat-label">Devis & factures</span>
+      </div>
+
+    </section>
+
+    <!-- CHIFFRE D'AFFAIRES -->
+    <section class="desk-widget desk-stat desk-ca atlas-widget"
+      data-atlas-id="ca"
+      onclick="navigate('analytics')">
+
+      <div class="desk-stat-bottom">
+        <span class="desk-icon">€</span>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div>
+        <strong class="desk-stat-number" id="stat-ca">—</strong>
+        <span class="desk-stat-label">Chiffre d'affaires</span>
+      </div>
+
+    </section>
+
+    <!-- AGENDA -->
+    <section class="desk-widget desk-agenda atlas-widget"
+      data-atlas-id="agenda"
+      onclick="navigate('agenda')">
+
+      <div class="desk-widget-head">
+        <h3>Agenda</h3>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div class="desk-agenda-content">
+        <div>
+          <div class="desk-agenda-day" id="desk-day">--</div>
+          <div class="desk-agenda-month" id="desk-month">Calendrier</div>
+        </div>
+        <span class="desk-icon">◷</span>
+      </div>
+
+      <div class="desk-agenda-calendar" id="desk-calendar"></div>
+
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="desk-widget desk-messages atlas-widget"
+      data-atlas-id="messages"
+      onclick="navigate('messages')">
+
+      <div class="desk-widget-head">
+        <h3>Messages</h3>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div class="desk-message-preview">
+        <div class="desk-message-icon">✉</div>
+        <div>
+          <strong>Messagerie</strong>
+          <small>Accéder aux échanges</small>
+        </div>
+      </div>
+
+      <div class="desk-message-preview">
+        <div class="desk-message-icon">⌁</div>
+        <div>
+          <strong>Conversations</strong>
+          <small>Centralisation des messages</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="desk-widget desk-apps atlas-widget"
+      data-atlas-id="applications"
+      onclick="navigate('applications')">
+
+      <div class="desk-widget-head">
+        <h3>Applications</h3>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div class="desk-app-grid">
+        <div class="desk-app-item">
+          <span>✉</span><small>Gmail</small>
+        </div>
+        <div class="desk-app-item">
+          <span>▦</span><small>Agenda</small>
+        </div>
+        <div class="desk-app-item">
+          <span>▣</span><small>Drive</small>
+        </div>
+        <div class="desk-app-item">
+          <span>◉</span><small>WhatsApp</small>
+        </div>
+        <div class="desk-app-item">
+          <span>€</span><small>Stripe</small>
+        </div>
+        <div class="desk-app-item">
+          <span>＋</span><small>Ajouter</small>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="desk-widget desk-analytics atlas-widget"
+      data-atlas-id="analytics"
+      onclick="navigate('analytics')">
+
+      <div class="desk-widget-head">
+        <h3>Analytics</h3>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div class="desk-muted">Indicateurs de l'entreprise</div>
+
+      <div class="desk-analytics-placeholder" aria-hidden="true">
+        <i style="height:25%"></i>
+        <i style="height:42%"></i>
+        <i style="height:34%"></i>
+        <i style="height:60%"></i>
+        <i style="height:48%"></i>
+        <i style="height:78%"></i>
+        <i style="height:65%"></i>
+        <i style="height:90%"></i>
+      </div>
+
+    </section>
+
+    <!-- AUTOMATIONS -->
+    <section class="desk-widget desk-automations atlas-widget"
+      data-atlas-id="automations"
+      onclick="navigate('automations')">
+
+      <div class="desk-widget-head">
+        <h3>Automatisations</h3>
+        <span class="desk-arrow">↗</span>
+      </div>
+
+      <div class="desk-automation-item">
+        <span>Scénarios</span>
+        <span class="desk-automation-status"></span>
+      </div>
+
+      <div class="desk-automation-item">
+        <span>Workflows</span>
+        <span class="desk-automation-status"></span>
+      </div>
+
+      <div class="desk-automation-item">
+        <span>Gestion</span>
+        <span class="desk-automation-status"></span>
+      </div>
+
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="desk-widget desk-activity atlas-widget"
+      data-atlas-id="activity">
+
+      <div class="desk-widget-head">
+        <h3>Activité récente</h3>
+        <span class="desk-muted">Historique</span>
+      </div>
+
+      <div id="recent-activity" class="atlas-recent-activity">
+        <p>Aucune activité récente à afficher.</p>
+      </div>
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="desk-widget desk-quick atlas-widget"
+      data-atlas-id="quick-actions">
+
+      <div class="desk-widget-head">
+        <h3>Accès rapides</h3>
+      </div>
+
+      <div class="desk-quick-grid">
+
+        <button onclick="openClientModal()">
+          <span>＋</span> Nouveau client
+        </button>
+
+        <button onclick="navigate('prospection')">
+          <span>⌖</span> Prospecter
+        </button>
+
+        <button onclick="navigate('devis')">
+          <span>▤</span> Nouveau devis
+        </button>
+
+        <button onclick="navigate('lia')">
+          <span>✳</span> Parler à LIA
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer class="desk-footer">
+    <span>ATLAS OS</span>
+    <span>OBSIDIAN INTERFACE</span>
+    <span>2026</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+
+  /* MINI CALENDRIER */
+
+  var now = new Date();
+
+  var months = [
+    "Janvier","Février","Mars","Avril",
+    "Mai","Juin","Juillet","Août",
+    "Septembre","Octobre","Novembre","Décembre"
+  ];
+
+  var day = document.getElementById("desk-day");
+  var month = document.getElementById("desk-month");
+  var calendar = document.getElementById("desk-calendar");
+
+  if(!day || !month || !calendar) return;
+
+  day.textContent = now.getDate();
+  month.textContent = months[now.getMonth()]+" "+now.getFullYear();
+
+  var first = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    1
+  ).getDay();
+
+  first = (first + 6) % 7;
+
+  var total = new Date(
+    now.getFullYear(),
+    now.getMonth()+1,
+    0
+  ).getDate();
+
+  var html = "";
+
+  ["L","M","M","J","V","S","D"].forEach(function(letter){
+    html += "<span>"+letter+"</span>";
+  });
+
+  for(var i=0;i<first;i++){
+    html += "<span></span>";
+  }
+
+  for(var d=1;d<=total;d++){
+    html += '<span class="'+
+      (d===now.getDate()?"today":"")+
+      '">'+d+'</span>';
+  }
+
+  calendar.innerHTML = html;
+
+})();
+</script>
+
 </section>
-
-
+  
 <section class="page" id="page-lia">
 
   <div class="section-head">
