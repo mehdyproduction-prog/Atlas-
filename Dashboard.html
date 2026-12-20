@@ -5689,7 +5689,55 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
     font-size: 7px;
   }
 }
+/* ATLAS — GRILLE PERSONNALISABLE */
+.lg-grid.atlas-custom-layout > .w{
+  grid-row:auto !important;
+}
 
+.lg-grid.atlas-custom-layout > .time{
+  grid-column:span 2 !important;
+}
+
+.lg-grid.atlas-custom-layout > .agenda{
+  grid-column:span 2 !important;
+  grid-row:span 3 !important;
+}
+
+.lg-grid.atlas-custom-layout > .lia{
+  grid-column:span 2 !important;
+  grid-row:span 4 !important;
+}
+
+.lg-grid.atlas-custom-layout > .st{
+  grid-column:span 1 !important;
+  grid-row:span 2 !important;
+}
+
+.lg-grid.atlas-custom-layout > .act,
+.lg-grid.atlas-custom-layout > .dock{
+  grid-column:span 4 !important;
+}
+
+.lg-grid.atlas-custom-layout > .act{
+  grid-row:span 2 !important;
+}
+
+@media(max-width:1100px){
+  .lg-grid.atlas-custom-layout > .act,
+  .lg-grid.atlas-custom-layout > .dock{
+    grid-column:span 2 !important;
+  }
+}
+
+@media(max-width:700px){
+  .lg-grid.atlas-custom-layout > .time,
+  .lg-grid.atlas-custom-layout > .agenda,
+  .lg-grid.atlas-custom-layout > .lia,
+  .lg-grid.atlas-custom-layout > .act,
+  .lg-grid.atlas-custom-layout > .dock{
+    grid-column:span 2 !important;
+  }
+}
 </style>
 </head>
 <body>
