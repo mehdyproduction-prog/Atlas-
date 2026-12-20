@@ -8128,7 +8128,7 @@ function atlasMoveFloatingDrag(event){
   atlasDragClone.style.top = (y - atlasOffsetY) + "px";
 
   const target = document.elementFromPoint(x, y)
-    ?.closest("#atlas-widget-grid > .panel");
+    ?.closest("#atlas-widget-grid > .w");
 
   if(!target || target === atlasDraggedWidget) return;
 
