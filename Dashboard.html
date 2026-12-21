@@ -5738,6 +5738,235 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:11px;color:#c
     grid-column:span 2 !important;
   }
 }
+
+ /* INITIALISER LES WIDGETS */
+
+function atlasInitWidgets(){
+
+  const grid = document.getElementById("atlas-widget-grid");
+  if(!grid) return;
+
+  [...grid.children].forEach((widget, index) => {
+
+    widget.dataset.atlasId ||= "widget-" + index;
+
+    widget.addEventListener("pointerdown", event => {
+
+      if(event.target.closest("button, a, input, textarea, select")) return;
+
+      if(event.button !== undefined && event.button !== 0) return;
+
+      atlasPointerId = event.pointerId;
+      atlasDragStarted = false;
+
+      atlasStartX = event.clientX;
+      atlasStartY = event.clientY;
+
+      atlasLongPressTimer = setTimeout(() => {
+        atlasStartFloatingDrag(widget, {
+          clientX: atlasStartX,
+          clientY: atlasStartY
+        });
+      }, 550);
+    });
+  });
+
+  document.addEventListener("pointermove", event => {
+
+    if(event.pointerId !== atlasPointerId) return;
+
+    if(!atlasDragStarted){
+
+      const distance = Math.hypot(
+        event.clientX - atlasStartX,
+        event.clientY - atlasStartY
+      );
+
+      if(distance > 10){
+        clearTimeout(atlasLongPressTimer);
+      }
+
+      return;
+    }
+
+    atlasMoveFloatingDrag(event);
+  }, {passive:false});
+
+  document.addEventListener("pointerup", event => {
+    if(event.pointerId === atlasPointerId){
+      atlasStopFloatingDrag();
+    }
+  });
+
+  document.addEventListener("pointercancel", event => {
+    if(event.pointerId === atlasPointerId){
+      atlasStopFloatingDrag();
+    }
+  });
+
+  atlasRestoreLayout();
+}
+
+/* QUITTER LE MODE EDITION */
+
+function atlasExitEditMode(){
+
+  atlasStopFloatingDrag();
+
+  atlasEditMode = false;
+
+  document.getElementById("atlas-widget-grid")
+    ?.classList.remove("atlas-edit-mode");
+
+  document.getElementById("page-dashboard")
+    ?.classList.remove("atlas-editing");
+
+  atlasSaveLayout();
+}
+
+atlasInitWidgets();
+ 
+
+/* =========================================
+   ATLAS OS — DESIGN SYSTEM COMMUN
+   Toutes les pages sauf Vue générale
+   ========================================= */
+
+.page:not(#page-dashboard) {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 18px 16px 40px;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  background: linear-gradient(
+    165deg,
+    #6840E8 0%,
+    #4a2cb8 38%,
+    #21134B 100%
+  );
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.page:not(#page-dashboard)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      500px 360px at 85% 0,
+      rgba(216,200,255,.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      420px 320px at 0 90%,
+      rgba(167,131,237,.35),
+      transparent 70%
+    );
+}
+
+/* TITRES */
+.page:not(#page-dashboard) h1,
+.page:not(#page-dashboard) h2,
+.page:not(#page-dashboard) h3 {
+  color: #fff;
+}
+
+.page:not(#page-dashboard) .subtitle {
+  color: rgba(238,230,255,.72);
+}
+
+.page:not(#page-dashboard) .eyebrow {
+  color: #e0ceff;
+}
+
+/* CARTES PRINCIPALES */
+.page:not(#page-dashboard) .panel,
+.page:not(#page-dashboard) .atlas-crm-card,
+.page:not(#page-dashboard) .atlas-client-database,
+.page:not(#page-dashboard) .pros-lia-panel {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.105),
+      rgba(255,255,255,.025) 48%,
+      rgba(119,75,190,.075)
+    ) !important;
+  border: 1px solid rgba(210,190,255,.20) !important;
+  border-radius: 23px;
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.13),
+    0 14px 35px rgba(0,0,0,.20),
+    0 0 25px rgba(130,85,220,.07);
+}
+
+/* BOUTONS */
+.page:not(#page-dashboard) .primary-btn {
+  color: #fff;
+  background: linear-gradient(110deg,#a982ff,#7044e8);
+  border: 1px solid rgba(220,200,255,.25);
+  border-radius: 13px;
+  box-shadow: 0 7px 25px rgba(70,35,150,.25);
+}
+
+.page:not(#page-dashboard) .secondary-btn {
+  color: #f0e8ff;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(220,200,255,.20);
+  border-radius: 12px;
+}
+
+/* CHAMPS */
+.page:not(#page-dashboard) .field,
+.page:not(#page-dashboard) input,
+.page:not(#page-dashboard) textarea,
+.page:not(#page-dashboard) select {
+  color: #fff;
+  background: rgba(20,12,48,.48);
+  border: 1px solid rgba(220,200,255,.20);
+  border-radius: 12px;
+}
+
+.page:not(#page-dashboard) .field:focus {
+  border-color: #c4a5ff;
+  box-shadow: 0 0 0 3px rgba(190,155,255,.15);
+}
+
+/* TABLEAUX */
+.page:not(#page-dashboard) th {
+  color: #e0ceff;
+  background: rgba(255,255,255,.055);
+}
+
+.page:not(#page-dashboard) td {
+  color: #f2ecff;
+  border-color: rgba(255,255,255,.10);
+}
+
+.page:not(#page-dashboard) tr:hover td {
+  background: rgba(255,255,255,.045);
+}
+
+/* BADGES */
+.page:not(#page-dashboard) .pill {
+  color: #e4d4ff;
+  background: rgba(155,114,255,.18);
+  border: 1px solid rgba(205,180,255,.22);
+}
+
+/* MOBILE */
+@media(max-width:760px) {
+  .page:not(#page-dashboard) {
+    padding: 15px 12px 30px;
+    border-radius: 18px;
+  }
+}
+
 </style>
 </head>
 <body>
